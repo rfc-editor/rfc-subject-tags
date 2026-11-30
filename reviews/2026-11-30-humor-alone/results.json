@@ -1,0 +1,1674 @@
+{
+ "review": "2026-11-30-humor-alone",
+ "date": "2026-11-30",
+ "method": "rule",
+ "rule": {
+  "keep_only": [
+   "humor"
+  ]
+ },
+ "model": null,
+ "effort": null,
+ "instructions_hash": "30a4027b0cef",
+ "prompt_hash": null,
+ "index_rfcs": 9871,
+ "cost": 0,
+ "scope": [
+  "RFC439",
+  "RFC527",
+  "RFC748",
+  "RFC875",
+  "RFC968",
+  "RFC1097",
+  "RFC1121",
+  "RFC1149",
+  "RFC1216",
+  "RFC1217",
+  "RFC1300",
+  "RFC1313",
+  "RFC1437",
+  "RFC1438",
+  "RFC1605",
+  "RFC1606",
+  "RFC1607",
+  "RFC1776",
+  "RFC1882",
+  "RFC1924",
+  "RFC1925",
+  "RFC1926",
+  "RFC1927",
+  "RFC2100",
+  "RFC2321",
+  "RFC2322",
+  "RFC2323",
+  "RFC2324",
+  "RFC2325",
+  "RFC2549",
+  "RFC2550",
+  "RFC2551",
+  "RFC2795",
+  "RFC3091",
+  "RFC3092",
+  "RFC3093",
+  "RFC3251",
+  "RFC3252",
+  "RFC3514",
+  "RFC3751",
+  "RFC4041",
+  "RFC4042",
+  "RFC4824",
+  "RFC5241",
+  "RFC5242",
+  "RFC5513",
+  "RFC5514",
+  "RFC5841",
+  "RFC5984",
+  "RFC6214",
+  "RFC6217",
+  "RFC6592",
+  "RFC6593",
+  "RFC6919",
+  "RFC6921",
+  "RFC7168",
+  "RFC7169",
+  "RFC7511",
+  "RFC7514",
+  "RFC8135",
+  "RFC8136",
+  "RFC8140",
+  "RFC8367",
+  "RFC8369",
+  "RFC8565",
+  "RFC8567",
+  "RFC8771",
+  "RFC8774",
+  "RFC8962",
+  "RFC9225",
+  "RFC9226",
+  "RFC9401",
+  "RFC9402",
+  "RFC9405",
+  "RFC9564",
+  "RFC9759",
+  "RFC9948",
+  "RFC9949"
+ ],
+ "failed": [],
+ "rfcs": {
+  "RFC439": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "PARRY encounters the DOCTOR",
+   "year": 1973,
+   "model": null
+  },
+  "RFC527": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes ARPANET.",
+   "before": [
+    "humor",
+    "ARPANET"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "ARPANET",
+     "why": "Rule keep_only [humor]: ARPANET is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "ARPAWOCKY",
+   "year": 1973,
+   "model": null
+  },
+  "RFC748": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes Telnet.",
+   "before": [
+    "humor",
+    "Telnet"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "Telnet",
+     "why": "Rule keep_only [humor]: Telnet is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Telnet randomly-lose option",
+   "year": 1978,
+   "model": null
+  },
+  "RFC875": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes internet architecture, ARPANET.",
+   "before": [
+    "internet architecture",
+    "ARPANET",
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "internet architecture",
+     "why": "Rule keep_only [humor]: internet architecture is not among the tags kept."
+    },
+    {
+     "id": "ARPANET",
+     "why": "Rule keep_only [humor]: ARPANET is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Gateways, architectures, and heffalumps",
+   "year": 1982,
+   "model": null
+  },
+  "RFC968": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Twas the night before start-up",
+   "year": 1985,
+   "model": null
+  },
+  "RFC1097": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes Telnet.",
+   "before": [
+    "humor",
+    "Telnet"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "Telnet",
+     "why": "Rule keep_only [humor]: Telnet is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Telnet subliminal-message option",
+   "year": 1989,
+   "model": null
+  },
+  "RFC1121": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes internet history.",
+   "before": [
+    "humor",
+    "internet history"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "internet history",
+     "why": "Rule keep_only [humor]: internet history is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Act one - the poems",
+   "year": 1989,
+   "model": null
+  },
+  "RFC1149": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Standard for the transmission of IP datagrams on avian carriers",
+   "year": 1990,
+   "model": null
+  },
+  "RFC1216": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Gigabit network economics and paradigm shifts",
+   "year": 1991,
+   "model": null
+  },
+  "RFC1217": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Memo from the Consortium for Slow Commotion Research (CSCR)",
+   "year": 1991,
+   "model": null
+  },
+  "RFC1300": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Remembrances of Things Past",
+   "year": 1992,
+   "model": null
+  },
+  "RFC1313": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Today's Programming for KRFC AM 1313 Internet Talk Radio",
+   "year": 1992,
+   "model": null
+  },
+  "RFC1437": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes MIME.",
+   "before": [
+    "humor",
+    "MIME"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "MIME",
+     "why": "Rule keep_only [humor]: MIME is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Extension of MIME Content-Types to a New Medium",
+   "year": 1993,
+   "model": null
+  },
+  "RFC1438": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Internet Engineering Task Force Statements Of Boredom (SOBs)",
+   "year": 1993,
+   "model": null
+  },
+  "RFC1605": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes SONET.",
+   "before": [
+    "humor",
+    "SONET"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "SONET",
+     "why": "Rule keep_only [humor]: SONET is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "SONET to Sonnet Translation",
+   "year": 1994,
+   "model": null
+  },
+  "RFC1606": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "A Historical Perspective On The Usage Of IP Version 9",
+   "year": 1994,
+   "model": null
+  },
+  "RFC1607": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes internet history.",
+   "before": [
+    "humor",
+    "internet history"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "internet history",
+     "why": "Rule keep_only [humor]: internet history is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "A VIEW FROM THE 21ST CENTURY",
+   "year": 1994,
+   "model": null
+  },
+  "RFC1776": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPng.",
+   "before": [
+    "humor",
+    "IPng"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPng",
+     "why": "Rule keep_only [humor]: IPng is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Address is the Message",
+   "year": 1995,
+   "model": null
+  },
+  "RFC1882": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "The 12-Days of Technology Before Christmas",
+   "year": 1995,
+   "model": null
+  },
+  "RFC1924": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPv6.",
+   "before": [
+    "humor",
+    "IPv6"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPv6",
+     "why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "A Compact Representation of IPv6 Addresses",
+   "year": 1996,
+   "model": null
+  },
+  "RFC1925": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "The Twelve Networking Truths",
+   "year": 1996,
+   "model": null
+  },
+  "RFC1926": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "An Experimental Encapsulation of IP Datagrams on Top of ATM",
+   "year": 1996,
+   "model": null
+  },
+  "RFC1927": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes media types.",
+   "before": [
+    "humor",
+    "media types"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "media types",
+     "why": "Rule keep_only [humor]: media types is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Suggested Additional MIME Types for Associating Documents",
+   "year": 1996,
+   "model": null
+  },
+  "RFC2100": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes hostnames.",
+   "before": [
+    "humor",
+    "hostnames"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "hostnames",
+     "why": "Rule keep_only [humor]: hostnames is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Naming of Hosts",
+   "year": 1997,
+   "model": null
+  },
+  "RFC2321": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "RITA -- The Reliable Internetwork Troubleshooting Agent",
+   "year": 1998,
+   "model": null
+  },
+  "RFC2322": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Management of IP numbers by peg-dhcp",
+   "year": 1998,
+   "model": null
+  },
+  "RFC2323": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IETF Identification and Security Guidelines",
+   "year": 1998,
+   "model": null
+  },
+  "RFC2324": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes HTTP, URI.",
+   "before": [
+    "humor",
+    "HTTP",
+    "URI"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "HTTP",
+     "why": "Rule keep_only [humor]: HTTP is not among the tags kept."
+    },
+    {
+     "id": "URI",
+     "why": "Rule keep_only [humor]: URI is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Hyper Text Coffee Pot Control Protocol (HTCPCP/1.0)",
+   "year": 1998,
+   "model": null
+  },
+  "RFC2325": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes MIB.",
+   "before": [
+    "humor",
+    "MIB"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "MIB",
+     "why": "Rule keep_only [humor]: MIB is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Definitions of Managed Objects for Drip-Type Heated Beverage Hardware Devices using SMIv2",
+   "year": 1998,
+   "model": null
+  },
+  "RFC2549": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IP over Avian Carriers with Quality of Service",
+   "year": 1999,
+   "model": null
+  },
+  "RFC2550": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes date-time formats, Y2K.",
+   "before": [
+    "humor",
+    "date-time formats",
+    "Y2K"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "date-time formats",
+     "why": "Rule keep_only [humor]: date-time formats is not among the tags kept."
+    },
+    {
+     "id": "Y2K",
+     "why": "Rule keep_only [humor]: Y2K is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Y10K and Beyond",
+   "year": 1999,
+   "model": null
+  },
+  "RFC2551": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IETF process, IPR.",
+   "before": [
+    "humor",
+    "IETF process",
+    "IPR"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IETF process",
+     "why": "Rule keep_only [humor]: IETF process is not among the tags kept."
+    },
+    {
+     "id": "IPR",
+     "why": "Rule keep_only [humor]: IPR is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Roman Standards Process -- Revision III",
+   "year": 1999,
+   "model": null
+  },
+  "RFC2795": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "The Infinite Monkey Protocol Suite (IMPS)",
+   "year": 2000,
+   "model": null
+  },
+  "RFC3091": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes small services.",
+   "before": [
+    "humor",
+    "small services"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "small services",
+     "why": "Rule keep_only [humor]: small services is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Pi Digit Generation Protocol",
+   "year": 2001,
+   "model": null
+  },
+  "RFC3092": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Etymology of \"Foo\"",
+   "year": 2001,
+   "model": null
+  },
+  "RFC3093": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes firewall, tunneling.",
+   "before": [
+    "humor",
+    "firewall",
+    "tunneling"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "firewall",
+     "why": "Rule keep_only [humor]: firewall is not among the tags kept."
+    },
+    {
+     "id": "tunneling",
+     "why": "Rule keep_only [humor]: tunneling is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Firewall Enhancement Protocol (FEP)",
+   "year": 2001,
+   "model": null
+  },
+  "RFC3251": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Electricity over IP",
+   "year": 2002,
+   "model": null
+  },
+  "RFC3252": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes XML, IPv4, TCP, UDP.",
+   "before": [
+    "humor",
+    "XML",
+    "IPv4",
+    "TCP",
+    "UDP"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "XML",
+     "why": "Rule keep_only [humor]: XML is not among the tags kept."
+    },
+    {
+     "id": "IPv4",
+     "why": "Rule keep_only [humor]: IPv4 is not among the tags kept."
+    },
+    {
+     "id": "TCP",
+     "why": "Rule keep_only [humor]: TCP is not among the tags kept."
+    },
+    {
+     "id": "UDP",
+     "why": "Rule keep_only [humor]: UDP is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Binary Lexical Octet Ad-hoc Transport",
+   "year": 2002,
+   "model": null
+  },
+  "RFC3514": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPv4, firewall.",
+   "before": [
+    "humor",
+    "IPv4",
+    "firewall"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPv4",
+     "why": "Rule keep_only [humor]: IPv4 is not among the tags kept."
+    },
+    {
+     "id": "firewall",
+     "why": "Rule keep_only [humor]: firewall is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Security Flag in the IPv4 Header",
+   "year": 2003,
+   "model": null
+  },
+  "RFC3751": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Omniscience Protocol Requirements",
+   "year": 2004,
+   "model": null
+  },
+  "RFC4041": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Requirements for Morality Sections in Routing Area Drafts",
+   "year": 2005,
+   "model": null
+  },
+  "RFC4042": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes Unicode.",
+   "before": [
+    "humor",
+    "Unicode"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "Unicode",
+     "why": "Rule keep_only [humor]: Unicode is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "UTF-9 and UTF-18 Efficient Transformation Formats of Unicode",
+   "year": 2005,
+   "model": null
+  },
+  "RFC4824": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "The Transmission of IP Datagrams over the Semaphore Flag Signaling System (SFSS)",
+   "year": 2007,
+   "model": null
+  },
+  "RFC5241": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Naming Rights in IETF Protocols",
+   "year": 2008,
+   "model": null
+  },
+  "RFC5242": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes internationalization.",
+   "before": [
+    "humor",
+    "internationalization"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "internationalization",
+     "why": "Rule keep_only [humor]: internationalization is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "A Generalized Unified Character Code: Western European and CJK Sections",
+   "year": 2008,
+   "model": null
+  },
+  "RFC5513": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IANA.",
+   "before": [
+    "humor",
+    "IANA"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IANA",
+     "why": "Rule keep_only [humor]: IANA is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "IANA Considerations for Three Letter Acronyms",
+   "year": 2009,
+   "model": null
+  },
+  "RFC5514": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPv6, RIP.",
+   "before": [
+    "humor",
+    "IPv6",
+    "RIP"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPv6",
+     "why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+    },
+    {
+     "id": "RIP",
+     "why": "Rule keep_only [humor]: RIP is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 over Social Networks",
+   "year": 2009,
+   "model": null
+  },
+  "RFC5841": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes TCP.",
+   "before": [
+    "humor",
+    "TCP"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "TCP",
+     "why": "Rule keep_only [humor]: TCP is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "TCP Option to Denote Packet Mood",
+   "year": 2010,
+   "model": null
+  },
+  "RFC5984": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Increasing Throughput in IP Networks with ESP-Based Forwarding: ESPBasedForwarding",
+   "year": 2011,
+   "model": null
+  },
+  "RFC6214": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPv6.",
+   "before": [
+    "humor",
+    "IPv6"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPv6",
+     "why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Adaptation of RFC 1149 for IPv6",
+   "year": 2011,
+   "model": null
+  },
+  "RFC6217": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Regional Broadcast Using an Atmospheric Link Layer",
+   "year": 2011,
+   "model": null
+  },
+  "RFC6592": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "The Null Packet",
+   "year": 2012,
+   "model": null
+  },
+  "RFC6593": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Service Undiscovery Using Hide-and-Go-Seek for the Domain Pseudonym System (DPS)",
+   "year": 2012,
+   "model": null
+  },
+  "RFC6919": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes terminology.",
+   "before": [
+    "humor",
+    "terminology"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "terminology",
+     "why": "Rule keep_only [humor]: terminology is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Further Key Words for Use in RFCs to Indicate Requirement Levels",
+   "year": 2013,
+   "model": null
+  },
+  "RFC6921": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes TCP.",
+   "before": [
+    "humor",
+    "TCP"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "TCP",
+     "why": "Rule keep_only [humor]: TCP is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Design Considerations for Faster-Than-Light (FTL) Communication",
+   "year": 2013,
+   "model": null
+  },
+  "RFC7168": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes HTTP.",
+   "before": [
+    "humor",
+    "HTTP"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "HTTP",
+     "why": "Rule keep_only [humor]: HTTP is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Hyper Text Coffee Pot Control Protocol for Tea Efflux Appliances (HTCPCP-TEA)",
+   "year": 2014,
+   "model": null
+  },
+  "RFC7169": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes X.509.",
+   "before": [
+    "humor",
+    "X.509"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "X.509",
+     "why": "Rule keep_only [humor]: X.509 is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The NSA (No Secrecy Afforded) Certificate Extension",
+   "year": 2014,
+   "model": null
+  },
+  "RFC7511": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPv6.",
+   "before": [
+    "humor",
+    "IPv6"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPv6",
+     "why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Scenic Routing for IPv6",
+   "year": 2015,
+   "model": null
+  },
+  "RFC7514": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes ICMP, ECN.",
+   "before": [
+    "humor",
+    "ICMP",
+    "ECN"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "ICMP",
+     "why": "Rule keep_only [humor]: ICMP is not among the tags kept."
+    },
+    {
+     "id": "ECN",
+     "why": "Rule keep_only [humor]: ECN is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Really Explicit Congestion Notification (RECN)",
+   "year": 2015,
+   "model": null
+  },
+  "RFC8135": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPv6.",
+   "before": [
+    "humor",
+    "IPv6"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPv6",
+     "why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Complex Addressing in IPv6",
+   "year": 2017,
+   "model": null
+  },
+  "RFC8136": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPv6.",
+   "before": [
+    "humor",
+    "IPv6"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPv6",
+     "why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Additional Transition Functionality for IPv6",
+   "year": 2017,
+   "model": null
+  },
+  "RFC8140": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes ASCII.",
+   "before": [
+    "humor",
+    "ASCII"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "ASCII",
+     "why": "Rule keep_only [humor]: ASCII is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Arte of ASCII: Or, An True and Accurate Representation of an Menagerie of Thynges Fabulous and Wonderful in Ye Forme of Character",
+   "year": 2017,
+   "model": null
+  },
+  "RFC8367": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Wrongful Termination of Internet Protocol (IP) Packets",
+   "year": 2018,
+   "model": null
+  },
+  "RFC8369": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes IPv6, Unicode.",
+   "before": [
+    "humor",
+    "IPv6",
+    "Unicode"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "IPv6",
+     "why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+    },
+    {
+     "id": "Unicode",
+     "why": "Rule keep_only [humor]: Unicode is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Internationalizing IPv6 Using 128-Bit Unicode",
+   "year": 2018,
+   "model": null
+  },
+  "RFC8565": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes HTTP.",
+   "before": [
+    "humor",
+    "HTTP"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "HTTP",
+     "why": "Rule keep_only [humor]: HTTP is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Hypertext Jeopardy Protocol (HTJP/1.0)",
+   "year": 2019,
+   "model": null
+  },
+  "RFC8567": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes DNS.",
+   "before": [
+    "humor",
+    "DNS"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "DNS",
+     "why": "Rule keep_only [humor]: DNS is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Customer Management DNS Resource Records",
+   "year": 2019,
+   "model": null
+  },
+  "RFC8771": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes UTF-8, Unicode.",
+   "before": [
+    "humor",
+    "UTF-8",
+    "Unicode"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "UTF-8",
+     "why": "Rule keep_only [humor]: UTF-8 is not among the tags kept."
+    },
+    {
+     "id": "Unicode",
+     "why": "Rule keep_only [humor]: Unicode is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Internationalized Deliberately Unreadable Network NOtation (I-DUNNO)",
+   "year": 2020,
+   "model": null
+  },
+  "RFC8774": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes LEDBAT, MPTCP, RTP congestion control.",
+   "before": [
+    "humor",
+    "LEDBAT",
+    "MPTCP",
+    "RTP congestion control"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "LEDBAT",
+     "why": "Rule keep_only [humor]: LEDBAT is not among the tags kept."
+    },
+    {
+     "id": "MPTCP",
+     "why": "Rule keep_only [humor]: MPTCP is not among the tags kept."
+    },
+    {
+     "id": "RTP congestion control",
+     "why": "Rule keep_only [humor]: RTP congestion control is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Quantum Bug",
+   "year": 2020,
+   "model": null
+  },
+  "RFC8962": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Establishing the Protocol Police",
+   "year": 2021,
+   "model": null
+  },
+  "RFC9225": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Software Defects Considered Harmful",
+   "year": 2022,
+   "model": null
+  },
+  "RFC9226": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Bioctal: Hexadecimal 2.0",
+   "year": 2022,
+   "model": null
+  },
+  "RFC9401": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes TCP.",
+   "before": [
+    "TCP",
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "TCP",
+     "why": "Rule keep_only [humor]: TCP is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "The Addition of the Death (DTH) Flag to TCP",
+   "year": 2023,
+   "model": null
+  },
+  "RFC9402": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Concat Notation",
+   "year": 2023,
+   "model": null
+  },
+  "RFC9405": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "AI Sarcasm Detection: Insult Your AI without Offending It",
+   "year": 2023,
+   "model": null
+  },
+  "RFC9564": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Faster Than Light Speed Protocol (FLIP)",
+   "year": 2024,
+   "model": null
+  },
+  "RFC9759": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Unified Time Scaling for Temporal Coordination Frameworks",
+   "year": 2025,
+   "model": null
+  },
+  "RFC9948": {
+   "verdict": "keep",
+   "why": "Rule keep_only [humor]: removes nothing; the RFC carries no tag the rule removes.",
+   "before": [
+    "humor"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Internet Protocol Police (IPP) - Schedule of Punishments",
+   "year": 2026,
+   "model": null
+  },
+  "RFC9949": {
+   "verdict": "change",
+   "why": "Rule keep_only [humor]: removes TLS.",
+   "before": [
+    "humor",
+    "TLS"
+   ],
+   "after": [
+    "humor"
+   ],
+   "remove": [
+    {
+     "id": "TLS",
+     "why": "Rule keep_only [humor]: TLS is not among the tags kept."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "BUSA-TLS: Mandatory Audio Component (MAC) Pre-Shared Key (PSK) Derivation for TLS 1.3 Using 2 Live Crew's \"Banned in the U.S.A.\"",
+   "year": 2026,
+   "model": null
+  }
+ }
+}

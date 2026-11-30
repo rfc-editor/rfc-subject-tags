@@ -57,8 +57,8 @@ Nothing is fetched and no model is called: every input is committed. `taxonomy.y
 `rfc-tags.html` are gitignored; open `rfc-tags.html` to see the page. CI renders the same page
 from `main` and publishes it at <https://rfc-editor.github.io/rfc-subject-tags/>.
 
-Two things change tags, and both need your own model access and a local copy of the RFC texts
-(code.md, Assignment):
+Two things change tags. Both need your own model access and a local copy of the RFC texts
+(code.md, Assignment), except a rule review, which applies a fixed rule and needs neither:
 
 - **Recorded reviews** change the tags of RFCs already tagged: a review is opened by a person, run
   once, and applied or declined by that person (code.md, Reviews). This is the normal way tags

@@ -28800,20 +28800,13 @@
   "year": 1973,
   "summary": "A humorous 1973 parody of Lewis Carroll's \"Jabberwocky\" recast around ARPANET protocols and components (FTP, RJE, NCP, IMPs, RFNM, NIC).",
   "tags": [
-   "humor",
-   "ARPANET"
+   "humor"
   ],
   "reasons": {
    "humor": {
     "role": "primary",
     "why": "The whole document is a poem parodying Jabberwocky with ARPANET jargon, which is the whimsical content the humor tag covers.",
     "quote": "Twas brillig, and the Protocols Did USER-SERVER in the wabe.",
-    "section": "Body"
-   },
-   "ARPANET": {
-    "role": "secondary",
-    "why": "The poem's subject matter is the ARPANET, including its IMPs, host-to-IMP links, RFNMs and NCP. Readers of the ARPANET page would want this period piece.",
-    "quote": "Beware the ARPANET, my son; The bits that byte, the heads that scratch;",
     "section": "Body"
    }
   },
@@ -28836,21 +28829,15 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
-   [
-    "ARPANET"
-   ],
    [
     "humor"
    ]
   ],
   "technology": [],
   "topic": [
-   "ARPANET",
    "humor"
   ],
   "tagged": {
@@ -28858,9 +28845,30 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes ARPANET.",
+     "added": [],
+     "removed": {
+      "ARPANET": {
+       "role": "secondary",
+       "why": "The poem's subject matter is the ARPANET, including its IMPs, host-to-IMP links, RFNMs and NCP. Readers of the ARPANET page would want this period piece.",
+       "quote": "Beware the ARPANET, my son; The bits that byte, the heads that scratch;",
+       "section": "Body",
+       "review_why": "Rule keep_only [humor]: ARPANET is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "ARPANET"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "ARPANET"
+    "humor"
    ],
    "removed": {}
   }
@@ -40508,8 +40516,7 @@
   "year": 1978,
   "summary": "An April 1st parody RFC defining a Telnet option, RANDOMLY-LOSE, that lets a server request or be granted permission to randomly crash, lose data or misbehave.",
   "tags": [
-   "humor",
-   "Telnet"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -40517,37 +40524,19 @@
     "why": "The document is dated 1 April and is a whimsical parody proposing an option to permit random system lossage, with 100% reliable uptime as the joke.",
     "quote": "Several hosts appear to provide random lossage, such as system crashes, lost data, incorrectly functioning programs, etc., as part of their services.",
     "section": "4. Motivation for the option"
-   },
-   "Telnet": {
-    "role": "primary",
-    "why": "It defines a new Telnet option (code 256) with WILL/WON'T/DO/DON'T negotiation semantics, so Telnet option readers would look for it.",
-    "quote": "Since this is implemented as a TELNET option, it is expected that servers which do not implement this option will not randomly lose",
-    "section": "5. Description of the option"
    }
   },
   "rejected": [],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
-   [
-    "applications"
-   ],
-   [
-    "applications",
-    "Telnet"
-   ],
    [
     "humor"
    ]
   ],
-  "technology": [
-   "Telnet"
-  ],
+  "technology": [],
   "topic": [
-   "applications",
    "humor"
   ],
   "tagged": {
@@ -40555,9 +40544,30 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes Telnet.",
+     "added": [],
+     "removed": {
+      "Telnet": {
+       "role": "primary",
+       "why": "It defines a new Telnet option (code 256) with WILL/WON'T/DO/DON'T negotiation semantics, so Telnet option readers would look for it.",
+       "quote": "Since this is implemented as a TELNET option, it is expected that servers which do not implement this option will not randomly lose",
+       "section": "5. Description of the option",
+       "review_why": "Rule keep_only [humor]: Telnet is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "Telnet"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "Telnet"
+    "humor"
    ],
    "removed": {}
   }
@@ -49718,23 +49728,9 @@
   "year": 1982,
   "summary": "Padlipsky's essay argues that translating/mapping gateways between networks with differing protocol suites (e.g., NCP vs TCP/IP) suffer addressing, flow-control, out-of-band signalling and state problems, and that a protocol-compatible internet with IP gateways is preferable.",
   "tags": [
-   "internet architecture",
-   "ARPANET",
    "humor"
   ],
   "reasons": {
-   "internet architecture": {
-    "role": "primary",
-    "why": "The document is an architectural argument against protocol-translating gateways and for a protocol-compatible internet, which is about internet architectural principles.",
-    "quote": "the implications and shortcomings of gateways which must translate or map between differing protocol suites are not widely understood",
-    "section": "Abstract"
-   },
-   "ARPANET": {
-    "role": "secondary",
-    "why": "A substantial part of the analysis uses ARPANET NCP, 1822 Host-IMP addressing and RFNMs as the worked example of mismatch against TCP/IP.",
-    "quote": "the original ARPANET \"NCP\" -- which consists, strictly speaking, of the unnamed original ARPANET Host-Host Protocol and the unfortunately named \"1822\"",
-    "section": "Body"
-   },
    "humor": {
     "role": "secondary",
     "why": "The essay is satirical in tone and builds its conclusion on a Winnie-the-Pooh Heffalump parable, making it a whimsical document.",
@@ -49761,35 +49757,53 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
-    "ARPANET"
-   ],
-   [
     "humor"
-   ],
-   [
-    "internet architecture"
    ]
   ],
   "technology": [],
   "topic": [
-   "ARPANET",
-   "humor",
-   "internet architecture"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes internet architecture, ARPANET.",
+     "added": [],
+     "removed": {
+      "internet architecture": {
+       "role": "primary",
+       "why": "The document is an architectural argument against protocol-translating gateways and for a protocol-compatible internet, which is about internet architectural principles.",
+       "quote": "the implications and shortcomings of gateways which must translate or map between differing protocol suites are not widely understood",
+       "section": "Abstract",
+       "review_why": "Rule keep_only [humor]: internet architecture is not among the tags kept."
+      },
+      "ARPANET": {
+       "role": "secondary",
+       "why": "A substantial part of the analysis uses ARPANET NCP, 1822 Host-IMP addressing and RFNMs as the worked example of mismatch against TCP/IP.",
+       "quote": "the original ARPANET \"NCP\" -- which consists, strictly speaking, of the unnamed original ARPANET Host-Host Protocol and the unfortunately named \"1822\"",
+       "section": "Body",
+       "review_why": "Rule keep_only [humor]: ARPANET is not among the tags kept."
+      }
+     },
+     "order": [
+      "internet architecture",
+      "ARPANET",
+      "humor"
+     ]
+    }
+   ],
    "tags": [
-    "internet architecture",
-    "ARPANET",
     "humor"
    ],
    "removed": {}
@@ -66236,8 +66250,7 @@
   "year": 1989,
   "summary": "An April 1st joke RFC defining a Telnet option (SUBLIMINAL-MESSAGE) that lets a server make a client flash subliminal messages at users to persuade them to upgrade.",
   "tags": [
-   "humor",
-   "Telnet"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -66245,37 +66258,19 @@
     "why": "Dated 1 April and parodies a Telnet option, with subliminal messages like \"Use VMS\" and caps-lock LED morse code. It belongs in the humorous RFCs.",
     "quote": "These users need to be gently \"persuaded\".",
     "section": "4. Motivation for the option"
-   },
-   "Telnet": {
-    "role": "primary",
-    "why": "It defines a new Telnet option, with its WILL/WONT/DO/DONT meanings, subnegotiation syntax and defaults. Readers of Telnet options would look for it.",
-    "quote": "IAC WILL SUBLIMINAL-MESSAGE",
-    "section": "2. Command meanings"
    }
   },
   "rejected": [],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
-   [
-    "applications"
-   ],
-   [
-    "applications",
-    "Telnet"
-   ],
    [
     "humor"
    ]
   ],
-  "technology": [
-   "Telnet"
-  ],
+  "technology": [],
   "topic": [
-   "applications",
    "humor"
   ],
   "tagged": {
@@ -66283,9 +66278,30 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes Telnet.",
+     "added": [],
+     "removed": {
+      "Telnet": {
+       "role": "primary",
+       "why": "It defines a new Telnet option, with its WILL/WONT/DO/DONT meanings, subnegotiation syntax and defaults. Readers of Telnet options would look for it.",
+       "quote": "IAC WILL SUBLIMINAL-MESSAGE",
+       "section": "2. Command meanings",
+       "review_why": "Rule keep_only [humor]: Telnet is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "Telnet"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "Telnet"
+    "humor"
    ],
    "removed": {}
   }
@@ -68119,20 +68135,13 @@
   "year": 1989,
   "summary": "A collection of humorous poems presented at the \"Act One\" symposium commemorating the 20th anniversary of the ARPANET, recounting ARPANET history and queueing theory in verse.",
   "tags": [
-   "humor",
-   "internet history"
+   "humor"
   ],
   "reasons": {
    "humor": {
     "role": "primary",
     "why": "The whole RFC is a set of whimsical poems and parodies (e.g. a Hamlet parody), which fits the humorous/whimsical documents category.",
     "quote": "a few of the speakers could not resist the temptation to commit poetry",
-    "section": "Introduction"
-   },
-   "internet history": {
-    "role": "secondary",
-    "why": "Several poems, especially The Big Bang!, recount the birth of the ARPANET and the first IMP installation, so the document works as a retrospective on early network history.",
-    "quote": "commemorate the 20th anniversary of the installation of the first Interface Message Processor (IMP) on the ARPANET which took place at UCLA",
     "section": "Introduction"
    }
   },
@@ -68147,31 +68156,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet history"
    ]
   ],
   "technology": [],
   "topic": [
-   "humor",
-   "internet history"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes internet history.",
+     "added": [],
+     "removed": {
+      "internet history": {
+       "role": "secondary",
+       "why": "Several poems, especially The Big Bang!, recount the birth of the ARPANET and the first IMP installation, so the document works as a retrospective on early network history.",
+       "quote": "commemorate the 20th anniversary of the installation of the first Interface Message Processor (IMP) on the ARPANET which took place at UCLA",
+       "section": "Introduction",
+       "review_why": "Rule keep_only [humor]: internet history is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "internet history"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "internet history"
+    "humor"
    ],
    "removed": {}
   }
@@ -92388,8 +92412,7 @@
   "year": 1993,
   "summary": "An April 1st parody RFC defining a MIME content-type, matter-transport/sentient-life-form, for emailing human beings as molecular readouts, with jokes about X.400 gateways and implementation hazards.",
   "tags": [
-   "humor",
-   "MIME"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -92397,12 +92420,6 @@
     "why": "A 1 April parody RFC whose whole premise is transporting living beings, including politicians, by email. Readers of the humor page would expect it.",
     "quote": "This document defines one particular type of MIME data, the matter-transport/sentient-life-form type.",
     "section": "Abstract"
-   },
-   "MIME": {
-    "role": "secondary",
-    "why": "The joke is built as a new MIME top-level type and subtype. It has parameters and a content-transfer-encoding discussion, so MIME readers would find it relevant.",
-    "quote": "this document defines a new MIME content-type, \"matter-transport\", and for an initial subtype, \"sentient-life-form\".",
-    "section": "The matter-transport/sentient-life-form MIME type"
    }
   },
   "rejected": [
@@ -92432,37 +92449,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "messaging"
-   ],
-   [
-    "messaging",
-    "MIME"
    ]
   ],
-  "technology": [
-   "MIME"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "messaging"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes MIME.",
+     "added": [],
+     "removed": {
+      "MIME": {
+       "role": "secondary",
+       "why": "The joke is built as a new MIME top-level type and subtype. It has parameters and a content-transfer-encoding discussion, so MIME readers would find it relevant.",
+       "quote": "this document defines a new MIME content-type, \"matter-transport\", and for an initial subtype, \"sentient-life-form\".",
+       "section": "The matter-transport/sentient-life-form MIME type",
+       "review_why": "Rule keep_only [humor]: MIME is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "MIME"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "MIME"
+    "humor"
    ],
    "removed": {}
   }
@@ -105470,8 +105496,7 @@
   "year": 1994,
   "summary": "An April 1st humorous RFC proposing SONNET, a scheme that \"compresses\" SONET OC-1 frames by replacing them with English sonnets catalogued by Cerf number.",
   "tags": [
-   "humor",
-   "SONET"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -105479,12 +105504,6 @@
     "why": "The document is an April 1st parody dated 1 April 1994, with a poetry-based joke protocol. Readers of the humor page would expect it.",
     "quote": "SONNET is a method for compressing 810-byte (9 lines by 90 bytes) SONET OC-1 frames into approximately 400-byte (fourteen line decasyllabic) English sonnets.",
     "section": "Protocol Overview"
-   },
-   "SONET": {
-    "role": "secondary",
-    "why": "The joke is built on SONET framing, with OC-1 and OC-3 frames, interleaving and concatenation. It parodies SONET but does not specify real SONET behaviour, so this tag is secondary.",
-    "quote": "For rates higher than OC-1, the OC-1 frames may either come interleaved or concatenated into larger frames.",
-    "section": "Basic Transmission Rules"
    }
   },
   "rejected": [
@@ -105494,37 +105513,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "link layer"
-   ],
-   [
-    "link layer",
-    "SONET"
    ]
   ],
-  "technology": [
-   "SONET"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "link layer"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes SONET.",
+     "added": [],
+     "removed": {
+      "SONET": {
+       "role": "secondary",
+       "why": "The joke is built on SONET framing, with OC-1 and OC-3 frames, interleaving and concatenation. It parodies SONET but does not specify real SONET behaviour, so this tag is secondary.",
+       "quote": "For rates higher than OC-1, the OC-1 frames may either come interleaved or concatenated into larger frames.",
+       "section": "Basic Transmission Rules",
+       "review_why": "Rule keep_only [humor]: SONET is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "SONET"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "SONET"
+    "humor"
    ],
    "removed": {}
   }
@@ -105590,8 +105618,7 @@
   "year": 1994,
   "summary": "Vint Cerf's April 1994 humorous RFC presenting fictional emails from 2023 between scientists on Mars, the Moon and Earth, which recount a retrospective history of the Internet (ARPANET, NSFNET, IPng, ATM, growth) and speculate on the future.",
   "tags": [
-   "humor",
-   "internet history"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -105599,12 +105626,6 @@
     "why": "This is an April 1st whimsical RFC with a fictional time-capsule premise, so it belongs in the humorous RFCs.",
     "quote": "The letters below were discovered in September 1993 in a reverse time-capsule apparently sent from 2023.",
     "section": "A NOTE TO THE READER"
-   },
-   "internet history": {
-    "role": "secondary",
-    "why": "Much of the body is a retrospective on Internet history: ARPANET, CYCLADES, TCP/IP adoption in 1983, NSFNET, commercialization and the IPng debate.",
-    "quote": "Did you know that the original work on Internet was intended for military network use?",
-    "section": "THE LETTERS (Therese Troisema, Sept 10)"
    }
   },
   "rejected": [
@@ -105630,31 +105651,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet history"
    ]
   ],
   "technology": [],
   "topic": [
-   "humor",
-   "internet history"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes internet history.",
+     "added": [],
+     "removed": {
+      "internet history": {
+       "role": "secondary",
+       "why": "Much of the body is a retrospective on Internet history: ARPANET, CYCLADES, TCP/IP adoption in 1983, NSFNET, commercialization and the IPng debate.",
+       "quote": "Did you know that the original work on Internet was intended for military network use?",
+       "section": "THE LETTERS (Therese Troisema, Sept 10)",
+       "review_why": "Rule keep_only [humor]: internet history is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "internet history"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "internet history"
+    "humor"
    ],
    "removed": {}
   }
@@ -119433,20 +119469,13 @@
   "year": 1995,
   "summary": "An April 1st humor RFC joking that the IPng working group chose a packet format made entirely of 1696 bytes of address space, with no content, so the address is the message.",
   "tags": [
-   "humor",
-   "IPng"
+   "humor"
   ],
   "reasons": {
    "humor": {
     "role": "primary",
     "why": "This is an April 1st parody RFC, dated 1 April 1995, that satirises IP address space and the IPng selection process.",
     "quote": "Declaring that the address is the message, the IPng WG has selected a packet format which includes 1696 bytes of address space.",
-    "section": "Discussion"
-   },
-   "IPng": {
-    "role": "secondary",
-    "why": "The joke is about the IPng working group's choice of next-generation IP addressing. It is satire, not a specification, but readers browsing IPng would expect to find it.",
-    "quote": "the IPng focused on choosing an addressing scheme that makes it possible to talk to everyone while dispensing with the irrelevant overhead",
     "section": "Discussion"
    }
   },
@@ -119465,37 +119494,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPng"
    ]
   ],
-  "technology": [
-   "IPng"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPng.",
+     "added": [],
+     "removed": {
+      "IPng": {
+       "role": "secondary",
+       "why": "The joke is about the IPng working group's choice of next-generation IP addressing. It is satire, not a specification, but readers browsing IPng would expect to find it.",
+       "quote": "the IPng focused on choosing an addressing scheme that makes it possible to talk to everyone while dispensing with the irrelevant overhead",
+       "section": "Discussion",
+       "review_why": "Rule keep_only [humor]: IPng is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPng"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPng"
+    "humor"
    ],
    "removed": {}
   }
@@ -130857,8 +130895,7 @@
   "year": 1996,
   "summary": "An April 1 1996 joke RFC proposing a base-85 text encoding of 128-bit IPv6 addresses in 20 characters, with a chosen character set and a conversion procedure.",
   "tags": [
-   "humor",
-   "IPv6"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -130866,12 +130903,6 @@
     "why": "Published 1 April 1996 as a whimsical April Fools RFC, with tongue-in-cheek claims such as processor flaws and obscurity as a security feature.",
     "quote": "The new standard way of writing IPv6 addresses is to treat them as a 128 bit integer, encode that in base 85 notation",
     "section": "4. The New Encoding Format"
-   },
-   "IPv6": {
-    "role": "primary",
-    "why": "The whole document is about the textual representation of IPv6 addresses and compares it with the existing text forms.",
-    "quote": "This document specifies a more compact representation of IPv6 addresses, which permits encoding in a mere 20 bytes.",
-    "section": "1. Abstract"
    }
   },
   "rejected": [
@@ -130889,37 +130920,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv6"
    ]
   ],
-  "technology": [
-   "IPv6"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPv6.",
+     "added": [],
+     "removed": {
+      "IPv6": {
+       "role": "primary",
+       "why": "The whole document is about the textual representation of IPv6 addresses and compares it with the existing text forms.",
+       "quote": "This document specifies a more compact representation of IPv6 addresses, which permits encoding in a mere 20 bytes.",
+       "section": "1. Abstract",
+       "review_why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPv6"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPv6"
+    "humor"
    ],
    "removed": {}
   }
@@ -131025,8 +131065,7 @@
   "year": 1996,
   "summary": "An April 1st joke RFC proposing new MIME types for electronic staples and paper clips to associate documents, with patents, recycling, sculpture and safety hazards.",
   "tags": [
-   "humor",
-   "media types"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -131034,12 +131073,6 @@
     "why": "Dated 1 April 1996, this is a whimsical April Fools RFC that parodies MIME type proposals with electronic staples, paper clip sculpture and safety hazards.",
     "quote": "electronic staples should be bought in boxes of 5000.",
     "section": "2) patents on the electronic staple and paper clip"
-   },
-   "media types": {
-    "role": "secondary",
-    "why": "The document is framed as a proposal for new MIME types and their parameters, so readers browsing media type registrations might look for it. The proposal is a parody.",
-    "quote": "\"color=\" and \"shape=\" attributes in the MIME line should allow senders to customize the appearance of individual staples or paper clips.",
-    "section": "4) custom-look electronic staples and paper clips"
    }
   },
   "rejected": [
@@ -131053,43 +131086,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "messaging"
-   ],
-   [
-    "messaging",
-    "MIME"
-   ],
-   [
-    "messaging",
-    "MIME",
-    "media types"
    ]
   ],
-  "technology": [
-   "MIME",
-   "media types"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "messaging"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes media types.",
+     "added": [],
+     "removed": {
+      "media types": {
+       "role": "secondary",
+       "why": "The document is framed as a proposal for new MIME types and their parameters, so readers browsing media type registrations might look for it. The proposal is a parody.",
+       "quote": "\"color=\" and \"shape=\" attributes in the MIME line should allow senders to customize the appearance of individual staples or paper clips.",
+       "section": "4) custom-look electronic staples and paper clips",
+       "review_why": "Rule keep_only [humor]: media types is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "media types"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "media types"
+    "humor"
    ],
    "removed": {}
   }
@@ -144294,20 +144330,13 @@
   "year": 1997,
   "summary": "An April 1st humorous RFC, a parody of T.S. Eliot's \"The Naming of Cats\" in verse, about choosing distinctive hostnames for computers and the nameserver knowing a host's address.",
   "tags": [
-   "humor",
-   "hostnames"
+   "humor"
   ],
   "reasons": {
    "humor": {
     "role": "primary",
     "why": "The document is an April 1st poem parodying T.S. Eliot. It exists as whimsy, so the humor tag fits as its main subject.",
     "quote": "The Naming of Hosts is a difficult matter,",
-    "section": "Poetry"
-   },
-   "hostnames": {
-    "role": "secondary",
-    "why": "The verse is a commentary on choosing host names such as venus, athena and titan. A reader browsing hostname naming conventions would want to find it.",
-    "quote": "a host must have THREE DIFFERENT NAMES.",
     "section": "Poetry"
    }
   },
@@ -144322,37 +144351,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "naming"
-   ],
-   [
-    "naming",
-    "hostnames"
    ]
   ],
-  "technology": [
-   "hostnames"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "naming"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes hostnames.",
+     "added": [],
+     "removed": {
+      "hostnames": {
+       "role": "secondary",
+       "why": "The verse is a commentary on choosing host names such as venus, athena and titan. A reader browsing hostname naming conventions would want to find it.",
+       "quote": "a host must have THREE DIFFERENT NAMES.",
+       "section": "Poetry",
+       "review_why": "Rule keep_only [humor]: hostnames is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "hostnames"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "hostnames"
+    "humor"
    ],
    "removed": {}
   }
@@ -162097,9 +162135,7 @@
   "year": 1998,
   "summary": "The April 1st joke RFC specifying HTCPCP, an HTTP-based protocol with new methods (BREW, WHEN), headers, return codes (418 I'm a teapot) and a coffee: URI scheme for controlling coffee pots.",
   "tags": [
-   "humor",
-   "HTTP",
-   "URI"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -162107,18 +162143,6 @@
     "why": "An April 1st parody protocol for networked coffee pots; this is the defining subject of the document.",
     "quote": "This document describes HTCPCP, a protocol for controlling, monitoring, and diagnosing coffee pots.",
     "section": "Abstract"
-   },
-   "HTTP": {
-    "role": "secondary",
-    "why": "Defines HTTP extensions (BREW, WHEN methods, Accept-Additions header, 418 status code, Safe header extension), so readers of HTTP would look for it.",
-    "quote": "The HTCPCP protocol is built on top of HTTP, with the addition of a few new methods, header fields and return codes.",
-    "section": "2. HTCPCP Protocol"
-   },
-   "URI": {
-    "role": "secondary",
-    "why": "Defines a new URI scheme (coffee:) with a full syntax and internationalized scheme names.",
-    "quote": "All coffee URL schemes are written with URL encoding of the UTF-8 encoding of the characters that spell the word for \"coffee\"",
-    "section": "3. The \"coffee\" URI scheme"
    }
   },
   "rejected": [
@@ -162144,43 +162168,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "web"
-   ],
-   [
-    "web",
-    "HTTP"
-   ],
-   [
-    "web",
-    "URI"
    ]
   ],
-  "technology": [
-   "HTTP",
-   "URI"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "web"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes HTTP, URI.",
+     "added": [],
+     "removed": {
+      "HTTP": {
+       "role": "secondary",
+       "why": "Defines HTTP extensions (BREW, WHEN methods, Accept-Additions header, 418 status code, Safe header extension), so readers of HTTP would look for it.",
+       "quote": "The HTCPCP protocol is built on top of HTTP, with the addition of a few new methods, header fields and return codes.",
+       "section": "2. HTCPCP Protocol",
+       "review_why": "Rule keep_only [humor]: HTTP is not among the tags kept."
+      },
+      "URI": {
+       "role": "secondary",
+       "why": "Defines a new URI scheme (coffee:) with a full syntax and internationalized scheme names.",
+       "quote": "All coffee URL schemes are written with URL encoding of the UTF-8 encoding of the characters that spell the word for \"coffee\"",
+       "section": "3. The \"coffee\" URI scheme",
+       "review_why": "Rule keep_only [humor]: URI is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "HTTP",
+      "URI"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "HTTP",
-    "URI"
+    "humor"
    ],
    "removed": {}
   }
@@ -162190,8 +162225,7 @@
   "year": 1998,
   "summary": "An April 1st parody RFC defining a SNMP MIB module (COFFEE-POT-MIB) for managing drip-type coffee-brewing hardware, with objects for pot type, level, status, start time and temperature.",
   "tags": [
-   "humor",
-   "MIB"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -162199,12 +162233,6 @@
     "why": "Dated 1 April and specifies a MIB for coffee pots, a whimsical April 1st document, so the humor page is where readers would look for it.",
     "quote": "it defines objects for the management of coffee-brewing and maintenance devices.",
     "section": "1. Introduction"
-   },
-   "MIB": {
-    "role": "primary",
-    "why": "The document's main body is a SMIv2 MIB module definition (COFFEE-POT-MIB) with object types and its relationship to the Interface MIB.",
-    "quote": "The COFFEE POT MIB applies to managed devices that brew, store, and deliver heated coffee beverages.",
-    "section": "3. Overview"
    }
   },
   "rejected": [
@@ -162218,43 +162246,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "network management"
-   ],
-   [
-    "network management",
-    "SNMP"
-   ],
-   [
-    "network management",
-    "SNMP",
-    "MIB"
    ]
   ],
-  "technology": [
-   "MIB",
-   "SNMP"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "network management"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes MIB.",
+     "added": [],
+     "removed": {
+      "MIB": {
+       "role": "primary",
+       "why": "The document's main body is a SMIv2 MIB module definition (COFFEE-POT-MIB) with object types and its relationship to the Interface MIB.",
+       "quote": "The COFFEE POT MIB applies to managed devices that brew, store, and deliver heated coffee beverages.",
+       "section": "3. Overview",
+       "review_why": "Rule keep_only [humor]: MIB is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "MIB"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "MIB"
+    "humor"
    ],
    "removed": {}
   }
@@ -180282,9 +180313,7 @@
   "year": 1999,
   "summary": "An April 1st RFC proposing a lexically sortable, arbitrary-length date format (Y10K) using letter and caret prefixes to encode year length, with BCE complement rules, ABNF, and a list of affected standards.",
   "tags": [
-   "humor",
-   "date-time formats",
-   "Y2K"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -180292,18 +180321,6 @@
     "why": "Dated 1 April, category \"Stinkards Track\", with whimsical content about the end of the universe and Pentium MMDCLXVI. It belongs in the April 1st humorous series.",
     "quote": "Unfortunately, the current fixes for Y2K lead inevitably to a crisis in the year 10,000 when the programs are again designed to fail.",
     "section": "Abstract"
-   },
-   "date-time formats": {
-    "role": "primary",
-    "why": "The document defines a date and timestamp representation with year-length prefixes, BCE complement form and ABNF. That is squarely the subject of date and time representation.",
-    "quote": "Every Y10K date MUST begin with a Y10K year. Following the year, there MAY be an arbitrary sequence of digits.",
-    "section": "3 Syntax Overview"
-   },
-   "Y2K": {
-    "role": "secondary",
-    "why": "The whole premise is the follow-on to the Y2K problem. It discusses year-field overflow and lists affected RFCs, so readers of Y2K readiness would look for it.",
-    "quote": "Early date formats reserved only two digits to represent the year portion of a date.  Programs that use this format make mistakes when dealing with dates after the year 2000.",
-    "section": "1. Introduction, Discussion, and Related Work"
    }
   },
   "rejected": [
@@ -180325,47 +180342,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
-    "data formats"
-   ],
-   [
-    "data formats",
-    "date-time formats"
-   ],
-   [
     "humor"
-   ],
-   [
-    "network management"
-   ],
-   [
-    "network management",
-    "Y2K"
    ]
   ],
-  "technology": [
-   "date-time formats"
-  ],
+  "technology": [],
   "topic": [
-   "Y2K",
-   "data formats",
-   "humor",
-   "network management"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes date-time formats, Y2K.",
+     "added": [],
+     "removed": {
+      "date-time formats": {
+       "role": "primary",
+       "why": "The document defines a date and timestamp representation with year-length prefixes, BCE complement form and ABNF. That is squarely the subject of date and time representation.",
+       "quote": "Every Y10K date MUST begin with a Y10K year. Following the year, there MAY be an arbitrary sequence of digits.",
+       "section": "3 Syntax Overview",
+       "review_why": "Rule keep_only [humor]: date-time formats is not among the tags kept."
+      },
+      "Y2K": {
+       "role": "secondary",
+       "why": "The whole premise is the follow-on to the Y2K problem. It discusses year-field overflow and lists affected RFCs, so readers of Y2K readiness would look for it.",
+       "quote": "Early date formats reserved only two digits to represent the year portion of a date.  Programs that use this format make mistakes when dealing with dates after the year 2000.",
+       "section": "1. Introduction, Discussion, and Related Work",
+       "review_why": "Rule keep_only [humor]: Y2K is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "date-time formats",
+      "Y2K"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "date-time formats",
-    "Y2K"
+    "humor"
    ],
    "removed": {}
   }
@@ -180375,9 +180399,7 @@
   "year": 1999,
   "summary": "An April 1st parody of RFC 2026 (the IETF Standards Process), rewritten with Roman numerals and \"Roman\" in place of \"Internet\", describing maturity levels, WCPs, appeals, external standards and IPR rules.",
   "tags": [
-   "humor",
-   "IETF process",
-   "IPR"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -180385,18 +180407,6 @@
     "why": "The document is an April 1st whimsical parody: Roman numerals throughout, 'Roman' replacing 'Internet', and 'Worst Current Practice' replacing 'Best'.",
     "quote": "This Worst Current Practice is dedicated to Steve Coya, whose inspirational e-mail suggestion of renumbering all RFC Page numbers with Roman Numerals was taken to heart by the RFC Editor.",
     "section": "XI. ACKNOWLEDGMENTS"
-   },
-   "IETF process": {
-    "role": "primary",
-    "why": "The body is a full parody of the IETF standards process: maturity levels, standards actions, last call, appeals, variance procedure.",
-    "quote": "This memo documents the process used by the Roman community for the standardization of protocols and procedures.",
-    "section": "Abstract"
-   },
-   "IPR": {
-    "role": "secondary",
-    "why": "A substantial section covers IPR, contributor licensing, and copyright notices, as in the original.",
-    "quote": "In all matters of intellectual property rights and procedures, the intention is to benefit the Roman community and the public at large",
-    "section": "X.I. General Policy"
    }
   },
   "rejected": [
@@ -180418,42 +180428,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet governance"
-   ],
-   [
-    "internet governance",
-    "IETF process"
-   ],
-   [
-    "internet governance",
-    "IPR"
    ]
   ],
   "technology": [],
   "topic": [
-   "IETF process",
-   "IPR",
-   "humor",
-   "internet governance"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IETF process, IPR.",
+     "added": [],
+     "removed": {
+      "IETF process": {
+       "role": "primary",
+       "why": "The body is a full parody of the IETF standards process: maturity levels, standards actions, last call, appeals, variance procedure.",
+       "quote": "This memo documents the process used by the Roman community for the standardization of protocols and procedures.",
+       "section": "Abstract",
+       "review_why": "Rule keep_only [humor]: IETF process is not among the tags kept."
+      },
+      "IPR": {
+       "role": "secondary",
+       "why": "A substantial section covers IPR, contributor licensing, and copyright notices, as in the original.",
+       "quote": "In all matters of intellectual property rights and procedures, the intention is to benefit the Roman community and the public at large",
+       "section": "X.I. General Policy",
+       "review_why": "Rule keep_only [humor]: IPR is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IETF process",
+      "IPR"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IETF process",
-    "IPR"
+    "humor"
    ],
    "removed": {}
   }
@@ -224371,8 +224393,7 @@
   "year": 2001,
   "summary": "An April 1st parody RFC defining a Pi digit generation service (PIgen) over TCP, UDP and IP multicast, with DNS SRV-based discovery.",
   "tags": [
-   "humor",
-   "small services"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -224380,12 +224401,6 @@
     "why": "Published 1 April 2001, this is a whimsical parody protocol for generating digits of Pi, so it belongs in the humorous RFCs.",
     "quote": "The imminent collapse of the Internet is assured if this guideline is not strictly followed.",
     "section": "5. Security Considerations"
-   },
-   "small services": {
-    "role": "secondary",
-    "why": "The protocol is modelled on the chargen-style stream services, sending a stream of digits until the client closes the connection. Readers of the small services page would want to find this parody.",
-    "quote": "One REQUIRED PIgen service is defined as a stateless TCP service.  A server listens on TCP port 314159.",
-    "section": "1. TCP Based Digit Generator Service"
    }
   },
   "rejected": [
@@ -224415,27 +224430,15 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
-   [
-    "applications"
-   ],
-   [
-    "applications",
-    "small services"
-   ],
    [
     "humor"
    ]
   ],
-  "technology": [
-   "small services"
-  ],
+  "technology": [],
   "topic": [
-   "applications",
    "humor"
   ],
   "tagged": {
@@ -224443,9 +224446,30 @@
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes small services.",
+     "added": [],
+     "removed": {
+      "small services": {
+       "role": "secondary",
+       "why": "The protocol is modelled on the chargen-style stream services, sending a stream of digits until the client closes the connection. Readers of the small services page would want to find this parody.",
+       "quote": "One REQUIRED PIgen service is defined as a stateless TCP service.  A server listens on TCP port 314159.",
+       "section": "1. TCP Based Digit Generator Service",
+       "review_why": "Rule keep_only [humor]: small services is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "small services"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "small services"
+    "humor"
    ],
    "removed": {}
   }
@@ -224507,9 +224531,7 @@
   "year": 2001,
   "summary": "April 1st parody RFC proposing the Firewall Enhancement Protocol, which tunnels TCP/IP datagrams inside HTTP messages (with TCP/IP header fields rendered as new HTTP headers) to bypass firewalls.",
   "tags": [
-   "humor",
-   "firewall",
-   "tunneling"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -224517,18 +224539,6 @@
     "why": "This is an April 1st parody RFC, with whimsical header names (TCP_6Os, IP6_Go_with_the_Flow) and a joke Security Considerations section. The humor page is where readers would expect to find it.",
     "quote": "Compressing TCP headers in the face of a protocol such as this one that explodes the size of packets is silly, so we ignore it.",
     "section": "3.4 TCP Header Compression"
-   },
-   "firewall": {
-    "role": "primary",
-    "why": "The whole document is about getting traffic past firewalls, which is firewall and middlebox traversal.",
-    "quote": "With no cooperation from a firewall operator, the FEP allows ANY application to traverse a Firewall.",
-    "section": "Abstract"
-   },
-   "tunneling": {
-    "role": "secondary",
-    "why": "The protocol encapsulates IP datagrams in HTTP messages through a tunnel interface, so it is generic tunnelling.",
-    "quote": "We decided to develop a process by which TCP/IP itself is carried over HTTP.",
-    "section": "2.0 Introduction"
    }
   },
   "rejected": [
@@ -224550,47 +224560,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "tunneling"
-   ],
-   [
-    "security"
-   ],
-   [
-    "security",
-    "firewall"
    ]
   ],
-  "technology": [
-   "firewall"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer",
-   "security",
-   "tunneling"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes firewall, tunneling.",
+     "added": [],
+     "removed": {
+      "firewall": {
+       "role": "primary",
+       "why": "The whole document is about getting traffic past firewalls, which is firewall and middlebox traversal.",
+       "quote": "With no cooperation from a firewall operator, the FEP allows ANY application to traverse a Firewall.",
+       "section": "Abstract",
+       "review_why": "Rule keep_only [humor]: firewall is not among the tags kept."
+      },
+      "tunneling": {
+       "role": "secondary",
+       "why": "The protocol encapsulates IP datagrams in HTTP messages through a tunnel interface, so it is generic tunnelling.",
+       "quote": "We decided to develop a process by which TCP/IP itself is carried over HTTP.",
+       "section": "2.0 Introduction",
+       "review_why": "Rule keep_only [humor]: tunneling is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "firewall",
+      "tunneling"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "firewall",
-    "tunneling"
+    "humor"
    ],
    "removed": {}
   }
@@ -237075,11 +237092,7 @@
   "year": 2002,
   "summary": "April 1st RFC that humorously reformulates IPv4, TCP and UDP as XML applications (BLOAT), with DTDs, Ethernet/802 encapsulation and IP gatewaying.",
   "tags": [
-   "humor",
-   "XML",
-   "IPv4",
-   "TCP",
-   "UDP"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -237087,30 +237100,6 @@
     "why": "Published 1 April 2002 as a whimsical parody proposing IP, TCP and UDP as XML; belongs in the April 1st humor series.",
     "quote": "This document defines a reformulation of IP and two transport layer protocols (TCP and UDP) as XML applications.",
     "section": "Abstract"
-   },
-   "XML": {
-    "role": "secondary",
-    "why": "The document defines XML DTDs and encodings for IP, TCP and UDP datagrams, so XML usage in protocols is a substantial subject.",
-    "quote": "a reformulation of a widely-deployed network-layer protocol (IP [RFC791]), and two associated transport layer protocols (TCP [RFC793] and UDP [RFC768]) as XML [XML] applications",
-    "section": "1.1 Overview"
-   },
-   "IPv4": {
-    "role": "secondary",
-    "why": "IPoXML is a reformulation of IPv4 with its header fields and options redefined as XML elements.",
-    "quote": "This protocol MUST be implemented to be compliant with this RFC. IPoXML is the root protocol REQUIRED for effective use of TCPoXML",
-    "section": "2. IPoXML"
-   },
-   "TCP": {
-    "role": "secondary",
-    "why": "TCPoXML re-encodes the TCP header and options as XML.",
-    "quote": "To calculate the length and checksum fields of the TCP element, a canonicalized form of the element MUST be used as in section 2.1.",
-    "section": "3.1 TCP Description"
-   },
-   "UDP": {
-    "role": "secondary",
-    "why": "UDPoXML re-encodes UDP as XML.",
-    "quote": "A number of items have changed from the original UDP specification.",
-    "section": "4.1 UDP Description"
    }
   },
   "rejected": [
@@ -237136,63 +237125,70 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
-    "data formats"
-   ],
-   [
-    "data formats",
-    "XML"
-   ],
-   [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv4"
-   ],
-   [
-    "transport"
-   ],
-   [
-    "transport",
-    "TCP"
-   ],
-   [
-    "transport",
-    "UDP"
    ]
   ],
-  "technology": [
-   "IPv4",
-   "TCP",
-   "UDP",
-   "XML"
-  ],
+  "technology": [],
   "topic": [
-   "data formats",
-   "humor",
-   "internet layer",
-   "transport"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes XML, IPv4, TCP, UDP.",
+     "added": [],
+     "removed": {
+      "XML": {
+       "role": "secondary",
+       "why": "The document defines XML DTDs and encodings for IP, TCP and UDP datagrams, so XML usage in protocols is a substantial subject.",
+       "quote": "a reformulation of a widely-deployed network-layer protocol (IP [RFC791]), and two associated transport layer protocols (TCP [RFC793] and UDP [RFC768]) as XML [XML] applications",
+       "section": "1.1 Overview",
+       "review_why": "Rule keep_only [humor]: XML is not among the tags kept."
+      },
+      "IPv4": {
+       "role": "secondary",
+       "why": "IPoXML is a reformulation of IPv4 with its header fields and options redefined as XML elements.",
+       "quote": "This protocol MUST be implemented to be compliant with this RFC. IPoXML is the root protocol REQUIRED for effective use of TCPoXML",
+       "section": "2. IPoXML",
+       "review_why": "Rule keep_only [humor]: IPv4 is not among the tags kept."
+      },
+      "TCP": {
+       "role": "secondary",
+       "why": "TCPoXML re-encodes the TCP header and options as XML.",
+       "quote": "To calculate the length and checksum fields of the TCP element, a canonicalized form of the element MUST be used as in section 2.1.",
+       "section": "3.1 TCP Description",
+       "review_why": "Rule keep_only [humor]: TCP is not among the tags kept."
+      },
+      "UDP": {
+       "role": "secondary",
+       "why": "UDPoXML re-encodes UDP as XML.",
+       "quote": "A number of items have changed from the original UDP specification.",
+       "section": "4.1 UDP Description",
+       "review_why": "Rule keep_only [humor]: UDP is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "XML",
+      "IPv4",
+      "TCP",
+      "UDP"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "XML",
-    "IPv4",
-    "TCP",
-    "UDP"
+    "humor"
    ],
    "removed": {}
   }
@@ -257666,9 +257662,7 @@
   "year": 2003,
   "summary": "An April 1st parody RFC defining an \"evil\" bit in the IPv4 header's fragment offset field so firewalls and IDSs can distinguish malicious from benign packets.",
   "tags": [
-   "humor",
-   "IPv4",
-   "firewall"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -257676,18 +257670,6 @@
     "why": "Dated 1 April, this is a whimsical parody specification of a flag marking malicious packets. It belongs on the humorous RFCs page.",
     "quote": "we define a security flag, known as the \"evil\" bit, in the IPv4 [RFC791] header. Benign packets have this bit set to 0",
     "section": "1. Introduction"
-   },
-   "IPv4": {
-    "role": "secondary",
-    "why": "The document defines a new flag in the IPv4 header and how fragmentation affects it, so IPv4 readers would find it relevant.",
-    "quote": "The high-order bit of the IP fragment offset field is the only unused bit in the IP header.",
-    "section": "2. Syntax"
-   },
-   "firewall": {
-    "role": "secondary",
-    "why": "The stated purpose is to help firewalls, packet filters and IDSs, and the processing rules cover their behaviour.",
-    "quote": "Devices such as firewalls MUST drop all inbound packets that have the evil bit set.",
-    "section": "4. Processing of the Evil Bit"
    }
   },
   "rejected": [
@@ -257717,47 +257699,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv4"
-   ],
-   [
-    "security"
-   ],
-   [
-    "security",
-    "firewall"
    ]
   ],
-  "technology": [
-   "IPv4",
-   "firewall"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer",
-   "security"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPv4, firewall.",
+     "added": [],
+     "removed": {
+      "IPv4": {
+       "role": "secondary",
+       "why": "The document defines a new flag in the IPv4 header and how fragmentation affects it, so IPv4 readers would find it relevant.",
+       "quote": "The high-order bit of the IP fragment offset field is the only unused bit in the IP header.",
+       "section": "2. Syntax",
+       "review_why": "Rule keep_only [humor]: IPv4 is not among the tags kept."
+      },
+      "firewall": {
+       "role": "secondary",
+       "why": "The stated purpose is to help firewalls, packet filters and IDSs, and the processing rules cover their behaviour.",
+       "quote": "Devices such as firewalls MUST drop all inbound packets that have the evil bit set.",
+       "section": "4. Processing of the Evil Bit",
+       "review_why": "Rule keep_only [humor]: firewall is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPv4",
+      "firewall"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPv4",
-    "firewall"
+    "humor"
    ],
    "removed": {}
   }
@@ -299884,20 +299873,13 @@
   "year": 2005,
   "summary": "An April 1st RFC defining UTF-9 and UTF-18, humorous nonet-based transformation formats of Unicode for 9-bit platforms like the PDP-10, with sample conversion routines.",
   "tags": [
-   "humor",
-   "Unicode"
+   "humor"
   ],
   "reasons": {
    "humor": {
     "role": "primary",
     "why": "Published 1 April 2005 as an April Fools' RFC; the premise of 9-bit nonet encodings for PDP-10 platforms is whimsical.",
     "quote": "The current representation formats for Unicode (UTF-7, UTF-8, UTF-16) are not storage and computation efficient on platforms that utilize the 9 bit nonet",
-    "section": "Abstract"
-   },
-   "Unicode": {
-    "role": "primary",
-    "why": "The document defines new Unicode transformation formats (UTF-9, UTF-18), including codepoint mappings and conversion routines.",
-    "quote": "This document describes a transformation format of Unicode that takes advantage of the nonet so that the format will be storage and computation efficient.",
     "section": "Abstract"
    }
   },
@@ -299920,43 +299902,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
-   [
-    "data formats"
-   ],
-   [
-    "data formats",
-    "internationalization"
-   ],
-   [
-    "data formats",
-    "internationalization",
-    "Unicode"
-   ],
    [
     "humor"
    ]
   ],
-  "technology": [
-   "Unicode"
-  ],
+  "technology": [],
   "topic": [
-   "data formats",
-   "humor",
-   "internationalization"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes Unicode.",
+     "added": [],
+     "removed": {
+      "Unicode": {
+       "role": "primary",
+       "why": "The document defines new Unicode transformation formats (UTF-9, UTF-18), including codepoint mappings and conversion routines.",
+       "quote": "This document describes a transformation format of Unicode that takes advantage of the nonet so that the format will be storage and computation efficient.",
+       "section": "Abstract",
+       "review_why": "Rule keep_only [humor]: Unicode is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "Unicode"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "Unicode"
+    "humor"
    ],
    "removed": {}
   }
@@ -397712,8 +397697,7 @@
   "year": 2008,
   "summary": "An April 1st parody RFC describing a fully unified coded character set (composing Latin, Greek, Cyrillic and CJK glyphs from base shapes, modifiers and joiners) as a spoof alternative to Unicode for internationalized domain names.",
   "tags": [
-   "humor",
-   "internationalization"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -397721,12 +397705,6 @@
     "why": "Published 1 April with absurd design choices (23-bit code space because 3 and 23 are prime, an expert on angels on pinheads). It is a parody of character-set and IDN design.",
     "quote": "The generation of other numbers is left as an exercise for the reader.",
     "section": "2.7 Repetition Indicators"
-   },
-   "internationalization": {
-    "role": "secondary",
-    "why": "The document is, in jest, about a coded character set for internationalized text. It compares itself to Unicode and unifies look-alike characters across scripts.",
-    "quote": "This memo describes a fully unified coded character set for scripts based on Latin, Greek, Cyrillic, and Chinese (CJK) characters.",
-    "section": "Abstract"
    }
   },
   "rejected": [
@@ -397748,36 +397726,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
-   [
-    "data formats"
-   ],
-   [
-    "data formats",
-    "internationalization"
-   ],
    [
     "humor"
    ]
   ],
   "technology": [],
   "topic": [
-   "data formats",
-   "humor",
-   "internationalization"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes internationalization.",
+     "added": [],
+     "removed": {
+      "internationalization": {
+       "role": "secondary",
+       "why": "The document is, in jest, about a coded character set for internationalized text. It compares itself to Unicode and unifies look-alike characters across scripts.",
+       "quote": "This memo describes a fully unified coded character set for scripts based on Latin, Greek, Cyrillic, and Chinese (CJK) characters.",
+       "section": "Abstract",
+       "review_why": "Rule keep_only [humor]: internationalization is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "internationalization"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "internationalization"
+    "humor"
    ],
    "removed": {}
   }
@@ -419120,8 +419108,7 @@
   "year": 2009,
   "summary": "An April 1st parody RFC proposing an IANA registry for Three Letter Acronyms (TLAs), with a mock formal definition, reserved values and allocation policies.",
   "tags": [
-   "humor",
-   "IANA"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -419129,12 +419116,6 @@
     "why": "The document is an April 1st satirical RFC with whimsical expansions of acronyms and mock reasoning such as World Acronym Depletion.",
     "quote": "this document specifies a Badly Construed Proposal (BCP) for the management of a registry of TLAs within the IETF",
     "section": "Abstract"
-   },
-   "IANA": {
-    "role": "secondary",
-    "why": "The document is framed as IANA considerations: it defines a new registry, reserved values and allocation policies (Experimental Use, First Come First Served, IETF Review), though as parody.",
-    "quote": "The Internet TLA Registry (ITR) should track the following information:",
-    "section": "4.1 New Registry"
    }
   },
   "rejected": [
@@ -419156,36 +419137,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet governance"
-   ],
-   [
-    "internet governance",
-    "IANA"
    ]
   ],
   "technology": [],
   "topic": [
-   "IANA",
-   "humor",
-   "internet governance"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IANA.",
+     "added": [],
+     "removed": {
+      "IANA": {
+       "role": "secondary",
+       "why": "The document is framed as IANA considerations: it defines a new registry, reserved values and allocation policies (Experimental Use, First Come First Served, IETF Review), though as parody.",
+       "quote": "The Internet TLA Registry (ITR) should track the following information:",
+       "section": "4.1 New Registry",
+       "review_why": "Rule keep_only [humor]: IANA is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IANA"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IANA"
+    "humor"
    ],
    "removed": {}
   }
@@ -419195,9 +419186,7 @@
   "year": 2009,
   "summary": "An April 1st RFC proposing to turn social networking platforms into IPv6 networks, with users as routers, friend links as point-to-point links, SNA-ID-based addressing, RIPng as the IGP, and a Facebook prototype.",
   "tags": [
-   "humor",
-   "IPv6",
-   "RIP"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -419205,18 +419194,6 @@
     "why": "Published 1 April as a whimsical proposal with hours-to-days latency and users manually 'running the CPU'; it belongs in the humorous RFCs.",
     "quote": "This document proposes to vastly increase the number of IPv6 hosts by transforming all Social Networking platforms into IPv6 networks.",
     "section": "Abstract"
-   },
-   "IPv6": {
-    "role": "secondary",
-    "why": "The document defines IPv6 addressing (global and link-local) and IPv6 packet carriage over a social network, so IPv6 readers would look for it.",
-    "quote": "the IPv6 global address of the router loopback will be a /64 prefix (such as 2001: db8:face:b00c::/64) followed by the SNA identification.",
-    "section": "2.1"
-   },
-   "RIP": {
-    "role": "secondary",
-    "why": "A section is devoted to choosing the IGP and recommends RIPng over OSPFv3 for the high-latency environment.",
-    "quote": "IPoSN SHOULD implement RIPng [RFC2080], which is relatively immune to jitter and does not rely on flooding messages to all neighboring routers.",
-    "section": "3"
    }
   },
   "rejected": [
@@ -419246,47 +419223,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv6"
-   ],
-   [
-    "routing"
-   ],
-   [
-    "routing",
-    "RIP"
    ]
   ],
-  "technology": [
-   "IPv6",
-   "RIP"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer",
-   "routing"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPv6, RIP.",
+     "added": [],
+     "removed": {
+      "IPv6": {
+       "role": "secondary",
+       "why": "The document defines IPv6 addressing (global and link-local) and IPv6 packet carriage over a social network, so IPv6 readers would look for it.",
+       "quote": "the IPv6 global address of the router loopback will be a /64 prefix (such as 2001: db8:face:b00c::/64) followed by the SNA identification.",
+       "section": "2.1",
+       "review_why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+      },
+      "RIP": {
+       "role": "secondary",
+       "why": "A section is devoted to choosing the IGP and recommends RIPng over OSPFv3 for the high-latency environment.",
+       "quote": "IPoSN SHOULD implement RIPng [RFC2080], which is relatively immune to jitter and does not rely on flooding messages to all neighboring routers.",
+       "section": "3",
+       "review_why": "Rule keep_only [humor]: RIP is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPv6",
+      "RIP"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPv6",
-    "RIP"
+    "humor"
    ],
    "removed": {}
   }
@@ -446008,8 +445992,7 @@
   "year": 2010,
   "summary": "An April 1st joke RFC proposing TCP option kind 25 carrying ASCII emoticons (e.g. :) , :@ ) to denote the \"mood\" of a packet, with rules for when to mark packets happy, sad, angry, etc.",
   "tags": [
-   "humor",
-   "TCP"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -446017,12 +446000,6 @@
     "why": "The document is a 1 April parody RFC with whimsical content (packets that are amused, bored, evil; network psychologists). Readers browsing humorous RFCs would expect it.",
     "quote": "In an attempt to anthropomorphize the bit streams on countless physical layer networks throughout the world, we propose a TCP option to express packet mood",
     "section": "1. Introduction"
-   },
-   "TCP": {
-    "role": "primary",
-    "why": "The document defines a new (jocky) TCP option, its kind, length and format, and ties mood to TCP events such as retransmission, out-of-order delivery and RST.",
-    "quote": "It is proposed that option 25 (released 2000-12-18) be used to define packet mood.",
-    "section": "2. Syntax"
    }
   },
   "rejected": [
@@ -446044,37 +446021,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "transport"
-   ],
-   [
-    "transport",
-    "TCP"
    ]
   ],
-  "technology": [
-   "TCP"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "transport"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes TCP.",
+     "added": [],
+     "removed": {
+      "TCP": {
+       "role": "primary",
+       "why": "The document defines a new (jocky) TCP option, its kind, length and format, and ties mood to TCP events such as retransmission, out-of-order delivery and RST.",
+       "quote": "It is proposed that option 25 (released 2000-12-18) be used to define packet mood.",
+       "section": "2. Syntax",
+       "review_why": "Rule keep_only [humor]: TCP is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "TCP"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "TCP"
+    "humor"
    ],
    "removed": {}
   }
@@ -476547,8 +476533,7 @@
   "year": 2011,
   "summary": "An April 1st humor RFC specifying how to carry IPv6 datagrams over the avian-carrier medium of RFC 1149, covering MTU, framing, addressing, multicast, QoS, routing and multihoming.",
   "tags": [
-   "humor",
-   "IPv6"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -476556,12 +476541,6 @@
     "why": "Dated 1 April, it is a parody of RFC 1149 and RFC 2549 with carrier ages, ink colours and H5N1 quarantine. It belongs on the humor page.",
     "quote": "This document specifies a method for transmission of IPv6 datagrams over the same medium as specified for IPv4 datagrams in RFC 1149.",
     "section": "Abstract"
-   },
-   "IPv6": {
-    "role": "primary",
-    "why": "The document adapts IPv6 to a link. It covers the MTU of 1280 octets, address configuration, neighbor discovery, SLAAC and multicast mapping.",
-    "quote": "it is therefore necessary, indeed urgent, to specify a method of transmitting IPv6 datagrams [RFC2460] over the RFC 1149 medium",
-    "section": "1. Introduction"
    }
   },
   "rejected": [
@@ -476583,37 +476562,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv6"
    ]
   ],
-  "technology": [
-   "IPv6"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPv6.",
+     "added": [],
+     "removed": {
+      "IPv6": {
+       "role": "primary",
+       "why": "The document adapts IPv6 to a link. It covers the MTU of 1280 octets, address configuration, neighbor discovery, SLAAC and multicast mapping.",
+       "quote": "it is therefore necessary, indeed urgent, to specify a method of transmitting IPv6 datagrams [RFC2460] over the RFC 1149 medium",
+       "section": "1. Introduction",
+       "review_why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPv6"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPv6"
+    "humor"
    ],
    "removed": {}
   }
@@ -534893,8 +534881,7 @@
   "year": 2013,
   "summary": "An April 1 humorous Independent Submission that parodies RFC 2119 by defining additional requirement-level key words such as \"MUST (BUT WE KNOW YOU WON'T)\" and \"SHOULD CONSIDER\", each illustrated with quotes from other RFCs.",
   "tags": [
-   "humor",
-   "terminology"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -534902,12 +534889,6 @@
     "why": "The document is an April 1st parody of RFC 2119, with whimsical definitions such as the \"passive-aggressive voice\". A reader browsing humorous RFCs would expect to find it.",
     "quote": "The phrase \"MUST (BUT WE KNOW YOU WON'T)\" is used to indicate requirements that are needed to meet formal review criteria",
     "section": "1. MUST (BUT WE KNOW YOU WON'T)"
-   },
-   "terminology": {
-    "role": "secondary",
-    "why": "It is a satire of the requirements-language key words, so readers of the terminology subject (requirements language) would want it. The key-word definitions are a parody, not a real specification.",
-    "quote": "This document defines additional key words that can be used to address alternative requirements scenarios.",
-    "section": "Abstract"
    }
   },
   "rejected": [
@@ -534929,36 +534910,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet governance"
-   ],
-   [
-    "internet governance",
-    "terminology"
    ]
   ],
   "technology": [],
   "topic": [
-   "humor",
-   "internet governance",
-   "terminology"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes terminology.",
+     "added": [],
+     "removed": {
+      "terminology": {
+       "role": "secondary",
+       "why": "It is a satire of the requirements-language key words, so readers of the terminology subject (requirements language) would want it. The key-word definitions are a parody, not a real specification.",
+       "quote": "This document defines additional key words that can be used to address alternative requirements scenarios.",
+       "section": "Abstract",
+       "review_why": "Rule keep_only [humor]: terminology is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "terminology"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "terminology"
+    "humor"
    ],
    "removed": {}
   }
@@ -535055,8 +535046,7 @@
   "year": 2013,
   "summary": "An April 1st humorous RFC arguing that faster-than-light communication would make packets arrive before they are sent, analysing the TCP handshake under FTL, and recommending IETF review of protocols for FTL readiness.",
   "tags": [
-   "humor",
-   "TCP"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -535064,12 +535054,6 @@
     "why": "This is an April 1st whimsical document about a fictional FTL communication scenario, so it belongs on the humor page.",
     "quote": "The major consequence of this for Internet protocols is that packets will arrive before they are sent.",
     "section": "1. Introduction"
-   },
-   "TCP": {
-    "role": "secondary",
-    "why": "A substantial part of the body analyses how the TCP 3-way handshake and its congestion control behave under negative delay.",
-    "quote": "TCP B will receive the first SYN before TCP A transmitted it.",
-    "section": "2. Protocol Design Considerations for FTL Communication"
    }
   },
   "rejected": [
@@ -535091,37 +535075,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "transport"
-   ],
-   [
-    "transport",
-    "TCP"
    ]
   ],
-  "technology": [
-   "TCP"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "transport"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes TCP.",
+     "added": [],
+     "removed": {
+      "TCP": {
+       "role": "secondary",
+       "why": "A substantial part of the body analyses how the TCP 3-way handshake and its congestion control behave under negative delay.",
+       "quote": "TCP B will receive the first SYN before TCP A transmitted it.",
+       "section": "2. Protocol Design Considerations for FTL Communication",
+       "review_why": "Rule keep_only [humor]: TCP is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "TCP"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "TCP"
+    "humor"
    ],
    "removed": {}
   }
@@ -555384,8 +555377,7 @@
   "year": 2014,
   "summary": "April Fools' RFC extending HTCPCP (the coffee pot control protocol) to support tea brewing, adding the message/teapot media type, Alternates-based variety selection, new Accept-Additions options and status code usage.",
   "tags": [
-   "humor",
-   "HTTP"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -555393,12 +555385,6 @@
     "why": "A 1 April whimsical RFC specifying a protocol for networked teapots; the humor topic is the fitting home.",
     "quote": "This paper outlines an extension to HTCPCP to allow for pots to provide networked tea-brewing facilities.",
     "section": "Abstract"
-   },
-   "HTTP": {
-    "role": "secondary",
-    "why": "The HTTP-derived protocol is extended with BREW/POST methods, Alternates header, Accept-Additions changes and status codes 300, 403, 418, 503.",
-    "quote": "HTCPCP-TEA makes use of normal HTTP error codes and those defined in the base HTCPCP specification.",
-    "section": "2.3"
    }
   },
   "rejected": [
@@ -555412,37 +555398,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "web"
-   ],
-   [
-    "web",
-    "HTTP"
    ]
   ],
-  "technology": [
-   "HTTP"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "web"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes HTTP.",
+     "added": [],
+     "removed": {
+      "HTTP": {
+       "role": "secondary",
+       "why": "The HTTP-derived protocol is extended with BREW/POST methods, Alternates header, Accept-Additions changes and status codes 300, 403, 418, 503.",
+       "quote": "HTCPCP-TEA makes use of normal HTTP error codes and those defined in the base HTCPCP specification.",
+       "section": "2.3",
+       "review_why": "Rule keep_only [humor]: HTTP is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "HTTP"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "HTTP"
+    "humor"
    ],
    "removed": {}
   }
@@ -555452,8 +555447,7 @@
   "year": 2014,
   "summary": "An April 1st joke RFC defining the \"NSA (No Secrecy Afforded)\" X.509 certificate extension, a boolean flag indicating a certificate's private key has been shared with a third party.",
   "tags": [
-   "humor",
-   "X.509"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -555461,12 +555455,6 @@
     "why": "Published 1 April as a whimsical document with a parody extension and tongue-in-cheek security considerations (\"Secrecy is hard\").",
     "quote": "Knowledge is power, after all.",
     "section": "1. Introduction"
-   },
-   "X.509": {
-    "role": "primary",
-    "why": "The document defines a new X.509 certificate extension with an OID under id-pe, extending the RFC 5280 profile.",
-    "quote": "This document defines the NSA (No Secrecy Afforded) certificate extension appropriate for use in certain PKIX (X.509 Pubic Key Certificates) digital certificates.",
-    "section": "Abstract"
    }
   },
   "rejected": [
@@ -555484,43 +555472,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "security"
-   ],
-   [
-    "security",
-    "PKI"
-   ],
-   [
-    "security",
-    "PKI",
-    "X.509"
    ]
   ],
-  "technology": [
-   "PKI",
-   "X.509"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "security"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes X.509.",
+     "added": [],
+     "removed": {
+      "X.509": {
+       "role": "primary",
+       "why": "The document defines a new X.509 certificate extension with an OID under id-pe, extending the RFC 5280 profile.",
+       "quote": "This document defines the NSA (No Secrecy Afforded) certificate extension appropriate for use in certain PKIX (X.509 Pubic Key Certificates) digital certificates.",
+       "section": "Abstract",
+       "review_why": "Rule keep_only [humor]: X.509 is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "X.509"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "X.509"
+    "humor"
    ],
    "removed": {}
   }
@@ -584256,8 +584247,7 @@
   "year": 2015,
   "summary": "An April 1st humorous RFC defining a \"Scenic Routing Option\" IPv6 Hop-by-Hop option that steers packets over avian carriers and wireless links for maximum fresh-air time.",
   "tags": [
-   "humor",
-   "IPv6"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -584265,12 +584255,6 @@
     "why": "An April 1st parody RFC with whimsical content (pigeons, packets seeing culture), so the humor page is the right home.",
     "quote": "in the spirit of \"Green IT\", whereby packets will be routed to get as much fresh-air time as possible",
     "section": "Abstract"
-   },
-   "IPv6": {
-    "role": "secondary",
-    "why": "The document specifies a new IPv6 Hop-by-Hop option with its layout and type, so it is about extending IPv6.",
-    "quote": "The Scenic Routing Option (SRO) is placed in the IPv6 Hop-by-Hop Options Header that must be examined by every node",
-    "section": "2.1"
    }
   },
   "rejected": [
@@ -584296,37 +584280,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv6"
    ]
   ],
-  "technology": [
-   "IPv6"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPv6.",
+     "added": [],
+     "removed": {
+      "IPv6": {
+       "role": "secondary",
+       "why": "The document specifies a new IPv6 Hop-by-Hop option with its layout and type, so it is about extending IPv6.",
+       "quote": "The Scenic Routing Option (SRO) is placed in the IPv6 Hop-by-Hop Options Header that must be examined by every node",
+       "section": "2.1",
+       "review_why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPv6"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPv6"
+    "humor"
    ],
    "removed": {}
   }
@@ -584491,9 +584484,7 @@
   "year": 2015,
   "summary": "An April 1st Independent Submission defining a new ICMP message (RECN) that routers send to hosts that ignore packet loss and ECN signals, carrying a 4-byte ASCII word to be shown or spoken to the user.",
   "tags": [
-   "humor",
-   "ICMP",
-   "ECN"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -584501,18 +584492,6 @@
     "why": "Published 1 April as a parody protocol that delivers escalating ASCII words to users, with text-to-speech and a security flag from RFC 3514. Readers of humorous RFCs would expect it.",
     "quote": "A router may escalate the content in the Explicit Notification field if it determines that a sender has not adjusted its transmission rate",
     "section": "2.1"
-   },
-   "ICMP": {
-    "role": "primary",
-    "why": "The document defines a new ICMP message type for IPv4 and IPv6, including its format, type values and checksum.",
-    "quote": "This document proposes a new ICMP message that a router or host may use to advise a host to reduce the rate at which it sends",
-    "section": "Abstract"
-   },
-   "ECN": {
-    "role": "secondary",
-    "why": "The message is meant to supplement ECN, and the document motivates it by stalled ECN deployment. It does not extend ECN itself, so this is secondary.",
-    "quote": "in cases where the host ignores other signals such as packet loss and ECN",
-    "section": "1"
    }
   },
   "rejected": [
@@ -584534,53 +584513,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "ICMP"
-   ],
-   [
-    "transport"
-   ],
-   [
-    "transport",
-    "congestion control"
-   ],
-   [
-    "transport",
-    "congestion control",
-    "ECN"
    ]
   ],
-  "technology": [
-   "ECN",
-   "ICMP"
-  ],
+  "technology": [],
   "topic": [
-   "congestion control",
-   "humor",
-   "internet layer",
-   "transport"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes ICMP, ECN.",
+     "added": [],
+     "removed": {
+      "ICMP": {
+       "role": "primary",
+       "why": "The document defines a new ICMP message type for IPv4 and IPv6, including its format, type values and checksum.",
+       "quote": "This document proposes a new ICMP message that a router or host may use to advise a host to reduce the rate at which it sends",
+       "section": "Abstract",
+       "review_why": "Rule keep_only [humor]: ICMP is not among the tags kept."
+      },
+      "ECN": {
+       "role": "secondary",
+       "why": "The message is meant to supplement ECN, and the document motivates it by stalled ECN deployment. It does not extend ECN itself, so this is secondary.",
+       "quote": "in cases where the host ignores other signals such as packet loss and ECN",
+       "section": "1",
+       "review_why": "Rule keep_only [humor]: ECN is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "ICMP",
+      "ECN"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "ICMP",
-    "ECN"
+    "humor"
    ],
    "removed": {}
   }
@@ -637108,8 +637088,7 @@
   "year": 2017,
   "summary": "An April 1st parody RFC proposing complex (real plus imaginary, floating-point) addressing in IPv6, mapping two IEEE 754 64-bit values into a 128-bit address, with jokes about clouds, avian carriers, square pi and Santa Claus.",
   "tags": [
-   "humor",
-   "IPv6"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -637117,12 +637096,6 @@
     "why": "The document is an April 1st parody, with whimsical content throughout (duct tape, flat earth, Santa Claus, square pi). The humor tag fits best.",
     "quote": "Complex addressing is considered unsafe, as division by 0 still provides Not a Number (NaN) values.",
     "section": "9. Security Considerations"
-   },
-   "IPv6": {
-    "role": "secondary",
-    "why": "The joke is built on IPv6 addressing and defines a mapping of the 128-bit IPv6 address. Readers browsing IPv6 addressing would find it relevant.",
-    "quote": "The 128-bit IPv6 address is divided into two 64-bit parts, where the upper half holds the real part of the address",
-    "section": "7. IPv6 Address Mapping"
    }
   },
   "rejected": [
@@ -637144,37 +637117,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv6"
    ]
   ],
-  "technology": [
-   "IPv6"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPv6.",
+     "added": [],
+     "removed": {
+      "IPv6": {
+       "role": "secondary",
+       "why": "The joke is built on IPv6 addressing and defines a mapping of the 128-bit IPv6 address. Readers browsing IPv6 addressing would find it relevant.",
+       "quote": "The 128-bit IPv6 address is divided into two 64-bit parts, where the upper half holds the real part of the address",
+       "section": "7. IPv6 Address Mapping",
+       "review_why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPv6"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPv6"
+    "humor"
    ],
    "removed": {}
   }
@@ -637184,8 +637166,7 @@
   "year": 2017,
   "summary": "An April 1 humor RFC that parodies IPv6 transition work by requiring IPv4 nodes to set the RFC 3514 \"evil bit\" and defining an IPv6 security flag via source-address parity and a hop-by-hop User Security Flag Option with a privacy bit.",
   "tags": [
-   "humor",
-   "IPv6"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -637193,12 +637174,6 @@
     "why": "The document is an April 1st parody extending the evil bit to IPv6, with jokes such as treating all IPv4 traffic as a DDoS attack.",
     "quote": "all IPv4 nodes MUST set the security flag defined by [RFC3514] to 1.",
     "section": "2. Required Function of All IPv4 Nodes"
-   },
-   "IPv6": {
-    "role": "secondary",
-    "why": "It proposes IPv6 address-based flag semantics and a new hop-by-hop option for IPv6 packets, and discusses interface identifier selection. The subject is IPv6, even though the proposal is satirical.",
-    "quote": "the Security Flag bit for an IPv6 packet is simply the parity of the source address of the packet.",
-    "section": "3. Security Flag for IPv6 Packets"
    }
   },
   "rejected": [
@@ -637224,37 +637199,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv6"
    ]
   ],
-  "technology": [
-   "IPv6"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "internet layer"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPv6.",
+     "added": [],
+     "removed": {
+      "IPv6": {
+       "role": "secondary",
+       "why": "It proposes IPv6 address-based flag semantics and a new hop-by-hop option for IPv6 packets, and discusses interface identifier selection. The subject is IPv6, even though the proposal is satirical.",
+       "quote": "the Security Flag bit for an IPv6 packet is simply the parity of the source address of the packet.",
+       "section": "3. Security Flag for IPv6 Packets",
+       "review_why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPv6"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPv6"
+    "humor"
    ],
    "removed": {}
   }
@@ -637491,8 +637475,7 @@
   "year": 2017,
   "summary": "An April 1st humorous RFC presenting ASCII-art drawings of mythical creatures, structures and security items, with whimsical commentary and parody of RFC conventions.",
   "tags": [
-   "humor",
-   "ASCII"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -637500,12 +637483,6 @@
     "why": "The document is an April 1st joke RFC consisting of ASCII art and parody sections (Morality Considerations, Manageability), so it belongs on the humor page.",
     "quote": "This document supplies a number of representations of all manner of things (both elemental and hypothetical) supplied by some of our best collectors of curios",
     "section": "Abstract"
-   },
-   "ASCII": {
-    "role": "secondary",
-    "why": "ASCII as a medium for drawings is the document's central subject, a satirical treatment of ASCII art in RFCs. Readers browsing ASCII would plausibly want it, though it is not a technical specification.",
-    "quote": "Amongst Gutenberg's better known discoveries were the ten point font, the Courier New Font (which he is supposed to have found growing in a hedgerow close to his cottage), and the ASCII character set.",
-    "section": "1. Introduction"
    }
   },
   "rejected": [
@@ -637532,50 +637509,46 @@
     "why": "The document is about drawing pictures in plain-text ASCII, which the taxonomy covers only through the ASCII character set tag."
    }
   ],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
-   [
-    "data formats"
-   ],
-   [
-    "data formats",
-    "internationalization"
-   ],
-   [
-    "data formats",
-    "internationalization",
-    "character sets"
-   ],
-   [
-    "data formats",
-    "internationalization",
-    "character sets",
-    "ASCII"
-   ],
    [
     "humor"
    ]
   ],
-  "technology": [
-   "ASCII",
-   "character sets"
-  ],
+  "technology": [],
   "topic": [
-   "data formats",
-   "humor",
-   "internationalization"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes ASCII.",
+     "added": [],
+     "removed": {
+      "ASCII": {
+       "role": "secondary",
+       "why": "ASCII as a medium for drawings is the document's central subject, a satirical treatment of ASCII art in RFCs. Readers browsing ASCII would plausibly want it, though it is not a technical specification.",
+       "quote": "Amongst Gutenberg's better known discoveries were the ten point font, the Courier New Font (which he is supposed to have found growing in a hedgerow close to his cottage), and the ASCII character set.",
+       "section": "1. Introduction",
+       "review_why": "Rule keep_only [humor]: ASCII is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "ASCII"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "ASCII"
+    "humor"
    ],
    "removed": {}
   }
@@ -656896,9 +656869,7 @@
   "year": 2018,
   "summary": "April 1st humor RFC proposing 128-bit Unicode code points to be used as IPv6 addresses, with emoji/imoji addressing, multicast via high bit, and a Unicode-based replacement for DNS.",
   "tags": [
-   "humor",
-   "IPv6",
-   "Unicode"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -656906,18 +656877,6 @@
     "why": "An April 1st parody RFC with whimsical claims such as reducing global warming and Martian addresses called Bogons. The humor series is the main subject fit.",
     "quote": "Assuming ISO and the Unicode Consortium follow the practices of the IETF, the next Unicode code point size will be 128 bits.",
     "section": "Abstract"
-   },
-   "IPv6": {
-    "role": "secondary",
-    "why": "The joke proposal redefines IPv6 addressing, textual notation, multicast and routing, so readers of IPv6 would expect to find it.",
-    "quote": "it seems only natural to use Unicode code points for IPv6 addresses, and vice versa.",
-    "section": "3. Unicode IPv6 Addresses"
-   },
-   "Unicode": {
-    "role": "secondary",
-    "why": "The satirical proposal is to expand the Unicode code point space to 128 bits and define UTF-128. It is also about emoji code points.",
-    "quote": "Unicode [Unicode] is currently limited to 1,114,112 code points, encoded in various encoding formats (e.g., UTF-8, UTF-16, UTF-32).",
-    "section": "1. Introduction"
    }
   },
   "rejected": [
@@ -656943,53 +656902,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
-    "data formats"
-   ],
-   [
-    "data formats",
-    "internationalization"
-   ],
-   [
-    "data formats",
-    "internationalization",
-    "Unicode"
-   ],
-   [
     "humor"
-   ],
-   [
-    "internet layer"
-   ],
-   [
-    "internet layer",
-    "IPv6"
    ]
   ],
-  "technology": [
-   "IPv6",
-   "Unicode"
-  ],
+  "technology": [],
   "topic": [
-   "data formats",
-   "humor",
-   "internationalization",
-   "internet layer"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes IPv6, Unicode.",
+     "added": [],
+     "removed": {
+      "IPv6": {
+       "role": "secondary",
+       "why": "The joke proposal redefines IPv6 addressing, textual notation, multicast and routing, so readers of IPv6 would expect to find it.",
+       "quote": "it seems only natural to use Unicode code points for IPv6 addresses, and vice versa.",
+       "section": "3. Unicode IPv6 Addresses",
+       "review_why": "Rule keep_only [humor]: IPv6 is not among the tags kept."
+      },
+      "Unicode": {
+       "role": "secondary",
+       "why": "The satirical proposal is to expand the Unicode code point space to 128 bits and define UTF-128. It is also about emoji code points.",
+       "quote": "Unicode [Unicode] is currently limited to 1,114,112 code points, encoded in various encoding formats (e.g., UTF-8, UTF-16, UTF-32).",
+       "section": "1. Introduction",
+       "review_why": "Rule keep_only [humor]: Unicode is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "IPv6",
+      "Unicode"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "IPv6",
-    "Unicode"
+    "humor"
    ],
    "removed": {}
   }
@@ -673380,8 +673340,7 @@
   "year": 2019,
   "summary": "April 1st humorous RFC defining HTJP, a pseudo-protocol that inverts HTTP so clients send HTTP responses and servers reply with the HTTP requests that would elicit them.",
   "tags": [
-   "humor",
-   "HTTP"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -673389,12 +673348,6 @@
     "why": "Published 1 April as a whimsical parody protocol modelled on the Jeopardy game show, so it belongs in the humorous RFCs.",
     "quote": "The Hypertext Jeopardy Protocol (HTJP) inverts the request/response semantics of the Hypertext Transfer Protocol (HTTP).",
     "section": "Abstract"
-   },
-   "HTTP": {
-    "role": "primary",
-    "why": "The whole document defines alternative conventions on HTTP/1.1 messages. It also covers the Host header, the Date header, caches and proxies, and a new Anti-HTJP-Nonce header.",
-    "quote": "HTJP is just HTTP with some alternative conventions.",
-    "section": "3. Comparison with HTTP"
    }
   },
   "rejected": [
@@ -673412,37 +673365,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "web"
-   ],
-   [
-    "web",
-    "HTTP"
    ]
   ],
-  "technology": [
-   "HTTP"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "web"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes HTTP.",
+     "added": [],
+     "removed": {
+      "HTTP": {
+       "role": "primary",
+       "why": "The whole document defines alternative conventions on HTTP/1.1 messages. It also covers the Host header, the Date header, caches and proxies, and a new Anti-HTJP-Nonce header.",
+       "quote": "HTJP is just HTTP with some alternative conventions.",
+       "section": "3. Comparison with HTTP",
+       "review_why": "Rule keep_only [humor]: HTTP is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "HTTP"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "HTTP"
+    "humor"
    ],
    "removed": {}
   }
@@ -673452,8 +673414,7 @@
   "year": 2019,
   "summary": "An April 1st joke RFC defining four new DNS resource record types (PASSWORD, CREDITCARD, SSN, SSNPTR) for storing customer credentials, payment and identity data in the DNS to supposedly aid CPE management.",
   "tags": [
-   "humor",
-   "DNS"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -673461,12 +673422,6 @@
     "why": "Published 1 April as a parody; the proposal to put passwords, credit card numbers and SSNs in public DNS is satirical, so it belongs in the humorous RFCs.",
     "quote": "This document describes four new DNS resource record types for encoding customer information in the DNS.",
     "section": "Abstract"
-   },
-   "DNS": {
-    "role": "primary",
-    "why": "The document specifies new DNS resource record types with RDATA wire formats and discusses related RR types, so it is about DNS resource records.",
-    "quote": "This document introduces four new RRs to assist in the management of customer data by ISPs.",
-    "section": "2. Customer Management Resource Records"
    }
   },
   "rejected": [
@@ -673488,37 +673443,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "naming"
-   ],
-   [
-    "naming",
-    "DNS"
    ]
   ],
-  "technology": [
-   "DNS"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "naming"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes DNS.",
+     "added": [],
+     "removed": {
+      "DNS": {
+       "role": "primary",
+       "why": "The document specifies new DNS resource record types with RDATA wire formats and discusses related RR types, so it is about DNS resource records.",
+       "quote": "This document introduces four new RRs to assist in the management of customer data by ISPs.",
+       "section": "2. Customer Management Resource Records",
+       "review_why": "Rule keep_only [humor]: DNS is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "DNS"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "DNS"
+    "humor"
    ],
    "removed": {}
   }
@@ -690199,9 +690163,7 @@
   "year": 2020,
   "summary": "An April 1st joke RFC defining I-DUNNO, a Unicode/UTF-8-based notation that deliberately obfuscates IPv4 and IPv6 addresses to discourage human reading, with \"confusion level\" requirements.",
   "tags": [
-   "humor",
-   "UTF-8",
-   "Unicode"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -690209,18 +690171,6 @@
     "why": "Published 1 April as a parody; the whole document is a whimsical spoof of address notation and Unicode confusability.",
     "quote": "a notation designed to replace current textual representations of IP addresses with something that is not only more concise but will also discourage this small, but obviously important, subset of human activity",
     "section": "Abstract"
-   },
-   "UTF-8": {
-    "role": "secondary",
-    "why": "The notation is formed by packing address bits into UTF-8 octet sequences, and the document walks through the encoding table and bit allocation.",
-    "quote": "I-DUNNO leverages UTF-8 [RFC3629] to obfuscate IP addresses for humans.",
-    "section": "3. The Notation"
-   },
-   "Unicode": {
-    "role": "secondary",
-    "why": "Confusion levels are defined in terms of Unicode scripts, symbols, confusables, directionality and emoji, so the document is about Unicode usage, albeit satirically.",
-    "quote": "focused of late on the admirable confusion (and thus discouragement) potential of [UNICODE] as an address notation",
-    "section": "1. Introduction"
    }
   },
   "rejected": [
@@ -690242,50 +690192,54 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
-   [
-    "data formats"
-   ],
-   [
-    "data formats",
-    "internationalization"
-   ],
-   [
-    "data formats",
-    "internationalization",
-    "UTF-8"
-   ],
-   [
-    "data formats",
-    "internationalization",
-    "Unicode"
-   ],
    [
     "humor"
    ]
   ],
-  "technology": [
-   "UTF-8",
-   "Unicode"
-  ],
+  "technology": [],
   "topic": [
-   "data formats",
-   "humor",
-   "internationalization"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes UTF-8, Unicode.",
+     "added": [],
+     "removed": {
+      "UTF-8": {
+       "role": "secondary",
+       "why": "The notation is formed by packing address bits into UTF-8 octet sequences, and the document walks through the encoding table and bit allocation.",
+       "quote": "I-DUNNO leverages UTF-8 [RFC3629] to obfuscate IP addresses for humans.",
+       "section": "3. The Notation",
+       "review_why": "Rule keep_only [humor]: UTF-8 is not among the tags kept."
+      },
+      "Unicode": {
+       "role": "secondary",
+       "why": "Confusion levels are defined in terms of Unicode scripts, symbols, confusables, directionality and emoji, so the document is about Unicode usage, albeit satirically.",
+       "quote": "focused of late on the admirable confusion (and thus discouragement) potential of [UNICODE] as an address notation",
+       "section": "1. Introduction",
+       "review_why": "Rule keep_only [humor]: Unicode is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "UTF-8",
+      "Unicode"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "UTF-8",
-    "Unicode"
+    "humor"
    ],
    "removed": {}
   }
@@ -690512,10 +690466,7 @@
   "year": 2020,
   "summary": "An April 1st humorous RFC claiming quantum entanglement will yield zero RTT and break RTT-dependent mechanisms (LEDBAT, MPTCP coupled congestion control, RTP circuit breakers), suggesting RTT lower bounds and flow control.",
   "tags": [
-   "humor",
-   "LEDBAT",
-   "MPTCP",
-   "RTP congestion control"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -690523,24 +690474,6 @@
     "why": "Published 1 April as a whimsical parody of Internet-failure warnings; a reader of humorous RFCs would expect it.",
     "quote": "Worse than the millennium bug, this unexpected value is bound to cause serious Internet failures unless the specifications are fixed in time.",
     "section": "Abstract"
-   },
-   "LEDBAT": {
-    "role": "secondary",
-    "why": "Analyses in detail how LEDBAT's delay calculations and cwnd behave under zero RTT.",
-    "quote": "The Low Extra Delay Background Transfer (LEDBAT) congestion control mechanism [RFC6817] is a very interesting failure case",
-    "section": "2.1"
-   },
-   "MPTCP": {
-    "role": "secondary",
-    "why": "Examines how MPTCP's coupled congestion control divides by RTT and fails at zero RTT.",
-    "quote": "The coupled congestion control mechanism proposed for MPTCP in [RFC6356] requires calculating a value called \"alpha\".",
-    "section": "2.2"
-   },
-   "RTP congestion control": {
-    "role": "secondary",
-    "why": "Discusses how the RTP circuit breaker throughput equation breaks at zero RTT, a congestion control topic for RTP.",
-    "quote": "The RTP Circuit Breakers [RFC8083] require calculation of a well-known equation which yields the throughput of a TCP connection",
-    "section": "2.3"
    }
   },
   "rejected": [
@@ -690570,62 +690503,62 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "transport"
-   ],
-   [
-    "transport",
-    "TCP"
-   ],
-   [
-    "transport",
-    "TCP",
-    "MPTCP"
-   ],
-   [
-    "transport",
-    "congestion control"
-   ],
-   [
-    "transport",
-    "congestion control",
-    "LEDBAT"
-   ],
-   [
-    "transport",
-    "congestion control",
-    "RTP congestion control"
    ]
   ],
-  "technology": [
-   "LEDBAT",
-   "MPTCP",
-   "RTP congestion control",
-   "TCP"
-  ],
+  "technology": [],
   "topic": [
-   "congestion control",
-   "humor",
-   "transport"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes LEDBAT, MPTCP, RTP congestion control.",
+     "added": [],
+     "removed": {
+      "LEDBAT": {
+       "role": "secondary",
+       "why": "Analyses in detail how LEDBAT's delay calculations and cwnd behave under zero RTT.",
+       "quote": "The Low Extra Delay Background Transfer (LEDBAT) congestion control mechanism [RFC6817] is a very interesting failure case",
+       "section": "2.1",
+       "review_why": "Rule keep_only [humor]: LEDBAT is not among the tags kept."
+      },
+      "MPTCP": {
+       "role": "secondary",
+       "why": "Examines how MPTCP's coupled congestion control divides by RTT and fails at zero RTT.",
+       "quote": "The coupled congestion control mechanism proposed for MPTCP in [RFC6356] requires calculating a value called \"alpha\".",
+       "section": "2.2",
+       "review_why": "Rule keep_only [humor]: MPTCP is not among the tags kept."
+      },
+      "RTP congestion control": {
+       "role": "secondary",
+       "why": "Discusses how the RTP circuit breaker throughput equation breaks at zero RTT, a congestion control topic for RTP.",
+       "quote": "The RTP Circuit Breakers [RFC8083] require calculation of a well-known equation which yields the throughput of a TCP connection",
+       "section": "2.3",
+       "review_why": "Rule keep_only [humor]: RTP congestion control is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "LEDBAT",
+      "MPTCP",
+      "RTP congestion control"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "LEDBAT",
-    "MPTCP",
-    "RTP congestion control"
+    "humor"
    ],
    "removed": {}
   }
@@ -743766,16 +743699,9 @@
   "year": 2023,
   "summary": "An April 1st joke RFC that defines a \"Death\" (DTH) flag using a reserved bit in the TCP header to hint at imminent session termination, framed in anime/film death-flag tropes.",
   "tags": [
-   "TCP",
    "humor"
   ],
   "reasons": {
-   "TCP": {
-    "role": "primary",
-    "why": "The document specifies a new (satirical) TCP header flag, its sending rules and recipient behaviour, so it is about extending TCP.",
-    "quote": "uses the fourth flag bit in the TCP header to indicate likely termination of the TCP session",
-    "section": "1. Introduction"
-   },
    "humor": {
     "role": "primary",
     "why": "Published 1 April as a parody, with death-flag tropes, chainsaw killers and Hokuto-Shinken references; it belongs in the humorous RFCs series.",
@@ -743802,36 +743728,45 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "transport"
-   ],
-   [
-    "transport",
-    "TCP"
    ]
   ],
-  "technology": [
-   "TCP"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "transport"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes TCP.",
+     "added": [],
+     "removed": {
+      "TCP": {
+       "role": "primary",
+       "why": "The document specifies a new (satirical) TCP header flag, its sending rules and recipient behaviour, so it is about extending TCP.",
+       "quote": "uses the fourth flag bit in the TCP header to indicate likely termination of the TCP session",
+       "section": "1. Introduction",
+       "review_why": "Rule keep_only [humor]: TCP is not among the tags kept."
+      }
+     },
+     "order": [
+      "TCP",
+      "humor"
+     ]
+    }
+   ],
    "tags": [
-    "TCP",
     "humor"
    ],
    "removed": {}
@@ -790408,8 +790343,7 @@
   "year": 2026,
   "summary": "An April 1st parody Independent Submission that modifies the TLS 1.3 key schedule so the zero-byte IKM of the Early Secret is replaced by a SHA-256 digest of the audio of 2 Live Crew's \"Banned in the U.S.A.\", and defines two joke TLS alerts.",
   "tags": [
-   "humor",
-   "TLS"
+   "humor"
   ],
   "reasons": {
    "humor": {
@@ -790417,12 +790351,6 @@
     "why": "The document is an April 1st whimsical RFC that parodies standards-making by requiring a rap album as a cryptographic input.",
     "quote": "Implementations that omit the MAC are non-conformant with BUSA-TLS and also have questionable taste in music.",
     "section": "Abstract"
-   },
-   "TLS": {
-    "role": "secondary",
-    "why": "The joke specification changes the TLS 1.3 key schedule and defines new TLS alerts, so TLS readers would expect to find it, even though it is satirical.",
-    "quote": "BUSA-TLS modifies this as follows: Early Secret = HKDF-Extract(salt=0, IKM=MAC)",
-    "section": "5. Key Schedule Modification"
    }
   },
   "rejected": [
@@ -790444,37 +790372,46 @@
    }
   ],
   "gaps": [],
-  "review": [
-   "humor beside other tags (R16)"
-  ],
+  "review": [],
   "reviewed": false,
   "paths": [
    [
     "humor"
-   ],
-   [
-    "security"
-   ],
-   [
-    "security",
-    "TLS"
    ]
   ],
-  "technology": [
-   "TLS"
-  ],
+  "technology": [],
   "topic": [
-   "humor",
-   "security"
+   "humor"
   ],
   "tagged": {
    "model": "claude-sonnet-5-5",
    "date": "2026-11-25",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-humor-alone",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "Rule keep_only [humor]: removes TLS.",
+     "added": [],
+     "removed": {
+      "TLS": {
+       "role": "secondary",
+       "why": "The joke specification changes the TLS 1.3 key schedule and defines new TLS alerts, so TLS readers would expect to find it, even though it is satirical.",
+       "quote": "BUSA-TLS modifies this as follows: Early Secret = HKDF-Extract(salt=0, IKM=MAC)",
+       "section": "5. Key Schedule Modification",
+       "review_why": "Rule keep_only [humor]: TLS is not among the tags kept."
+      }
+     },
+     "order": [
+      "humor",
+      "TLS"
+     ]
+    }
+   ],
    "tags": [
-    "humor",
-    "TLS"
+    "humor"
    ],
    "removed": {}
   }

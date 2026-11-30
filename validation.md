@@ -37,7 +37,7 @@ Every input is committed, so a change to the figures is caused by the commit tha
 
 Both directions:
 
-- every `humor` document carries nothing else (the tagger gives a review reason to any that does; correcting it is a review);
+- every `humor` document carries nothing else (the tagger gives a review reason to any that does; the correction is a rule review with `keep_only: [humor]` (code.md, Rule reviews), and once it is applied the check expects none);
 - every day-dated document carries `humor`. This is the model's judgement now, so list the day-dated documents that lack it and read them.
 
 ### Unused and single-document tags (R9, R13)
@@ -152,20 +152,20 @@ By inspection of the tree: no tag names an IETF area, a status, a stream or a da
 
 - **Tags:** 638 — 19 roots, 290 at level 2, 280 at level 3, 49 at level 4; 556 technology, 82 topic.
 - **Coverage:** 52 untagged, of which 7 the model has not read (no text in the corpus, or awaiting a tagger run).
-- **Tags per RFC (with ancestors):** mean 3.68, median 3, max 24.
-- **Distribution:** 0:52 · 1:371 · 2:2,211 · 3:2,784 · 4:1,697 · 5:1,414 · 6:702 · 7:342 · 8:153 · 9:73 · 10:21 · 11:24 · 12:5 · 13:7 · 14:4 · 15:1 · 16:4 · 17:3 · 18:1 · 21:1 · 24:1.
+- **Tags per RFC (with ancestors):** mean 3.67, median 3, max 24.
+- **Distribution:** 0:52 · 1:413 · 2:2,208 · 3:2,761 · 4:1,691 · 5:1,408 · 6:700 · 7:341 · 8:152 · 9:73 · 10:21 · 11:24 · 12:5 · 13:7 · 14:4 · 15:1 · 16:4 · 17:3 · 18:1 · 21:1 · 24:1.
 - **Over ten tags:** 51 documents (0.5%).
 - **Unused tags (no document directly or beneath):** 0.
-- **Single-document tags:** 39 — AEGIS, AODV, ARC, BATS, BLAKE2, CyberCash, DSR, EIGRP, FFV1, GSM, HEVC, HOBA, HSRP, HSTS, IRTP, J-PAKE, JSCalendar, JSONPath, LPWAN, LoRaWAN, OPAQUE, OVSDB, PGM, RBNF, SDF, Sigfox, Speex, TBRPF, TEEP, TMux, Tetrys, VP9, Vorbis, WHIP, WebAuthn, XACML, YAML, eBPF, hash-based signatures.
-- **Humor:** 78 documents, 42 carrying other tags as well (R16).
-- **Stability replay:** 9,268 RFCs debut no tag, 576 debut one, 23 debut two, 2 debut three. 27 documents debut more than one tag.
+- **Single-document tags:** 40 — AEGIS, AODV, ARC, BATS, BLAKE2, CyberCash, DSR, EIGRP, FFV1, GSM, HEVC, HOBA, HSRP, HSTS, IRTP, J-PAKE, JSCalendar, JSONPath, LPWAN, LoRaWAN, OPAQUE, OVSDB, PGM, RBNF, SDF, Sigfox, Speex, TBRPF, TEEP, TMux, Tetrys, VP9, Vorbis, WHIP, WebAuthn, XACML, Y2K, YAML, eBPF, hash-based signatures.
+- **Humor:** 78 documents, 0 carrying other tags as well (R16).
+- **Stability replay:** 9,267 RFCs debut no tag, 578 debut one, 22 debut two, 2 debut three. 26 documents debut more than one tag.
 
 ### Served view
 
 - **Axes:** 556 technology tags, 76 topics.
-- **Zero-technology documents:** 1,182 — governance, process, humor, ARPANET-era notes, general-subject documents.
+- **Zero-technology documents:** 1,216 — governance, process, humor, ARPANET-era notes, general-subject documents.
 - **Zero-topic documents:** 52.
-- **Per RFC:** technology mean 1.81, topic mean 2.03, combined mean 3.84.
+- **Per RFC:** technology mean 1.81, topic mean 2.02, combined mean 3.83.
 - **Over ten combined:** 58 documents (0.6%); maximum 25.
-- **Documents whose only topics are roots:** 5,270.
+- **Documents whose only topics are roots:** 5,282.
 - **Topic replay:** 6 documents debut two or more topics. Debuts since 2003: emergency services (2003), NAT traversal (2003), IoT (2005), intrusion detection (2007), energy management (2012), SDN (2014), autonomic networking (2015), telemetry (2016), sustainability (2022).

@@ -2,9 +2,10 @@
 """Recorded reviews: a model re-reads a set of tagged RFCs against one concern and proposes changes;
 a person decides whether to apply them to rfc-tags.json.
 
-Usage:  python3 review.py new SLUG --by NAME      start reviews/<date>-SLUG/review.yaml to fill in
+Usage:  python3 review.py new SLUG --by NAME [--rule]   start reviews/<date>-SLUG/review.yaml to fill in
         python3 review.py scope REVIEW            list the RFCs in scope and the tags they carry now
-        python3 review.py run REVIEW              ask the model about each RFC in scope; write results.json and report.md
+        python3 review.py run REVIEW              ask the model about each RFC in scope (or apply the rule);
+                                                  write results.json and report.md
         python3 review.py report REVIEW           write report.md again from results.json
         python3 review.py apply REVIEW --by NAME [--only RFCn ...] [--except RFCn ...] [--note TEXT]
         python3 review.py decline REVIEW --by NAME --note TEXT
@@ -20,6 +21,11 @@ A review is a directory under reviews/ that holds the whole record:
 REVIEW is the directory or its name. Each RFC is reviewed in its own fresh model context (a
 sub-agent: the `claude` program, as tagger.py uses it) given the review's instructions, the
 taxonomy, the RFC's current tags with their reasoning, and its full text.
+
+A rule review (method: rule in review.yaml) uses no model: run applies a deterministic rule to each
+RFC in scope (rule: keep_only: [tags] removes every other tag; remove: [tags] removes these). A rule
+never adds a tag. Everything else (results, report, apply, decline, revert) is the same, and the
+rule is part of the instructions hash, so amending it means running the review again.
 
 Reviews are how tags change: a person opens one, runs it once, reads report.md and applies all,
 some or none of it; it can be reverted, amended and run again. Reviews are run by a person, never by CI.
@@ -64,6 +70,27 @@ scope:             # the union of these; drop the ones not used
 # model: claude-sonnet-5-5   # default: the tagger's model
 # effort: medium
 """
+RULE_TEMPLATE = """\
+# A recorded rule review: no model. Fill in title, feedback, instructions, rule and scope, then: python3 review.py run {id}
+id: {id}
+title: ''          # one line: the concern
+opened: {date}
+by: {by}           # who opened the review
+method: rule
+feedback: |
+  What was reported, by whom (or where), and about which RFC. Quote it where you can.
+instructions: |
+  The rule in words and why (cite requirements, e.g. R16). Recorded and shown in the report;
+  not sent to any model.
+rule:              # one or both; a rule never adds a tag
+  keep_only: []    # remove every tag except these
+  remove: []       # remove these tags
+scope:             # the union of these; drop the ones not used
+  tags: []         # RFCs carrying any of these tags directly
+  rfcs: []         # these RFCs
+  reviews: []      # the RFCs an earlier review covered
+"""
+RULE_KEYS = ('keep_only', 'remove')
 
 # ---- loading ------------------------------------------------------------------
 def locate(name):
@@ -77,7 +104,59 @@ def load(d):
     for k in ('id', 'title', 'feedback', 'instructions', 'scope'):
         if not r.get(k): sys.exit(f'review: {d}/review.yaml needs {k}')
     if r['id'] != d.name: sys.exit(f'review: id {r["id"]!r} does not match its directory {d.name!r}')
+    m = r.get('method') or 'model'
+    if m not in ('model', 'rule'): sys.exit(f'review: {d}/review.yaml: method must be model or rule, not {m!r}')
+    if m == 'rule':
+        given = [k for k in ('model', 'effort') if k in r]
+        if given: sys.exit(f'review: {d}/review.yaml: {" and ".join(given)} given with method: rule, which uses no model; remove {"them" if len(given) > 1 else "it"}')
+        rule = r.get('rule')
+        if not isinstance(rule, dict): sys.exit(f'review: {d}/review.yaml: method: rule needs a rule (keep_only and/or remove)')
+        extra = sorted(set(rule) - set(RULE_KEYS))
+        if extra: sys.exit(f'review: {d}/review.yaml: unknown rule key(s) {extra}; a rule has only {" and ".join(RULE_KEYS)}')
+        for k in RULE_KEYS:
+            if k in rule and not (isinstance(rule[k], list) and all(isinstance(t, str) for t in rule[k])):
+                sys.exit(f'review: {d}/review.yaml: rule {k} must be a list of tag ids')
+        if not any(rule.get(k) for k in RULE_KEYS): sys.exit(f'review: {d}/review.yaml: the rule needs keep_only or remove (a non-empty list)')
+    elif 'rule' in r: sys.exit(f'review: {d}/review.yaml: a rule is given but method is not rule')
     return r
+
+def is_rule(r):
+    return r.get('method') == 'rule'
+
+def rule_of(r):
+    """The rule as recorded: only the keys given with a non-empty list, in a fixed order."""
+    return {k: list(r['rule'][k]) for k in RULE_KEYS if r['rule'].get(k)}
+
+def rule_text(rule):
+    return '; '.join(f"{k} [{', '.join(v)}]" for k, v in rule.items())
+
+def instructions_hash(r):
+    """What the review asks, hashed: amending it means running the review again. For a model review,
+    the feedback and instructions; for a rule review, those and the rule."""
+    s = r['feedback'] + r['instructions']
+    if is_rule(r): s += json.dumps(rule_of(r), sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(s.encode()).hexdigest()[:12]
+
+def check_rule_tags(r, tax):
+    bad = [t for k, v in rule_of(r).items() for t in v if t not in tax.by_id]
+    if bad: sys.exit(f'review: the rule names unknown tag(s) {bad}')
+
+def by_rule(rule, e, tax):
+    """A rule applied to one rfc-tags.json entry: the result in the shape check() returns."""
+    before = list(e['tags']); text = rule_text(rule); remove = []
+    for t in before:
+        if 'keep_only' in rule and t not in rule['keep_only']:
+            remove.append({'id': t, 'why': f"Rule {text}: {t} is not among the tags kept."})
+        elif t in rule.get('remove', []):
+            remove.append({'id': t, 'why': f"Rule {text}: {t} is among the tags removed."})
+    gone = [x['id'] for x in remove]; after = [t for t in before if t not in gone]
+    notes = [f"{t} is a hand assignment (assignments.yaml); apply cannot remove it"
+             for t in gone if e['reasons'].get(t, {}).get('role') == 'hand' or 'hand' in e['reasons'].get(t, {})]
+    if before and not after: notes.append('no tags would remain (R7)')
+    elif after and not tax.two_axis(after)[1]: notes.append('no topic would remain (R8)')
+    why = f"Rule {text}: " + (f"removes {', '.join(gone)}." if gone else 'removes nothing; the RFC carries no tag the rule removes.')
+    return {'verdict': 'change' if gone else 'keep', 'why': why, 'before': before, 'after': after,
+            'remove': remove, 'add': [], 'notes': notes}
 
 def decision(d):
     p = d / 'decision.yaml'
@@ -183,11 +262,12 @@ def check(out, before, tax, text):
 def cmd_new(a):
     date = datetime.date.today().isoformat(); rid = f'{date}-{a.slug}'; d = ROOT / rid
     if d.exists(): sys.exit(f'review: {d} exists')
-    d.mkdir(parents=True); (d / 'review.yaml').write_text(TEMPLATE.format(id=rid, date=date, by=a.by))
+    d.mkdir(parents=True); (d / 'review.yaml').write_text((RULE_TEMPLATE if a.rule else TEMPLATE).format(id=rid, date=date, by=a.by))
     print(f'review: wrote {d}/review.yaml; fill it in, then: python3 review.py run {rid}')
 
 def cmd_scope(a):
     d = locate(a.review); r = load(d); tax, rfcs, out = context()
+    if is_rule(r): check_rule_tags(r, tax)
     ids = in_scope(r, tax, out)
     for k in ids: print(f"{k:8} {out[k]['year']}  {out[k]['title'][:60]:60}  {', '.join(out[k]['tags'])}")
     print(f'{len(ids)} RFCs in scope')
@@ -196,16 +276,18 @@ def cmd_run(a):
     d = locate(a.review); r = load(d)
     if state(d) == 'applied': sys.exit(f'review: {r["id"]} has been applied; revert it before running it again')
     tax, rfcs, out = context()
+    if is_rule(r): check_rule_tags(r, tax)
     ids = in_scope(r, tax, out)
     if a.only: ids = [k for k in ids if k in a.only]
-    model = r.get('model') or tagger.MODEL; effort = r.get('effort') or tagger.EFFORT
-    p = prompt(r, tax); phash = hashlib.sha256(p.encode()).hexdigest()[:12]
-    ihash = hashlib.sha256((r['feedback'] + r['instructions']).encode()).hexdigest()[:12]
+    ihash = instructions_hash(r)
     res_path = d / 'results.json'
     prev = json.load(open(res_path)) if res_path.exists() else None
     if prev and prev['instructions_hash'] != ihash:
         old = d / f"results-{prev['instructions_hash']}.json"; res_path.rename(old)
         print(f'review: instructions changed since the last run; earlier results kept as {old}'); prev = None
+    if is_rule(r): return run_rule(d, r, tax, rfcs, out, ids, ihash, prev)
+    model = r.get('model') or tagger.MODEL; effort = r.get('effort') or tagger.EFFORT
+    p = prompt(r, tax); phash = hashlib.sha256(p.encode()).hexdigest()[:12]
     results = prev['rfcs'] if prev and prev['prompt_hash'] == phash else {}
     todo = [k for k in ids if k not in results]
     tagger.CACHE.mkdir(exist_ok=True); pf = tagger.CACHE / f'review-prompt-{phash}.txt'; pf.write_text(p)
@@ -235,19 +317,43 @@ def cmd_run(a):
     print(f'review: {len(doc["rfcs"])} reviewed, {n} with proposed changes, {len(failed)} failed; reported cost ${cost:.2f}. '
           f'Read {d}/report.md, then apply or decline.')
 
+def run_rule(d, r, tax, rfcs, out, ids, ihash, prev):
+    """run for a rule review: the rule applied to each RFC in scope as it stands now. No model, no corpus text."""
+    rule = rule_of(r)
+    print(f'review: {r["id"]}: {len(ids)} RFCs in scope; applying the rule {rule_text(rule)} (no model)', flush=True)
+    results = {}
+    for k in ids:
+        results[k] = dict(by_rule(rule, out[k], tax), title=out[k]['title'], year=out[k]['year'], model=None)
+        v = results[k]
+        if v['verdict'] == 'change': print(f"  {k}: change  {v['before']} -> {v['after']}" + ''.join(f'  [{n}]' for n in v['notes']), flush=True)
+    doc = {'review': r['id'], 'date': datetime.date.today().isoformat(), 'method': 'rule', 'rule': rule, 'model': None, 'effort': None,
+           'instructions_hash': ihash, 'prompt_hash': None, 'index_rfcs': len(rfcs), 'cost': 0,
+           'scope': ids, 'failed': [], 'rfcs': results}
+    (d / 'results.json').write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+    write_report(d)
+    n = sum(1 for v in results.values() if v['verdict'] == 'change')
+    print(f'review: {len(results)} RFCs in scope, {n} changed by the rule. Read {d}/report.md, then apply or decline.')
+
 def write_report(d):
     r = load(d); res = json.load(open(d / 'results.json')); rs = res['rfcs']
     ch = {k: v for k, v in rs.items() if v['verdict'] == 'change'}; keep = {k: v for k, v in rs.items() if v['verdict'] == 'keep'}
     q = lambda s: '\n'.join('> ' + l for l in s.strip().split('\n'))
+    rule = res.get('rule') if res.get('method') == 'rule' else None
+    run = (f"Run {res['date']} by rule, with no model; instructions and rule {res['instructions_hash']}; "
+           f"index of {res['index_rfcs']} RFCs." if rule is not None else
+           f"Run {res['date']} with {res['model']} ({res['effort']} effort), "
+           f"one fresh context per RFC; instructions {res['instructions_hash']}, prompt {res['prompt_hash']}; "
+           f"index of {res['index_rfcs']} RFCs; reported cost ${res['cost']:.2f}.")
     L = [f"# Review {r['id']}: {r['title']}", '',
-         f"Opened {r.get('opened')} by {r.get('by')}. Run {res['date']} with {res['model']} ({res['effort']} effort), "
-         f"one fresh context per RFC; instructions {res['instructions_hash']}, prompt {res['prompt_hash']}; "
-         f"index of {res['index_rfcs']} RFCs; reported cost ${res['cost']:.2f}.", '',
+         f"Opened {r.get('opened')} by {r.get('by')}. " + run, '',
          f"**Status: {state(d)}.** {len(rs)} RFCs reviewed: {len(ch)} with proposed changes, {len(keep)} kept"
          + (f", {len(res['failed'])} failed ({' '.join(res['failed'])})" if res['failed'] else '') + '.', '',
-         '## Feedback', '', q(r['feedback']), '', '## Instructions', '', q(r['instructions']), '',
-         '## Scope', '', '; '.join(f"{k}: {', '.join(map(str, v))}" for k, v in r['scope'].items() if v), '',
-         '## Proposed changes', '']
+         '## Feedback', '', q(r['feedback']), '', '## Instructions', '', q(r['instructions']), '']
+    if rule is not None:
+        L += ['## Rule', '', *[f"- {k}: {', '.join(v)}" for k, v in rule.items()], '',
+              'A rule removes tags and never adds one.', '']
+    L += ['## Scope', '', '; '.join(f"{k}: {', '.join(map(str, v))}" for k, v in r['scope'].items() if v), '',
+          '## Proposed changes', '']
     if not ch: L.append('None.')
     for k, v in ch.items():
         L += [f"### {k} ({v['year']}) {v['title']}", '', f"Before: {', '.join(v['before']) or '(none)'}  ",
@@ -272,8 +378,8 @@ def cmd_apply(a):
     d = locate(a.review); r = load(d)
     if state(d) == 'applied': sys.exit(f'review: {r["id"]} has already been applied')
     res = json.load(open(d / 'results.json'))
-    ihash = hashlib.sha256((r['feedback'] + r['instructions']).encode()).hexdigest()[:12]
-    if res['instructions_hash'] != ihash: sys.exit('review: the instructions changed after the last run; run the review again first')
+    if res['instructions_hash'] != instructions_hash(r):
+        sys.exit('review: the instructions' + (' or rule' if is_rule(r) else '') + ' changed after the last run; run the review again first')
     tax, rfcs, out = context()
     store = store_of(tax, rfcs, out)
     ch = [k for k, v in res['rfcs'].items() if v['verdict'] == 'change']
@@ -337,7 +443,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter,
                                  epilog=textwrap.dedent(__doc__.split('\n', 1)[1]))
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('new'); p.add_argument('slug'); p.add_argument('--by', required=True); p.set_defaults(f=cmd_new)
+    p = sub.add_parser('new'); p.add_argument('slug'); p.add_argument('--by', required=True)
+    p.add_argument('--rule', action='store_true', help='a rule review (no model) instead of a model review'); p.set_defaults(f=cmd_new)
     p = sub.add_parser('scope'); p.add_argument('review'); p.set_defaults(f=cmd_scope)
     p = sub.add_parser('run'); p.add_argument('review'); p.add_argument('--jobs', type=int, default=6)
     p.add_argument('--only', nargs='+', metavar='RFCn', help='review only these RFCs in scope (others keep their results)')

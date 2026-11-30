@@ -7,10 +7,10 @@ tags:
   desc: Naming and name resolution in general, not specific to one system
   stats:
     direct: 16
-    total: 718
+    total: 716
     first_year: 1971
     last_year: 2026
-    served: 718
+    served: 716
 - id: DNS
   uuid: 1b6d347a-cc55-4d78-ace9-45ba51f04f3b
   slug: dns
@@ -18,8 +18,8 @@ tags:
   kind: technology
   desc: 'DNS (Domain Name System): protocol, resource records, resolver and server behaviour, operations'
   stats:
-    direct: 272
-    total: 427
+    direct: 271
+    total: 426
     first_year: 1982
     last_year: 2026
 - id: DNSSEC
@@ -339,8 +339,8 @@ tags:
   kind: technology
   desc: 'Hostnames: host naming conventions and host tables'
   stats:
-    direct: 36
-    total: 36
+    direct: 35
+    total: 35
     first_year: 1971
     last_year: 2017
 - id: handle system
@@ -361,10 +361,10 @@ tags:
   desc: 'The web in general: architecture and cross-protocol web matters'
   stats:
     direct: 5
-    total: 488
+    total: 485
     first_year: 1994
     last_year: 2026
-    served: 488
+    served: 485
 - id: robots.txt
   uuid: d5c7e269-6eb0-49d2-bcbb-b4fc61dd75f8
   slug: robotstxt
@@ -394,8 +394,8 @@ tags:
   kind: technology
   desc: 'HTTP (Hypertext Transfer Protocol): semantics, syntax, extensions'
   stats:
-    direct: 94
-    total: 215
+    direct: 91
+    total: 212
     first_year: 1994
     last_year: 2026
 - id: HTTP/2
@@ -537,8 +537,8 @@ tags:
   kind: technology
   desc: 'URIs (Uniform Resource Identifiers): syntax, schemes, resolution, templates'
   stats:
-    direct: 119
-    total: 212
+    direct: 118
+    total: 211
     first_year: 1994
     last_year: 2025
 - id: URN
@@ -697,10 +697,10 @@ tags:
   desc: 'Messaging in general: store-and-forward and interpersonal message systems'
   stats:
     direct: 5
-    total: 949
+    total: 947
     first_year: 1971
     last_year: 2026
-    served: 949
+    served: 947
 - id: email
   uuid: 1623c220-7371-45c5-9cd3-2cb2a56f4770
   slug: email
@@ -912,8 +912,8 @@ tags:
   kind: technology
   desc: 'MIME (Multipurpose Internet Mail Extensions): body structure and encodings'
   stats:
-    direct: 99
-    total: 360
+    direct: 98
+    total: 358
     first_year: 1984
     last_year: 2026
 - id: media types
@@ -923,8 +923,8 @@ tags:
   kind: technology
   desc: Media (MIME) type registrations and registry rules
   stats:
-    direct: 281
-    total: 281
+    direct: 280
+    total: 280
     first_year: 1992
     last_year: 2026
 - id: instant messaging
@@ -1735,10 +1735,10 @@ tags:
   desc: 'Routing in general: routers, routing systems and cross-protocol routing matters'
   stats:
     direct: 7
-    total: 1845
+    total: 1844
     first_year: 1981
     last_year: 2026
-    served: 1868
+    served: 1867
 - id: routing architecture
   uuid: a9e50979-c226-4794-a605-8c6de13c2ec5
   slug: routing-architecture
@@ -1920,8 +1920,8 @@ tags:
   kind: technology
   desc: Routing Information Protocol (RIP, RIPv2, RIPng)
   stats:
-    direct: 27
-    total: 27
+    direct: 26
+    total: 26
     first_year: 1987
     last_year: 2020
 - id: Babel
@@ -2749,10 +2749,10 @@ tags:
   desc: Transport protocols and transport-layer services in general
   stats:
     direct: 16
-    total: 808
+    total: 802
     first_year: 1969
     last_year: 2026
-    served: 808
+    served: 802
 - id: transport mapping
   uuid: 20079122-7a76-480b-93a6-615e4b6178f0
   slug: transport-mapping
@@ -2849,8 +2849,8 @@ tags:
   kind: technology
   desc: 'TCP (Transmission Control Protocol): protocol, extensions, implementation'
   stats:
-    direct: 192
-    total: 204
+    direct: 188
+    total: 199
     first_year: 1974
     last_year: 2026
 - id: MPTCP
@@ -2860,8 +2860,8 @@ tags:
   kind: technology
   desc: Multipath TCP (MPTCP)
   stats:
-    direct: 16
-    total: 16
+    direct: 15
+    total: 15
     first_year: 2011
     last_year: 2025
 - id: tcpcrypt
@@ -2884,8 +2884,8 @@ tags:
   kind: technology
   desc: UDP (User Datagram Protocol) and its usage guidelines
   stats:
-    direct: 32
-    total: 36
+    direct: 31
+    total: 35
     first_year: 1980
     last_year: 2026
 - id: UDP-Lite
@@ -2951,10 +2951,10 @@ tags:
   desc: Congestion control and avoidance across transports
   stats:
     direct: 94
-    total: 174
+    total: 172
     first_year: 1974
     last_year: 2026
-    served: 174
+    served: 172
 - id: RTP congestion control
   uuid: ad085cd4-8a37-4f1f-8aa5-f9d1e0977ed1
   slug: rtp-congestion-control
@@ -2962,8 +2962,8 @@ tags:
   kind: technology
   desc: Congestion control for interactive real-time media over RTP (NADA, SCReAM, GCC)
   stats:
-    direct: 14
-    total: 14
+    direct: 13
+    total: 13
     first_year: 2014
     last_year: 2023
 - id: ECN
@@ -2975,8 +2975,8 @@ tags:
   implies:
   - congestion control
   stats:
-    direct: 44
-    total: 44
+    direct: 43
+    total: 43
     first_year: 1991
     last_year: 2026
 - id: AQM
@@ -3027,8 +3027,8 @@ tags:
   implies:
   - congestion control
   stats:
-    direct: 5
-    total: 5
+    direct: 4
+    total: 4
     first_year: 2011
     last_year: 2025
 - id: CUBIC
@@ -3332,10 +3332,10 @@ tags:
   desc: 'The IP layer in general: datagram delivery, the protocol suite, network-layer matters'
   stats:
     direct: 7
-    total: 1362
+    total: 1350
     first_year: 1976
     last_year: 2026
-    served: 1362
+    served: 1350
 - id: ICN
   uuid: 0f2f9335-2b3d-4ee7-9d33-272ebef5b804
   slug: icn
@@ -3367,8 +3367,8 @@ tags:
   kind: technology
   desc: 'IPv6 (Internet Protocol version 6): specification, addressing, deployment'
   stats:
-    direct: 202
-    total: 455
+    direct: 195
+    total: 448
     first_year: 1995
     last_year: 2026
 - id: neighbor discovery
@@ -3564,8 +3564,8 @@ tags:
   kind: technology
   desc: IPv4 (Internet Protocol version 4) and its address lifecycle
   stats:
-    direct: 72
-    total: 72
+    direct: 70
+    total: 70
     first_year: 1980
     last_year: 2020
 - id: addressing
@@ -3713,8 +3713,8 @@ tags:
   kind: technology
   desc: ICMP (Internet Control Message Protocol) for IPv4 and IPv6
   stats:
-    direct: 70
-    total: 70
+    direct: 69
+    total: 69
     first_year: 1981
     last_year: 2024
 - id: router alert
@@ -3746,11 +3746,11 @@ tags:
   kind: topic
   desc: 'Tunneling: IP-in-IP encapsulation and generic tunnelling'
   stats:
-    direct: 43
-    total: 69
+    direct: 42
+    total: 68
     first_year: 1989
     last_year: 2024
-    served: 207
+    served: 206
 - id: GRE
   uuid: 8095a122-a189-4dee-88f0-eef323d483dc
   slug: gre
@@ -3941,8 +3941,8 @@ tags:
   kind: technology
   desc: 'IPng (IP Next Generation): the historic candidate protocols TUBA, PIP, SIPP and TP/IX'
   stats:
-    direct: 43
-    total: 43
+    direct: 42
+    total: 42
     first_year: 1992
     last_year: 2018
 - id: DECnet
@@ -3985,10 +3985,10 @@ tags:
   desc: Link and data-link layers in general, not specific to one medium
   stats:
     direct: 18
-    total: 635
+    total: 634
     first_year: 1972
     last_year: 2026
-    served: 635
+    served: 634
 - id: PPP
   uuid: bd0e0eb9-9243-4f2d-81eb-8b58607a9f2f
   slug: ppp
@@ -4306,8 +4306,8 @@ tags:
   kind: technology
   desc: IP and multi-access protocols over SONET/SDH (Synchronous Optical Networking / Synchronous Digital Hierarchy)
   stats:
-    direct: 23
-    total: 32
+    direct: 22
+    total: 31
     first_year: 1994
     last_year: 2011
 - id: MAPOS
@@ -4394,10 +4394,10 @@ tags:
   desc: 'Security in general: threat models, guidance and handbooks not specific to one mechanism'
   stats:
     direct: 27
-    total: 1492
+    total: 1488
     first_year: 1972
     last_year: 2026
-    served: 2095
+    served: 2091
 - id: TLS
   uuid: 4aabde5b-c39a-442c-baf6-6695b1d7bcb9
   slug: tls
@@ -4405,8 +4405,8 @@ tags:
   kind: technology
   desc: 'TLS (Transport Layer Security): protocol, extensions, deployment guidance'
   stats:
-    direct: 176
-    total: 204
+    direct: 175
+    total: 203
     first_year: 1999
     last_year: 2026
 - id: DTLS
@@ -4505,7 +4505,7 @@ tags:
   desc: PKI (Public Key Infrastructure) for the Internet
   stats:
     direct: 69
-    total: 234
+    total: 233
     first_year: 1989
     last_year: 2026
 - id: X.509
@@ -4515,8 +4515,8 @@ tags:
   kind: technology
   desc: X.509 (ITU-T X.509 public key certificates) certificates and profiles
   stats:
-    direct: 140
-    total: 140
+    direct: 139
+    total: 139
     first_year: 1989
     last_year: 2026
 - id: OCSP
@@ -5114,8 +5114,8 @@ tags:
   kind: technology
   desc: Firewalls and middlebox security traversal
   stats:
-    direct: 45
-    total: 54
+    direct: 43
+    total: 52
     first_year: 1994
     last_year: 2024
 - id: I2NSF
@@ -5621,10 +5621,10 @@ tags:
   desc: 'Network operations and management: manageability, operational considerations, Network management architectures and operational practice'
   stats:
     direct: 39
-    total: 1236
+    total: 1234
     first_year: 1970
     last_year: 2026
-    served: 1242
+    served: 1240
 - id: SNMP
   uuid: bdb1bbde-ffe4-4994-a7ca-8f5d9c36e6e4
   slug: snmp
@@ -5635,7 +5635,7 @@ tags:
   - network management
   stats:
     direct: 115
-    total: 547
+    total: 546
     first_year: 1988
     last_year: 2026
 - id: MIB
@@ -5647,8 +5647,8 @@ tags:
   implies:
   - network management
   stats:
-    direct: 491
-    total: 491
+    direct: 490
+    total: 490
     first_year: 1988
     last_year: 2026
 - id: RMON
@@ -6006,11 +6006,11 @@ tags:
   kind: topic
   desc: Y2K (Year 2000) readiness
   stats:
-    direct: 2
-    total: 2
+    direct: 1
+    total: 1
     first_year: 1999
     last_year: 1999
-    served: 2
+    served: 1
 - id: sustainability
   uuid: 51cb07c4-648e-4e1c-b401-4617b6df0b1e
   slug: sustainability
@@ -6067,10 +6067,10 @@ tags:
   desc: Application protocols in general
   stats:
     direct: 5
-    total: 868
+    total: 865
     first_year: 1969
     last_year: 2026
-    served: 868
+    served: 865
 - id: FTP
   uuid: 3c59af05-8eb7-475f-bee2-2b5e1dbd8114
   slug: ftp
@@ -6100,8 +6100,8 @@ tags:
   kind: technology
   desc: The Telnet protocol and its options
   stats:
-    direct: 178
-    total: 178
+    direct: 176
+    total: 176
     first_year: 1969
     last_year: 2008
 - id: Gopher
@@ -6166,10 +6166,10 @@ tags:
   kind: technology
   desc: 'The TCP/UDP small services: Echo, Discard, Chargen, QOTD, Daytime, Active Users'
   stats:
-    direct: 17
-    total: 17
+    direct: 16
+    total: 16
     first_year: 1972
-    last_year: 2001
+    last_year: 1986
 - id: e-commerce
   uuid: fb323bd3-54bc-4c21-96ee-836d16e1eb53
   slug: e-commerce
@@ -6613,10 +6613,10 @@ tags:
   desc: Data formats, encodings and representations in general
   stats:
     direct: 3
-    total: 394
+    total: 387
     first_year: 1968
     last_year: 2026
-    served: 394
+    served: 387
 - id: ABNF
   uuid: 8a7343b6-81f9-4665-ae41-304798f6d221
   slug: abnf
@@ -6657,9 +6657,9 @@ tags:
   kind: technology
   desc: 'Date and time representation: Internet timestamps (RFC 3339) and extensions'
   stats:
-    direct: 7
-    total: 7
-    first_year: 1999
+    direct: 6
+    total: 6
+    first_year: 2002
     last_year: 2024
 - id: XML
   uuid: 6b2afb2b-35bd-4e7b-b6bc-388c2258f7d9
@@ -6668,8 +6668,8 @@ tags:
   kind: technology
   desc: XML (Extensible Markup Language) usage in protocols and XML-based formats
   stats:
-    direct: 70
-    total: 70
+    direct: 69
+    total: 69
     first_year: 1998
     last_year: 2025
 - id: JSON
@@ -6767,11 +6767,11 @@ tags:
   kind: topic
   desc: Internationalization of text in protocols
   stats:
-    direct: 18
-    total: 128
+    direct: 17
+    total: 123
     first_year: 1969
     last_year: 2025
-    served: 178
+    served: 173
 - id: UTF-8
   uuid: 1c07ddbf-e65b-4d25-89ae-b1af6ce79ad9
   slug: utf-8
@@ -6781,10 +6781,10 @@ tags:
   implies:
   - internationalization
   stats:
-    direct: 14
-    total: 14
+    direct: 13
+    total: 13
     first_year: 1996
-    last_year: 2020
+    last_year: 2018
 - id: Unicode
   uuid: 5f37c3d9-0e68-430a-bfc0-81a590dfce36
   slug: unicode
@@ -6794,8 +6794,8 @@ tags:
   implies:
   - internationalization
   stats:
-    direct: 24
-    total: 24
+    direct: 21
+    total: 21
     first_year: 1994
     last_year: 2025
 - id: character sets
@@ -6806,7 +6806,7 @@ tags:
   desc: Character set registration and use
   stats:
     direct: 42
-    total: 58
+    total: 57
     first_year: 1969
     last_year: 2022
 - id: ASCII
@@ -6816,10 +6816,10 @@ tags:
   kind: technology
   desc: ASCII (American Standard Code for Information Interchange), the seven-bit coded character set and its use in text interchange
   stats:
-    direct: 11
-    total: 11
+    direct: 10
+    total: 10
     first_year: 1969
-    last_year: 2017
+    last_year: 1974
 - id: EBCDIC
   uuid: b89d953a-c748-4042-84fc-58d69d748001
   slug: ebcdic
@@ -7203,10 +7203,10 @@ tags:
   desc: 'Internet Governance: how the Internet and its standards are governed, administered, developed and published'
   stats:
     direct: 18
-    total: 603
+    total: 600
     first_year: 1969
     last_year: 2026
-    served: 603
+    served: 600
 - id: IETF process
   uuid: 8714614e-dda6-4c68-ab03-81aec52f54ad
   slug: ietf-process
@@ -7214,11 +7214,11 @@ tags:
   kind: topic
   desc: 'IETF Process (Internet Engineering Task Force process): IETF standards process, procedures and administration'
   stats:
-    direct: 190
-    total: 207
+    direct: 189
+    total: 206
     first_year: 1984
     last_year: 2026
-    served: 207
+    served: 206
 - id: NomCom
   uuid: 77c69b13-cbb1-4318-be87-9cf87a860ea1
   slug: nomcom
@@ -7238,11 +7238,11 @@ tags:
   kind: topic
   desc: IPR (Intellectual Property Rights), copyright and trust legal provisions
   stats:
-    direct: 36
-    total: 36
+    direct: 35
+    total: 35
     first_year: 1991
     last_year: 2020
-    served: 36
+    served: 35
 - id: IANA
   uuid: a629b666-28dc-4287-8496-51acc5269a93
   slug: iana
@@ -7250,11 +7250,11 @@ tags:
   kind: topic
   desc: IANA (Internet Assigned Numbers Authority) registries, considerations guidance and stewardship
   stats:
-    direct: 198
-    total: 198
+    direct: 197
+    total: 197
     first_year: 1971
     last_year: 2026
-    served: 198
+    served: 197
 - id: RFC series
   uuid: e3098dec-bc74-47f2-a0f4-e58afaa383aa
   slug: rfc-series
@@ -7297,11 +7297,11 @@ tags:
   kind: topic
   desc: 'Terminology: glossaries, definitions and requirements language'
   stats:
-    direct: 35
-    total: 35
+    direct: 34
+    total: 34
     first_year: 1990
     last_year: 2026
-    served: 35
+    served: 34
 - id: workshop reports
   uuid: 80099648-45c2-41f6-99a6-332ac7014855
   slug: workshop-reports
@@ -7320,33 +7320,33 @@ tags:
   kind: topic
   desc: 'Internet Architecture: architectural principles of the Internet'
   stats:
-    direct: 71
-    total: 71
+    direct: 70
+    total: 70
     first_year: 1971
     last_year: 2026
-    served: 71
+    served: 70
 - id: internet history
   uuid: e1dbb83a-b3a7-462d-b500-38aaf6ca3693
   slug: internet-history
   kind: topic
   desc: 'Internet History: histories and retrospectives of the Internet and its protocols'
   stats:
-    direct: 42
-    total: 42
+    direct: 40
+    total: 40
     first_year: 1971
     last_year: 2023
-    served: 42
+    served: 40
 - id: ARPANET
   uuid: c5451d55-f95d-436a-a4b6-e499797c9625
   slug: arpanet
   kind: topic
   desc: 'The ARPANET (Advanced Research Projects Agency Network): its host and network protocols, operations and working notes'
   stats:
-    direct: 484
-    total: 610
+    direct: 482
+    total: 608
     first_year: 1969
     last_year: 2012
-    served: 610
+    served: 608
 - id: NCP
   uuid: 1909b158-0bf2-46a6-a622-2e59501c8c4a
   slug: ncp

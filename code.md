@@ -10,8 +10,8 @@ How the tag system is built: the input corpus, the taxonomy file, the tagger tha
 |---|---|
 | `assignments.yaml` | Hand assignments: one entry per RFC a person has corrected or confirmed — tags to add or remove, a reason, who and when. Applied after the model's assignment; a document with an entry is reviewed. Optional, for correcting one document; a class of documents is a review. Empty: the entries that corrected the former rule engine did not carry over |
 | `tagging_instructions.md` | What the model is told: what a tag means, how to choose, and what to return. The taxonomy is appended to it at run time. Changing it changes what the tagger assigns to RFCs it tags afterwards, and no existing assignment |
-| `reviews/` | Recorded reviews (see Reviews): one directory per review holding the concern, the instructions the model was given, what it proposed for each RFC and what a person decided. `review.yaml` in each is written by a person; the rest by `review.py` |
-| `review_instructions.md` | What the reviewing model is told about every review: what a tag means, to answer only the review's question, and what to return. Each review's own feedback and instructions, then the taxonomy, are appended to it |
+| `reviews/` | Recorded reviews (see Reviews): one directory per review holding the concern, the instructions (and, for a rule review, the rule), what the review proposed for each RFC and what a person decided. `review.yaml` in each is written by a person; the rest by `review.py` |
+| `review_instructions.md` | What the reviewing model is told about every model review (a rule review uses no model): what a tag means, to answer only the review's question, and what to return. Each review's own feedback and instructions, then the taxonomy, are appended to it |
 | `taxonomy.yaml` | Every tag with its parent, kind, description, decomposition and implied topics. Each entry also carries a generated `stats` block (see below) that `regen.py` rewrites and curators do not edit |
 
 ### Code
@@ -19,7 +19,7 @@ How the tag system is built: the input corpus, the taxonomy file, the tagger tha
 | File | Purpose |
 |---|---|
 | `tagger.py` | Has a model read each RFC with the taxonomy and choose its tags with reasons; applies the hand assignments; writes `rfc-tags.json`. Needs the `claude` command-line program and the RFC texts (see Assignment). `--no-model` calls no model; `--check` writes nothing and fails if rebuilding `rfc-tags.json` from the committed files would change it |
-| `review.py` | Runs a recorded review: a model re-reads each RFC in the review's scope against its instructions and proposes tags to remove or add; a person then applies the result to `rfc-tags.json`, declines it, or later reverts it (see Reviews) |
+| `review.py` | Runs a recorded review: a model re-reads each RFC in the review's scope against its instructions and proposes tags to remove or add, or, for a rule review, a fixed rule proposes tags to remove; a person then applies the result to `rfc-tags.json`, declines it, or later reverts it (see Reviews) |
 | `engine.py` | Reads and validates `taxonomy.yaml` and `assignments.yaml`; derives paths and the two-axis view. Used by `tagger.py` and `regen.py` |
 | `make_corpus_from_index.py` | Builds `rfcs.json` (one record per line) from the RFC Editor's `rfc-index.xml`, which it downloads fresh unless given `--no-fetch`; prints the index's date, size and RFC count. Run by a curator before tagging newly published RFCs |
 | `make_corpus_from_local.py` | Builds `rfcs.json` from a directory of per-RFC metadata files instead |
@@ -190,7 +190,7 @@ A run over the whole corpus sends every RFC's text to the model: budget for it. 
 
 ### What the tagger does not decide
 
-The model's list is kept as given, in its order, apart from the checks above. In particular a tag may sit beside its own ancestor when the model judged the document to be about both. Nothing enforces R16: a document tagged `humor` beside other tags gets a review reason, not a correction.
+The model's list is kept as given, in its order, apart from the checks above. In particular a tag may sit beside its own ancestor when the model judged the document to be about both. Nothing enforces R16: a document tagged `humor` beside other tags gets a review reason, not a correction; the correction is a rule review (see Reviews).
 
 Every RFC's `review` list says what a person should check: the model has not tagged it; a possible quote error (the quote was not found in the text); the model left a tag's reasoning or quote as a placeholder ("placeholder", "x" or empty), or wrote reasoning that argues against the tag ("this id is invalid and must be dropped", often wrongly claiming the tag is not in the taxonomy), which happens because the model names a tag before writing its evidence and cannot take it back; the text was cut; the model chose a tag that does not exist, or one since removed from the taxonomy; the result has no tags (R7), no topic (R8) or `humor` beside other tags (R16); or it shares no tag, counting ancestors, with the RFC that obsoletes it or that it obsoletes. An empty list does not mean the assignment is right.
 
@@ -198,10 +198,10 @@ Every RFC's `review` list says what a person should check: the model has not tag
 
 ## Reviews
 
-Recorded reviews are how tags change. A change to the model's tags for a class of documents, whether prompted by feedback, a new tag or a changed description, is made through a review, not by editing `rfc-tags.json`, re-tagging, or adding hand assignments. A person starts a review, runs it once (again only if its instructions prove wrong), and decides what to do with the result; no build runs one. The review keeps the feedback, the instructions the model was given, every RFC it looked at, what it proposed for each and why, and what a person decided, so anyone can see why a document's tags changed and the review can be run again with amended instructions.
+Recorded reviews are how tags change. A change to the model's tags for a class of documents, whether prompted by feedback, a new tag or a changed description, is made through a review, not by editing `rfc-tags.json`, re-tagging, or adding hand assignments. A person starts a review, runs it once (again only if its instructions prove wrong), and decides what to do with the result; no build runs one. The review keeps the feedback, the instructions it ran with, every RFC it looked at, what it proposed for each and why, and what a person decided, so anyone can see why a document's tags changed and the review can be run again with amended instructions.
 
 1. **Open it.** `python3 review.py new <slug> --by <name>` writes `reviews/<date>-<slug>/review.yaml`. Fill in `title` (the concern), `feedback` (what was reported, by whom or where, about which RFC), `instructions` (what the reviewer is to check and do in each case, which tags it may remove or add, and that it changes nothing else), and `scope`: RFCs carrying any of `tags` directly, the RFCs listed in `rfcs`, and the RFCs earlier `reviews` covered. `python3 review.py scope <review>` lists them. Write instructions for the class of documents the feedback is an example of, not for the one document reported.
-2. **Run it.** `python3 review.py run <review>` asks the model about each RFC in scope, one fresh context per RFC (a sub-agent: the `claude` program, as for the tagger), given `review_instructions.md`, the review's feedback and instructions, the taxonomy, the RFC's current tags with their reasoning, and its full text. It returns `keep` or `change`, its reasoning, and tags to remove and to add, each added tag with a quote checked against the text as the tagger's are. A tag the RFC does not carry cannot be removed and one not in the taxonomy cannot be added; either leaves a note. The results go to `results.json` and, for reading, `report.md`. The model and effort default to the tagger's; `review.yaml` may set `model` and `effort`. `--only RFCn ...` runs part of the scope, for a trial; a later run asks only about the RFCs not yet answered.
+2. **Run it.** `python3 review.py run <review>` asks the model about each RFC in scope (a rule review applies its rule instead; see Rule reviews below), one fresh context per RFC (a sub-agent: the `claude` program, as for the tagger), given `review_instructions.md`, the review's feedback and instructions, the taxonomy, the RFC's current tags with their reasoning, and its full text. It returns `keep` or `change`, its reasoning, and tags to remove and to add, each added tag with a quote checked against the text as the tagger's are. A tag the RFC does not carry cannot be removed and one not in the taxonomy cannot be added; either leaves a note. The results go to `results.json` and, for reading, `report.md`. The model and effort default to the tagger's; `review.yaml` may set `model` and `effort`. `--only RFCn ...` runs part of the scope, for a trial; a later run asks only about the RFCs not yet answered.
 3. **Amend and run again** if the report shows the instructions were wrong or unclear: edit `instructions` and run again. The earlier results are kept as `results-<hash>.json`, and every RFC is asked again.
 4. **Decide.** The person running the review reads `report.md` and either applies it, `python3 review.py apply <review> --by <name>` (all proposed changes; `--only` or `--except RFCn ...` to take some, `--note` to say why), or declines it, `python3 review.py decline <review> --by <name> --note <why>`. The decision goes to `decision.yaml` and into `report.md`. Run `regen.py` afterwards for the stats and figures.
 5. **Commit** the review directory, the changed `rfc-tags.json` and the regenerated files together, on a branch, through a pull request like any other change. The report is the PR's evidence: every RFC whose tags change, before and after, and why.
@@ -209,6 +209,27 @@ Recorded reviews are how tags change. A change to the model's tags for a class o
 Applying a review changes the model's results as stored in `rfc-tags.json`, and nothing else: `assignments.yaml` is not touched and the RFCs are not marked reviewed. A tag the review removed leaves the entry's `tags`; the tagger's reasoning for it, with the review's, is kept in `tagged.reviews`. A tag it added carries the review's id in its `reasons` entry (`review`). An RFC whose tags have changed since the review ran is skipped and named. `python3 review.py revert <review> --by <name> --note <why>` undoes an applied review in every RFC that still carries its changes; revert, amend and run again to replace an applied review's results.
 
 Re-tagging an RFC with `tagger.py` replaces its whole result, including changes reviews made to it; the tagger names such RFCs when it starts. If the review's concern still applies, fix the class in `tagging_instructions.md` or the tag's description as well, or run the review again over the re-tagged RFCs (`scope: reviews: [<id>]`).
+
+### Rule reviews
+
+A rule review is a recorded review that applies a fixed rule instead of asking a model. Use one for a mechanical change that follows from a requirement or a decided rule and needs no reading of the documents: the first is R16, every RFC tagged `humor` carries `humor` and nothing else. The change is recorded as a model review's is, so it can itself be reviewed, run again with an amended rule, and undone.
+
+`python3 review.py new <slug> --by <name> --rule` writes the template. `review.yaml` has the same fields as a model review's, plus `method: rule` and a `rule` block:
+
+```yaml
+method: rule            # absent or `model`: a model review
+instructions: |
+  The rule in words and why, citing the requirement (e.g. R16).
+rule:
+  keep_only: [humor]    # remove every tag except these
+  # remove: [tag, ...]  # remove these tags
+scope:
+  tags: [humor]
+```
+
+`instructions` is still required: it is the human statement of the rule, recorded and shown in the report, and sent to no model. The rule needs `keep_only`, `remove` or both; every tag it names must exist in the taxonomy, and any other key is an error. `model` and `effort` are an error with `method: rule`. For each RFC in scope the review removes the tags not in `keep_only` and the tags in `remove` that the RFC carries, and gives the rule as the reason (for example "Rule keep_only [humor]: removes ARPANET, internet architecture."). A rule cannot add a tag: an added tag needs evidence from the document, which only a model review or a person provides.
+
+`run` needs no model, no corpus text and no `claude` program, and costs nothing; `results.json` records `method: rule`, the rule and `model: null`, and `report.md` says the review ran by rule and shows it. Everything else is as for a model review: the same files, the same decision, `apply`, `decline` and `revert`, and the same checks (an RFC whose tags changed since the run is skipped and named). Amending the rule works like amending instructions: the recorded hash covers the feedback, the instructions and the rule, so `apply` refuses until the review is run again, and the earlier results are kept as `results-<hash>.json`.
 
 ## Recording a hand assignment
 
