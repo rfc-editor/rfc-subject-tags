@@ -798832,6 +798832,94 @@
    "removed": {}
   }
  },
+ "RFC10064": {
+  "title": "A YANG Data Model for the RFC 9543 Network Slice Service",
+  "year": 2026,
+  "summary": "Defines the ietf-network-slice-service YANG module, a customer service model for the RFC 9543 Network Slice Service (SDPs, connectivity constructs, SLO/SLE policies, monitoring, feasibility check), with examples.",
+  "tags": [
+   "YANG",
+   "SDN"
+  ],
+  "reasons": {
+   "YANG": {
+    "role": "primary",
+    "why": "The document's core deliverable is a YANG module with tree diagrams, augmentation guidance and JSON examples, so readers of YANG models would look for it.",
+    "quote": "This document defines a YANG data model [RFC7950] for the [RFC9543] Network Slice Service.",
+    "section": "1. Introduction"
+   },
+   "SDN": {
+    "role": "secondary",
+    "why": "It specifies a customer-facing service interface to a Network Slice Controller that triggers network slice operations. This is service orchestration and controller programmability.",
+    "quote": "The NSSM can be used in the Network Slice Service Interface exposed by a provider to its customers",
+    "section": "1. Introduction"
+   }
+  },
+  "rejected": [
+   {
+    "id": "NETCONF",
+    "why": "NETCONF and RESTCONF are only the access protocols for the model. The document does not extend them, apart from a test-only semantic borrowed from NETCONF."
+   },
+   {
+    "id": "VPN",
+    "why": "The model reuses ietf-vpn-common identities, but it defines a slice service, not a VPN service."
+   },
+   {
+    "id": "traffic engineering",
+    "why": "It imports TE types and can reference TE topologies, but TE is not the subject."
+   },
+   {
+    "id": "performance measurement",
+    "why": "It uses IPPM metric definitions as SLO metric types and has monitoring nodes. These are a small part of a service model, not a measurement method."
+   },
+   {
+    "id": "QoS",
+    "why": "The QoS policy and rate limits are minor attributes of the service model, not its subject."
+   },
+   {
+    "id": "JSON",
+    "why": "JSON is used only for the examples."
+   }
+  ],
+  "gaps": [
+   {
+    "name": "Network Slicing (RFC 9543 Network Slice Service)",
+    "why": "The taxonomy has no tag for network slicing. Slice service models, controllers and SLO/SLE concepts have no subject page."
+   }
+  ],
+  "review": [],
+  "reviewed": false,
+  "paths": [
+   [
+    "network management"
+   ],
+   [
+    "network management",
+    "SDN"
+   ],
+   [
+    "network management",
+    "YANG"
+   ]
+  ],
+  "technology": [
+   "YANG"
+  ],
+  "topic": [
+   "SDN",
+   "network management"
+  ],
+  "tagged": {
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30",
+   "prompt": "5568eab4951d",
+   "notes": [],
+   "tags": [
+    "YANG",
+    "SDN"
+   ],
+   "removed": {}
+  }
+ },
  "RFC10065": {
   "title": "A YANG Data Model and RADIUS Extension for Policy-Based Network Access Control",
   "year": 2026,
@@ -799767,6 +799855,100 @@
    "tags": [
     "CMS",
     "ML-DSA"
+   ],
+   "removed": {}
+  }
+ },
+ "RFC10083": {
+  "title": "A YANG Data Model for Automatic Multicast Tunneling (AMT)",
+  "year": 2026,
+  "summary": "Defines the ietf-amt YANG module for configuring and monitoring Automatic Multicast Tunneling (AMT) Relay and Gateway functions, augmenting the ietf-routing model.",
+  "tags": [
+   "AMT",
+   "YANG"
+  ],
+  "reasons": {
+   "AMT": {
+    "role": "primary",
+    "why": "The document models AMT relay and gateway parameters, tunnels, discovery methods and statistics, so readers of the AMT subject would want it.",
+    "quote": "This document defines a YANG data model for managing the AMT protocol.",
+    "section": "1. Introduction"
+   },
+   "YANG": {
+    "role": "primary",
+    "why": "The document is a YANG module with tree diagrams, features, identities and examples.",
+    "quote": "This document defines a YANG data model for the management of Automatic Multicast Tunneling (AMT) protocol operations.",
+    "section": "Abstract"
+   }
+  },
+  "rejected": [
+   {
+    "id": "DNS",
+    "why": "DNS RRs for relay discovery (RFC 8777) are modelled, but only as AMT configuration parameters; the document does not specify DNS itself."
+   },
+   {
+    "id": "NETCONF",
+    "why": "NETCONF and RESTCONF are only the management protocols the model is accessed through, mentioned in Security Considerations and examples."
+   },
+   {
+    "id": "UDP",
+    "why": "UDP is the AMT tunnel encapsulation substrate, not a subject of the document."
+   },
+   {
+    "id": "MIB",
+    "why": "The document defines a YANG model, not an SNMP MIB."
+   },
+   {
+    "id": "multicast",
+    "why": "The document is about AMT specifically, which is a child technology under multicast; the AMT tag is the more specific fit."
+   }
+  ],
+  "gaps": [
+   {
+    "name": "AMT (Automatic Multicast Tunneling)",
+    "why": "AMT is the central subject, but the taxonomy has an AMT tag only under multicast. I used the id AMT as listed there."
+   }
+  ],
+  "review": [],
+  "reviewed": false,
+  "paths": [
+   [
+    "network management"
+   ],
+   [
+    "network management",
+    "YANG"
+   ],
+   [
+    "routing"
+   ],
+   [
+    "routing",
+    "multicast"
+   ],
+   [
+    "routing",
+    "multicast",
+    "AMT"
+   ]
+  ],
+  "technology": [
+   "AMT",
+   "YANG"
+  ],
+  "topic": [
+   "multicast",
+   "network management",
+   "routing"
+  ],
+  "tagged": {
+   "model": "claude-sonnet-5-5",
+   "date": "2026-11-30",
+   "prompt": "5568eab4951d",
+   "notes": [],
+   "tags": [
+    "AMT",
+    "YANG"
    ],
    "removed": {}
   }

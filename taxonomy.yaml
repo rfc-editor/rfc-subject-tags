@@ -1735,10 +1735,10 @@ tags:
   desc: 'Routing in general: routers, routing systems and cross-protocol routing matters'
   stats:
     direct: 7
-    total: 1844
+    total: 1845
     first_year: 1981
     last_year: 2026
-    served: 1867
+    served: 1868
 - id: routing architecture
   uuid: a9e50979-c226-4794-a605-8c6de13c2ec5
   slug: routing-architecture
@@ -2020,10 +2020,10 @@ tags:
   desc: IP multicast routing, group membership and deployment
   stats:
     direct: 115
-    total: 283
+    total: 284
     first_year: 1984
     last_year: 2026
-    served: 308
+    served: 309
 - id: MADCAP
   uuid: fd703edf-1eb9-46d0-81ce-d54d5307825d
   slug: madcap
@@ -2133,10 +2133,10 @@ tags:
   implies:
   - multicast
   stats:
-    direct: 6
-    total: 6
+    direct: 7
+    total: 7
     first_year: 2015
-    last_year: 2025
+    last_year: 2026
 - id: BIER
   uuid: e3d517a5-f3d4-4ba7-8f29-e19ba3559504
   slug: bier
@@ -5621,10 +5621,10 @@ tags:
   desc: 'Network operations and management: manageability, operational considerations, Network management architectures and operational practice'
   stats:
     direct: 39
-    total: 1234
+    total: 1236
     first_year: 1970
     last_year: 2026
-    served: 1240
+    served: 1242
 - id: SNMP
   uuid: bdb1bbde-ffe4-4994-a7ca-8f5d9c36e6e4
   slug: snmp
@@ -5712,8 +5712,8 @@ tags:
   implies:
   - network management
   stats:
-    direct: 180
-    total: 180
+    direct: 182
+    total: 182
     first_year: 2010
     last_year: 2026
 - id: syslog
@@ -5872,11 +5872,11 @@ tags:
   kind: topic
   desc: 'SDN (Software-Defined Networking): separated, programmable control planes'
   stats:
-    direct: 17
-    total: 17
+    direct: 18
+    total: 18
     first_year: 2014
     last_year: 2026
-    served: 17
+    served: 18
 - id: traceroute
   uuid: 2719021f-95db-4529-81c7-78b1daf70a90
   slug: traceroute
