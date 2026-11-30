@@ -2,17 +2,20 @@
 # chooses to make one. Nothing in the repository reads or writes here.
 tmp/
 
-# Build products. The pipeline reads and writes in the working directory, so these
-# all appear at the repository root. See code.md.
+# Generated files that are not committed. The scripts read and write in the working
+# directory, so these all appear at the repository root. See code.md.
 #
 #   rfc-index.xml   downloaded by make_corpus_from_index.py
-#   rfcs.json       make_corpus_from_index.py or make_corpus_from_local.py
+#   rfcs.local*.json   make_corpus_from_local.py (local experiments; rfcs.json comes from the index)
 #   rfc-tags.csv    regen.py
 #   rfc-tags.html   regen.py
-#   tag-candidates.json   tag_candidates.py
-#   __pycache__     regen.py and tagger.py do `import engine`
+#   tag-candidates.json   tag_candidates.py (optional local tool)
+#   __pycache__     regen.py, tagger.py and review.py do `import engine`
+#
+# rfcs.json is tracked: it is the corpus metadata rfc-tags.json covers. A curator refreshes it
+# with make_corpus_from_index.py when tagging new RFCs and commits it with them.
 /rfc-index.xml
-/rfcs.json
+/rfcs.local*.json
 /rfc-tags.csv
 /rfc-tags.html
 /tag-candidates.json

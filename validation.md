@@ -1,8 +1,17 @@
 # RFC Subject Tags — Validation
 
-The checks a rebuild must pass, and the figures from the current build. Each check names the requirement in README.md it serves. The figures section is rewritten by `regen.py`.
+The checks the committed files must pass, and their figures. Each check names the requirement in README.md it serves. The figures section is rewritten by `regen.py`.
 
 ## Checks
+
+### Consistency
+
+CI runs both on every pull request and push to `main`:
+
+- `python3 tagger.py --check`: rebuilding `rfc-tags.json` from the committed files does not change it.
+- `python3 regen.py --check`: the committed figures, the generated blocks in code.md and the `stats` blocks in `taxonomy.yaml` are current.
+
+Every input is committed, so a change to the figures is caused by the commit that carries it.
 
 ### Structural (R3, R5, R12)
 
@@ -28,7 +37,7 @@ The checks a rebuild must pass, and the figures from the current build. Each che
 
 Both directions:
 
-- every `humor` document carries nothing else (the tagger gives a review reason to any that does; nothing corrects it);
+- every `humor` document carries nothing else (the tagger gives a review reason to any that does; correcting it is a review);
 - every day-dated document carries `humor`. This is the model's judgement now, so list the day-dated documents that lack it and read them.
 
 ### Unused and single-document tags (R9, R13)
@@ -73,27 +82,33 @@ For each topic, confirm the name is phrasing people search for, not a librarian'
 ### Working groups (R10, R11)
 
 - **Absorption by working group.** For each working group whose documents mostly carry only topics or a parent technology, count its documents and the title mentions of the group's own name. Ten or more documents with no tag of their own is a missing technology.
-- **Absorption by title.** Run `tag_candidates.py` and read `tag-candidates.json` from the top. Each entry is a name an RFC title introduces beside its expansion — "Kerberized Internet Negotiation of Keys (KINK)" — that a reader cannot reach by searching the tag the RFC was filed under. This is R11's evidence test run over the whole corpus, and it finds what the working-group count cannot: technologies that never had a group of their own. About half the entries are components, versions or names for the tag itself; the rest are candidates for promotion, checked against R10 (a following), R13 (a single document may suffice) and R14–R15 (not an organisation).
+- **Absorption by title.** Read the `gaps` in `rfc-tags.json` by frequency (see Topic gaps). Locally, `tag_candidates.py` adds a harvest from titles; read `tag-candidates.json` from the top. Each entry is a name an RFC title introduces beside its expansion — "Kerberized Internet Negotiation of Keys (KINK)" — that a reader cannot reach by searching the tag the RFC was filed under. This is R11's evidence test run over the whole corpus, and it finds what the working-group count cannot: technologies that never had a group of their own. About half the entries are components, versions or names for the tag itself; the rest are candidates for promotion, checked against R10 (a following), R13 (a single document may suffice) and R14–R15 (not an organisation).
 - **Names.** For every tag whose slug matches a working-group acronym, count RFCs whose title, keywords or abstract use the term other than as a reference to the group. Zero such uses means the tag is named for the group, not the technology, and must be renamed or removed.
 
 ### Overlap
 
-List non-ancestor tag pairs with Jaccard similarity above 0.35 over their document sets. Confirm each reflects a real relationship, not a map entry assigning both.
+List non-ancestor tag pairs with Jaccard similarity above 0.35 over their document sets. Confirm each reflects a real relationship, not the model assigning one wherever it assigns the other.
 
 ### Review queue
 
-Count the documents with a non-empty `review` in `rfc-tags.json`, by reason (the page's Review tab shows the same). A reason disappears when the document is tagged again and the cause is gone, or when the document gains an entry in `assignments.yaml`.
+Count the documents with a non-empty `review` in `rfc-tags.json`, by reason (the page's Review tab shows the same). A reason disappears when its cause is gone (a review removes the tag it concerned, for example), or when the document gains an entry in `assignments.yaml`.
 
 ### Obsoleted-by agreement
 
 A document and the RFC that obsoletes it are almost always about the same thing. List the pairs whose closed tag sets share nothing (the tagger adds a review reason to both sides). Read each: a tag that changed name across the generations (`hostnames` → `DNS`, `email` → `SMTP`) is fine; the same subject under unrelated tags is an error on one side. RFC 1766 (`SMTP`, from its working group) against RFC 3066 (`language tags`) was found this way.
 
-### Overrides (assignments.yaml)
+### Reviews
+
+- Every change to an RFC's tags in `rfc-tags.json` is explained by the commit that makes it: a review applied or reverted in that commit (its directory in `reviews/` with `decision.yaml`), newly published RFCs tagged, or a hand assignment.
+- Every `review` id in `rfc-tags.json` names a directory in `reviews/`.
+
+### Hand assignments (assignments.yaml)
 
 - The loader accepts the file: every RFC id well-formed, every tag named exists, every entry has a reason.
-- No tag is carried *only* by overrides. Check that every tag added by an override is also chosen by the model for some document.
-- The stability replay includes overridden documents; an override that debuts a tag is a new tag entering by hand and should be as rare as any other debut.
-- The file is currently empty: the 48 entries that corrected the former rule engine were removed with it.
+- No tag is carried *only* by hand assignments. Check that every tag one adds is also chosen by the model for some document.
+- The stability replay includes hand-assigned documents; a hand assignment that debuts a tag is a new tag entering by hand and should be as rare as any other debut.
+- Several entries correcting the same kind of error are a class of documents, which is a review's job.
+- The file is empty: the 48 entries that corrected the former rule engine did not carry over.
 
 ### Root leaks (R12)
 
@@ -117,7 +132,7 @@ For each topic-implying technology, sample assignments where the model gave it t
 
 - Every tag has a version-4 `uuid`, no two the same (the loader fails otherwise).
 - Every `slug` equals Django `slugify` of its id with each `+` written as `p`, deduplicated in file order (the loader fails otherwise).
-- Renames preserve uuids: after any rename, diff the set of uuids against the previous build — it must be unchanged.
+- Renames preserve uuids: after any rename, diff the set of uuids against `main` — it must be unchanged.
 
 ### Independence (R14, R15)
 
@@ -125,7 +140,7 @@ By inspection of the tree: no tag names an IETF area, a status, a stream or a da
 
 ### Round-trip
 
-`rfc-tags.json` is tracked, so `git diff` shows every RFC whose assignment a change moves. After a change to `engine.py`, `tagger.py` or the YAML schema, run `tagger.py --no-model` and read the diff: differences must be explainable. After a `--retag`, the diff is the review. (History: at the YAML-to-engine migration nine RFCs differed, all in the three-tag abstract fallback's choice or the leaf cap that then existed, and none in tags matched.)
+`rfc-tags.json` is tracked, so `git diff` shows every RFC whose assignment a change moves. `tagger.py --check` confirms it is what the committed files produce. After a change to `engine.py`, `tagger.py` or the YAML schema, run `tagger.py --no-model` and read the diff: differences must be explainable. After applying a review, the diff must match its `report.md`. (History: at the YAML-to-engine migration nine RFCs differed, all in the three-tag abstract fallback's choice or the leaf cap that then existed, and none in tags matched.)
 
 ## Records
 
@@ -137,13 +152,13 @@ By inspection of the tree: no tag names an IETF area, a status, a stream or a da
 
 - **Tags:** 638 — 19 roots, 290 at level 2, 280 at level 3, 49 at level 4; 556 technology, 82 topic.
 - **Coverage:** 52 untagged, of which 7 the model has not read (no text in the corpus, or awaiting a tagger run).
-- **Tags per RFC (with ancestors):** mean 3.69, median 3, max 24.
-- **Distribution:** 0:52 · 1:371 · 2:2,207 · 3:2,784 · 4:1,697 · 5:1,413 · 6:704 · 7:342 · 8:154 · 9:73 · 10:21 · 11:24 · 12:5 · 13:7 · 14:4 · 15:1 · 16:4 · 17:3 · 18:1 · 21:1 · 24:1.
+- **Tags per RFC (with ancestors):** mean 3.68, median 3, max 24.
+- **Distribution:** 0:52 · 1:371 · 2:2,211 · 3:2,783 · 4:1,697 · 5:1,413 · 6:702 · 7:342 · 8:153 · 9:73 · 10:21 · 11:24 · 12:5 · 13:7 · 14:4 · 15:1 · 16:4 · 17:3 · 18:1 · 21:1 · 24:1.
 - **Over ten tags:** 51 documents (0.5%).
 - **Unused tags (no document directly or beneath):** 0.
 - **Single-document tags:** 39 — AEGIS, AODV, ARC, BATS, BLAKE2, CyberCash, DSR, EIGRP, FFV1, GSM, HEVC, HOBA, HSRP, HSTS, IRTP, J-PAKE, JSCalendar, JSONPath, LPWAN, LoRaWAN, OPAQUE, OVSDB, PGM, RBNF, SDF, Sigfox, Speex, TBRPF, TEEP, TMux, Tetrys, VP9, Vorbis, WHIP, WebAuthn, XACML, YAML, eBPF, hash-based signatures.
 - **Humor:** 78 documents, 42 carrying other tags as well (R16).
-- **Stability replay:** 9,264 RFCs debut no tag, 578 debut one, 24 debut two, 2 debut three. 27 documents debut more than one tag.
+- **Stability replay:** 9,266 RFCs debut no tag, 576 debut one, 23 debut two, 2 debut three. 27 documents debut more than one tag.
 
 ### Served view
 
@@ -152,5 +167,5 @@ By inspection of the tree: no tag names an IETF area, a status, a stream or a da
 - **Zero-topic documents:** 52.
 - **Per RFC:** technology mean 1.81, topic mean 2.03, combined mean 3.84.
 - **Over ten combined:** 58 documents (0.6%); maximum 25.
-- **Documents whose only topics are roots:** 5,264.
+- **Documents whose only topics are roots:** 5,270.
 - **Topic replay:** 6 documents debut two or more topics. Debuts since 2003: emergency services (2003), NAT traversal (2003), IoT (2005), intrusion detection (2007), energy management (2012), SDN (2014), autonomic networking (2015), telemetry (2016), sustainability (2022).

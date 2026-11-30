@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""RFC subject tagger: a model reads each RFC with the taxonomy and says which tags it should carry and why.
+"""RFC subject tagger: a model reads an RFC with the taxonomy and says which tags it should carry and why.
+
+rfc-tags.json is the record of every assignment and changes only by reviewed commits. This program
+adds to it when RFCs are published: refresh rfcs.json (make_corpus_from_index.py), run tagger.py,
+which tags only the RFCs rfc-tags.json has no result for, and commit both files in a PR. Existing
+tags are changed by recorded reviews (review.py), not by tagging again.
 
 Usage:  python3 tagger.py                 tag every RFC in rfcs.json that rfc-tags.json has no result for
+        python3 tagger.py --no-model      call no model: rebuild the derived fields of rfc-tags.json
+        python3 tagger.py --check         as --no-model but write nothing; exit 1 if rfc-tags.json is not current
+        python3 tagger.py --no-model --recheck   also look for every stored quote in the corpus text again
+Recovery only, when something has gone badly wrong (a new result replaces the old one, changes
+from recorded reviews included):
         python3 tagger.py --retag RFC9000 RFC9001     tag these again
         python3 tagger.py --all           tag the whole corpus again
-        python3 tagger.py --no-model      call no model: rebuild rfc-tags.json from what it already holds
-        python3 tagger.py --no-model --recheck   also look for every stored quote in the corpus text again
 
 Reads   taxonomy.yaml, assignments.yaml, tagging_instructions.md, rfcs.json, rfc-tags.json (if present)
         and the text of each RFC to be tagged from a local copy of the RFC corpus (--corpus).
@@ -15,10 +23,11 @@ Writes  rfc-tags.json: for every RFC its tags, the reasoning for each, the tags 
 The model is reached through the `claude` command-line program (Claude Code), which each user
 installs and signs in to themselves, or runs with ANTHROPIC_API_KEY set. Nothing else is needed.
 
-rfc-tags.json is both the output and the store: a model result is kept there and is not asked for
-again unless --retag or --all says so. Everything else in an entry (hand assignments, paths, the
-two axes, review reasons) is derived on every run, so --no-model brings the file up to date with
-taxonomy.yaml, assignments.yaml and the index without calling the model.
+Each entry keeps the model's result, which is not asked for again unless --retag or --all says so.
+Everything else in an entry (hand assignments, paths, the two axes, review notes) is derived from
+that result, taxonomy.yaml, assignments.yaml and rfcs.json. --no-model brings the file up to date
+after a change to any of those without calling the model; --check, which CI runs, confirms that
+the committed file is up to date.
 """
 import argparse, collections, concurrent.futures, datetime, hashlib, json, os, pathlib, re, subprocess, sys, threading, time
 import engine
@@ -29,6 +38,7 @@ MAX_CHARS = 300_000             # longer texts are cut here and the entry says s
 CACHE = pathlib.Path('.tagger-cache')   # results not yet merged into rfc-tags.json; lets an interrupted run resume
 HUMOR = 'humor'                 # R16: a humorous RFC carries this tag and nothing else
 MODEL_FIELDS = ('role', 'why', 'quote', 'section')
+REVIEW_FIELD = 'review'         # on a tag a recorded review added: that review's id (see review.py)
 UNTAGGED = 'not tagged by the model: awaiting a tagger run, or no text in the corpus'
 
 SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['summary', 'tags', 'rejected', 'gaps'], 'properties': {
@@ -44,8 +54,12 @@ SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['summary
 
 # ---- what the model is given ------------------------------------------------
 def system_prompt(tax, instructions='tagging_instructions.md'):
-    """The instructions followed by the taxonomy as an indented tree: id, kind and description only.
-    Uuids, slugs and statistics are left out."""
+    """The instructions followed by the taxonomy as an indented tree."""
+    return open(instructions).read() + '\n\n# Taxonomy\n\n' + taxonomy_tree(tax)
+
+def taxonomy_tree(tax):
+    """The taxonomy as an indented tree: id, kind and description only. Uuids, slugs and statistics
+    are left out."""
     kids = collections.defaultdict(list)
     for t in tax.tags: kids[t.get('parent')].append(t)
     lines = []
@@ -54,7 +68,7 @@ def system_prompt(tax, instructions='tagging_instructions.md'):
             lines.append(f"{'  ' * depth}- {t['id']} [{'topic' if t['kind'] == 'topic' else 'tech'}]: {t.get('desc', '')}")
             walk(t['id'], depth + 1)
     walk(None, 0)
-    return open(instructions).read() + '\n\n# Taxonomy\n\n' + '\n'.join(lines) + '\n'
+    return '\n'.join(lines) + '\n'
 
 def rfc_text(corpus, rid):
     """The RFC's plain text from the local corpus, lightly cleaned; (None, False) if there is none."""
@@ -71,11 +85,12 @@ def message(rfc, text):
 # ---- calling the model --------------------------------------------------------
 class ModelError(Exception): pass
 
-def ask(prompt_file, msg, model, timeout=900):
-    """One RFC in one fresh context. Returns (structured output, model id, cost)."""
-    cmd = ['claude', '-p', '--model', model, '--effort', EFFORT, '--tools', '', '--strict-mcp-config',
+def ask(prompt_file, msg, model, timeout=900, schema=SCHEMA, effort=EFFORT):
+    """One RFC in one fresh context. Returns (structured output, model id, cost). review.py uses it
+    with its own schema."""
+    cmd = ['claude', '-p', '--model', model, '--effort', effort, '--tools', '', '--strict-mcp-config',
            '--setting-sources', '', '--no-session-persistence', '--system-prompt-file', str(prompt_file),
-           '--output-format', 'json', '--json-schema', json.dumps(SCHEMA)]
+           '--output-format', 'json', '--json-schema', json.dumps(schema)]
     try:
         p = subprocess.run(cmd, input=msg, capture_output=True, text=True, timeout=timeout)
     except FileNotFoundError:
@@ -190,8 +205,13 @@ def from_entry(e):
     if not m: return None
     why = lambda t: m['removed'][t] if t in m['removed'] else e['reasons'][t]
     return {'summary': e.get('summary', ''), 'rejected': e.get('rejected', []), 'gaps': e.get('gaps', []),
-            'tags': [dict(id=t, **{k: why(t)[k] for k in MODEL_FIELDS}) for t in m['tags']],
-            'meta': {k: m[k] for k in ('model', 'date', 'prompt', 'notes')}}
+            'tags': [dict(id=t, **fields(why(t))) for t in m['tags']],
+            'meta': {k: m[k] for k in ('model', 'date', 'prompt', 'notes', 'reviews') if k in m}}
+
+def fields(t):
+    """The parts of a tag's reasoning that belong to the model result: the model's fields and, for a
+    tag a recorded review added, the review's id."""
+    return {k: t[k] for k in MODEL_FIELDS + (REVIEW_FIELD,) if k in t}
 
 def build(tax, rfcs, store):
     """rfc-tags.json from the model results, the hand assignments and the taxonomy. Calls no model."""
@@ -202,7 +222,7 @@ def build(tax, rfcs, store):
         if rec:
             review += rec['meta']['notes']
             for t in rec['tags']:
-                why = {k: t[k] for k in MODEL_FIELDS}
+                why = fields(t)
                 if t['id'] not in tax.by_id:
                     review.append(f"{t['id']}: no longer in the taxonomy; tag this RFC again"); removed[t['id']] = why; continue
                 tags.append(t['id']); reasons[t['id']] = why
@@ -239,16 +259,35 @@ def build(tax, rfcs, store):
 
 def write(out, path='rfc-tags.json'):
     tmp = path + '.tmp'
-    with open(tmp, 'w') as f:
-        json.dump(out, f, indent=1, ensure_ascii=False); f.write('\n')
+    with open(tmp, 'w') as f: f.write(dumps(out))
     os.replace(tmp, path)
+
+def dumps(out):
+    """rfc-tags.json as write() writes it."""
+    return json.dumps(out, indent=1, ensure_ascii=False) + '\n'
+
+def check(out, old, path='rfc-tags.json'):
+    """Exit 0 if `out` is exactly what `path` holds, else 1, naming the RFCs that differ."""
+    if dumps(out) == open(path).read():
+        print(f'tagger: {path} is current ({len(out)} RFCs)'); return
+    diff = sorted({k for k in set(out) | set(old) if out.get(k) != old.get(k)}, key=lambda k: int(k[3:]))
+    print(f'tagger: {path} is not current: {len(diff)} RFCs differ from a rebuild'
+          + (f': {" ".join(diff)}' if diff else ' (layout only)')
+          + '. Run python3 tagger.py' + ('' if set(out) - set(old) else ' --no-model') + ' and commit the result.')
+    for k in diff[:20]:
+        if k not in old: print(f'  {k}: no entry in {path}')
+        elif k not in out: print(f'  {k}: not in rfcs.json')
+        else: print(f"  {k}: differs in {', '.join(f for f in dict.fromkeys(list(out[k]) + list(old[k])) if out[k].get(f) != old[k].get(f))}")
+    sys.exit(1)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--no-model', action='store_true', help='rebuild rfc-tags.json without calling the model')
+    ap.add_argument('--check', action='store_true', help='rebuild in memory without calling the model and write nothing; '
+                    'exit 1, naming the RFCs that differ, if the result differs from rfc-tags.json')
     ap.add_argument('--recheck', action='store_true', help='look for every stored quote in the corpus text again (after a change to the check); calls no model')
-    ap.add_argument('--retag', nargs='+', metavar='RFCn', default=[], help='tag these RFCs again')
-    ap.add_argument('--all', action='store_true', help='tag every RFC again')
+    ap.add_argument('--retag', nargs='+', metavar='RFCn', default=[], help='recovery only: tag these RFCs again, replacing their results and any review changes')
+    ap.add_argument('--all', action='store_true', help='recovery only: tag every RFC again, replacing every result and all review changes')
     ap.add_argument('--limit', type=int, help='tag at most this many RFCs in this run (lowest numbers first)')
     ap.add_argument('--jobs', type=int, default=6, help='RFCs in flight at once (default 6)')
     ap.add_argument('--model', default=MODEL, help=f'model to ask (default {MODEL})')
@@ -262,6 +301,12 @@ def main():
     store = {k: s for k, v in old.items() if (s := from_entry(v))}
     bad = [x for x in a.retag if x not in known]
     if bad: sys.exit(f'tagger: not in rfcs.json: {bad}')
+    lost = sorted(set(old) - known, key=lambda k: int(k[3:]))
+    if lost: sys.exit(f'tagger: rfc-tags.json has {len(lost)} RFCs that rfcs.json lacks ({" ".join(lost[:10])}'
+                      f'{" ..." if len(lost) > 10 else ""}); refresh rfcs.json with make_corpus_from_index.py')
+    if a.check:
+        if a.retag or a.all or a.recheck: sys.exit('tagger: --check calls no model and reads no corpus; use it alone')
+        return check(build(tax, rfcs, store), old)
 
     if not a.no_model:
         prompt = system_prompt(tax); prompt_hash = hashlib.sha256(prompt.encode()).hexdigest()[:12]
@@ -274,6 +319,10 @@ def main():
                 rec = json.loads(c.read_text())
                 if rec['meta']['prompt'] == prompt_hash: store[r['id']] = rec; todo.remove(r)
         if a.limit: todo = todo[:a.limit]
+        amended = [r['id'] for r in todo if store.get(r['id'], {}).get('meta', {}).get('reviews')]
+        if amended:
+            print(f'tagger: {len(amended)} of these carry changes from recorded reviews, which a new result replaces; '
+                  f'run those reviews again if they still apply: {" ".join(amended)}', flush=True)
         print(f'tagger: {len(todo)} RFCs to tag with {a.model}, {a.jobs} at a time; prompt {prompt_hash}', flush=True)
         done = failed = 0; cost = 0.0; notext = []; streak = 0; stop = threading.Event(); lock = threading.Lock()
         def work(r):

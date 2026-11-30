@@ -4,8 +4,8 @@ A subject tag system for the RFC series, validated across every published RFC. C
 
 This document covers what the system is for, the requirements it meets, how search and subscriptions behave, what the generated taxonomy looks like, and the open choices. Two companion documents cover the rest:
 
-- **code.md** — the tagger, how tags are assigned, the two-axis derivation, and every file the pipeline produces.
-- **validation.md** — the acceptance checks a rebuild must pass and the figures from the current build.
+- **code.md** — the tagger, how tags are assigned and changed, the two-axis derivation, and every file the pipeline produces.
+- **validation.md** — the acceptance checks the committed files must pass, and their figures.
 
 The taxonomy itself is `taxonomy.yaml`; the generated review page — published at <https://rfc-editor.github.io/rfc-subject-tags/>, and produced locally as `rfc-tags.html` — is a self-contained page for browsing it. Both are described in [What the taxonomy looks like](#what-the-taxonomy-looks-like).
 
@@ -126,9 +126,9 @@ This puts the weight of correctness on the assignment made at publication. It is
 
 ### Assignment at publication
 
-1. A model reads the document with the taxonomy and proposes tags, giving its reasoning for each (see code.md).
-2. A person confirms them before publication, adding anything the model missed. The confirmation, and any correction, is recorded in `assignments.yaml`; from then on the document is marked reviewed.
-3. If the document introduces a technology or topic the vocabulary lacks, the same person decides whether a new tag is warranted under R10, R11 and R18.
+1. A curator runs the tagger for newly published RFCs: a model reads each document with the taxonomy and proposes tags, giving its reasoning for each (see code.md, Assignment).
+2. The curator reads the result and commits it through a pull request, which another contributor reviews. A correction shared by other documents is made by a recorded review (code.md, Reviews); a correction to this document alone may be recorded in `assignments.yaml`, which marks it reviewed.
+3. If the document introduces a technology or topic the vocabulary lacks, the curator decides whether a new tag is warranted under R10, R11 and R18.
 
 ### Changing tags without breaking subscribers
 
@@ -145,7 +145,7 @@ Broad topics are legitimate subscription targets even though they are busy, beca
 
 - `security` averaged about 62 RFCs a year,
 - `routing` about 56,
-- `network management` about 33.
+- `network management` about 34.
 
 Dormant tags are equally legitimate: 255 of the 638 tags have had no RFC since 2021. A subscription to one is a standing request to be told if the technology revives.
 
@@ -157,7 +157,7 @@ The taxonomy is `taxonomy.yaml` — one entry per tag with its place in the tree
 
 - 638 tags: 19 roots, 290 at level 2, 280 at level 3, 49 at level 4.
 - 556 technologies and 82 topics in the tree (76 topics reach the served view; six composite topics decompose into their parts).
-- Mean 3.69 tags per RFC including ancestors; 52 RFCs untagged (45 for which the model found no fitting tag, 7 that have no text version for it to read); no tag unused.
+- Mean 3.68 tags per RFC including ancestors; 52 RFCs untagged (45 for which the model found no fitting tag, 7 that have no text version for it to read); no tag unused.
 
 ### The roots
 
@@ -228,7 +228,7 @@ Three topics name document forms but are kept because each is a subject readers 
 
 ### Tag counts
 
-Because roots count as tags, a small share of documents exceed ten tags; all are multi-technology cross-area specifications and surveys, and their long lists are correct — RFC 8095's survey of transport protocols is about fourteen of them. The engine does not cap a document's tags: R6 constrains the mean, which such documents barely move, and a long list is surfaced as a review reason instead.
+Because roots count as tags, a small share of documents exceed ten tags; all are multi-technology cross-area specifications and surveys, and their long lists are correct — RFC 8095's survey of transport protocols is about fourteen of them. Nothing caps a document's tags: R6 constrains the mean, which such documents barely move, and a long list is surfaced as a review reason instead.
 
 ### Depth
 
@@ -245,4 +245,4 @@ Tags have no alias list. On the full-text-search test above, aliases are worth h
 
 ### Residual noise
 
-Tags are assigned by a model reading the full text, which removed the keyword-derived false positives of the former rule engine. What remains is judgement at the margin: whether a survey is about each subject it covers, and whether a secondary subject is substantial enough for a tag. The reasoning recorded with every assignment, and the scans in validation.md, are how such cases are found.
+Tags are assigned by a model reading the full text, which removed the keyword-derived false positives of the former rule engine. What remains is judgement at the margin: whether a survey is about each subject it covers, and whether a secondary subject is substantial enough for a tag. The reasoning recorded with every assignment, and the scans in validation.md, are how such cases are found; a recorded review (code.md, Reviews) is how they are corrected.

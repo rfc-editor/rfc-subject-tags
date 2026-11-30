@@ -1,0 +1,2247 @@
+{
+ "review": "2026-11-30-ipv6-transition-before-ipv6",
+ "date": "2026-11-30",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "instructions_hash": "ae7552b195dd",
+ "prompt_hash": "ebdd2606462e",
+ "index_rfcs": 9869,
+ "cost": 9.07,
+ "scope": [
+  "RFC1454",
+  "RFC1621",
+  "RFC1671",
+  "RFC1676",
+  "RFC1678",
+  "RFC1682",
+  "RFC1710",
+  "RFC1726",
+  "RFC1752",
+  "RFC1933",
+  "RFC2185",
+  "RFC2529",
+  "RFC2766",
+  "RFC2767",
+  "RFC2775",
+  "RFC2893",
+  "RFC2956",
+  "RFC3053",
+  "RFC3089",
+  "RFC3142",
+  "RFC3338",
+  "RFC3574",
+  "RFC3701",
+  "RFC3750",
+  "RFC3789",
+  "RFC3790",
+  "RFC3791",
+  "RFC3792",
+  "RFC3794",
+  "RFC3795",
+  "RFC3901",
+  "RFC3904",
+  "RFC3974",
+  "RFC4029",
+  "RFC4038",
+  "RFC4057",
+  "RFC4213",
+  "RFC4215",
+  "RFC4241",
+  "RFC4294",
+  "RFC4554",
+  "RFC4779",
+  "RFC4798",
+  "RFC4852",
+  "RFC4891",
+  "RFC4942",
+  "RFC4966",
+  "RFC5181",
+  "RFC5211",
+  "RFC5454",
+  "RFC5555",
+  "RFC5572",
+  "RFC5720",
+  "RFC5747",
+  "RFC6036",
+  "RFC6052",
+  "RFC6127",
+  "RFC6139",
+  "RFC6144",
+  "RFC6156",
+  "RFC6157",
+  "RFC6169",
+  "RFC6180",
+  "RFC6219",
+  "RFC6264",
+  "RFC6272",
+  "RFC6312",
+  "RFC6324",
+  "RFC6342",
+  "RFC6384",
+  "RFC6434",
+  "RFC6535",
+  "RFC6586",
+  "RFC6589",
+  "RFC6732",
+  "RFC6751",
+  "RFC6782",
+  "RFC6883",
+  "RFC6947",
+  "RFC6992",
+  "RFC7059",
+  "RFC7123",
+  "RFC7269",
+  "RFC7341",
+  "RFC7381",
+  "RFC7445",
+  "RFC7849",
+  "RFC7949",
+  "RFC8114",
+  "RFC8115",
+  "RFC8215",
+  "RFC8219",
+  "RFC8468",
+  "RFC8483",
+  "RFC8585",
+  "RFC8925",
+  "RFC8950",
+  "RFC8983",
+  "RFC9099",
+  "RFC9313",
+  "RFC9386",
+  "RFC10001"
+ ],
+ "failed": [],
+ "rfcs": {
+  "RFC1454": {
+   "verdict": "change",
+   "why": "RFC 1454 (May 1993) compares the IPng candidates PIP, SIP and TUBA, long before IPv6 was chosen (RFC 1752, 1995). Its transition section is about moving from IPv4 to an undecided next-generation protocol, so \"IPv6 transition\" (and the IPv6 ancestor) misleads. IPng is already carried.",
+   "before": [
+    "IPng",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPng"
+   ],
+   "remove": [
+    {
+     "id": "IPv6 transition",
+     "why": "Written in 1993 before IPv6 was chosen; the transition discussion concerns IPv4 to an undecided IPng candidate (PIP, SIP or TUBA), which the IPng tag covers."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Comparison of Proposals for Next Version of IP",
+   "year": 1993,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1621": {
+   "verdict": "change",
+   "why": "RFC 1621 (May 1994) records Pip, one of the IPng candidates, before IPv6 was chosen (RFC 1752, 1995). Its Transition section covers IP-to-Pip translation and tunnelling, not IPv6, so \"IPv6 transition\" misleads. IPng is already carried.",
+   "before": [
+    "IPng",
+    "addressing",
+    "routing architecture",
+    "IPv6 transition",
+    "IP mobility"
+   ],
+   "after": [
+    "IPng",
+    "addressing",
+    "routing architecture",
+    "IP mobility"
+   ],
+   "remove": [
+    {
+     "id": "IPv6 transition",
+     "why": "The document predates the choice of IPv6 and describes transition from IP to the Pip candidate, so the IPv6 subtree tag is misleading."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Pip Near-term Architecture",
+   "year": 1994,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1671": {
+   "verdict": "change",
+   "why": "RFC 1671 (August 1994) is an IPng white paper submitted in response to RFC 1550, before IPv6 was chosen. Its transition requirements are about moving from IPv4 to an undecided \"IPng\", so \"IPv6 transition\" is wrong and \"IPng\" is the right tag.",
+   "before": [
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPng"
+   ],
+   "remove": [
+    {
+     "id": "IPv6 transition",
+     "why": "Written in 1994 before IPv6 was chosen; the transition discussed is IPv4 to an undecided IPng, not IPv6 as specified."
+    }
+   ],
+   "add": [
+    {
+     "id": "IPng",
+     "role": "primary",
+     "quote": "This white paper outlines some general requirements for IPng in selected areas.",
+     "section": "Summary",
+     "why": "The document is a white paper submitted to the IPng area in response to RFC 1550. It sets out requirements for the next-generation IP, including transition, before any protocol was selected."
+    }
+   ],
+   "notes": [],
+   "title": "IPng White Paper on Transition and Other Considerations",
+   "year": 1994,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1676": {
+   "verdict": "change",
+   "why": "RFC 1676 (August 1994) is a white paper submitted to the IPng area in response to RFC 1550. It predates the IPng recommendation (RFC 1752) and IPv6 (RFC 1883). Its transition section is about moving from IPv4 to an undecided IPng, which it proposes should be CLNS/NSAP-based.",
+   "before": [
+    "IPng",
+    "CLNP",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPng",
+    "CLNP"
+   ],
+   "remove": [
+    {
+     "id": "IPv6 transition",
+     "why": "The document was written before IPv6 was chosen. Its dual-stack, translation and tunnelling discussion concerns moving from IPv4 to an undecided IPng, not IPv6 as specified. IPng is already carried."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "INFN Requirements for an IPng",
+   "year": 1994,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1678": {
+   "verdict": "change",
+   "why": "RFC 1678 (August 1994) is an IBM requirements submission to the IPng area in response to RFC 1550. It was written before IPv6 was chosen, so its migration and coexistence discussion is about moving from IPv4 to a next-generation protocol that had not been decided. It already carries IPng, which is correct.",
+   "before": [
+    "IPng",
+    "IPv6 transition",
+    "QoS"
+   ],
+   "after": [
+    "IPng",
+    "QoS"
+   ],
+   "remove": [
+    {
+     "id": "IPv6 transition",
+     "why": "The document predates the IPng recommendation (RFC 1752) and RFC 1883. Its migration and coexistence text concerns an undecided 'IPng', not IPv6 as chosen."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "IPng Requirements of Large Corporate Networks",
+   "year": 1994,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1682": {
+   "verdict": "change",
+   "why": "RFC 1682 (August 1994) is an IPng white paper written during the selection process, before IPv6 was chosen. It says it does not promote any specific IPng, and its transition discussion concerns moving from IPv4 to an undecided IPng. It already carries IPng.",
+   "before": [
+    "IPng",
+    "sockets API",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPng",
+    "sockets API"
+   ],
+   "remove": [
+    {
+     "id": "IPv6 transition",
+     "why": "Written in 1994 before IPv6 was chosen. Its transition section covers IPv4 to an undecided next-generation IP, not IPv6 as specified. IPng already covers the document."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "IPng BSD Host Implementation Analysis",
+   "year": 1994,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1710": {
+   "verdict": "change",
+   "why": "RFC 1710 (October 1994) is a SIPP white paper submitted to the IPng area in response to RFC 1550. It presents SIPP as \"one of the candidates\" for the next IP, before IPv6 was chosen (RFC 1752, 1995) or specified (RFC 1883). Its transition discussion (IPAE) concerns moving from IPv4 to a candidate, not to IPv6 as chosen. IPv6 and IPv6 transition are therefore only retroactive tags; IPng already covers it.",
+   "before": [
+    "IPng",
+    "IPv6",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPng"
+   ],
+   "remove": [
+    {
+     "id": "IPv6 transition",
+     "why": "Written in 1994 before IPv6 was chosen; the IPAE transition is about moving from IPv4 to the SIPP candidate for IPng, not IPv6 as specified."
+    },
+    {
+     "id": "IPv6",
+     "why": "The document is about SIPP as one IPng candidate, not IPv6 as chosen and specified. It is listed under IPv6 only because SIPP later became its basis."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Simple Internet Protocol Plus White Paper",
+   "year": 1994,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1726": {
+   "verdict": "change",
+   "why": "RFC 1726 (December 1994) sets criteria for evaluating candidate next-generation IP protocols, before IPng was recommended (RFC 1752, January 1995) or IPv6 was specified. Its transition criterion concerns moving from IPv4 to an undecided \"IPng\", so the IPv6 subtree tag misleads. IPng is already carried.",
+   "before": [
+    "IPng",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPng"
+   ],
+   "remove": [
+    {
+     "id": "IPv6 transition",
+     "why": "Written before IPv6 was chosen; the transition criterion (Section 5.5) concerns moving from IPv4 to an as-yet-undecided IPng, not IPv6 as specified. The IPng tag covers it."
+    }
+   ],
+   "add": [],
+   "notes": [],
+   "title": "Technical Criteria for Choosing IP The Next Generation (IPng)",
+   "year": 1994,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1752": {
+   "verdict": "keep",
+   "why": "RFC 1752 (January 1995) is the document that makes and announces the choice of IPv6 (\"The protocol itself will be called IPv6\") and then overviews IPv6 and recommends IPv4-to-IPv6 transition and autoconfiguration work. Under the instructions, a document that makes the choice or is about IPv6 as chosen keeps its IPv6 tags, and IPng is already carried.",
+   "before": [
+    "IPv6",
+    "IPng",
+    "IPv6 transition",
+    "IPsec",
+    "SLAAC",
+    "CIDR"
+   ],
+   "after": [
+    "IPv6",
+    "IPng",
+    "IPv6 transition",
+    "IPsec",
+    "SLAAC",
+    "CIDR"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "The Recommendation for the IP Next Generation Protocol",
+   "year": 1995,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC1933": {
+   "verdict": "keep",
+   "why": "RFC 1933 was published in April 1996, after IPv6 was specified in RFC 1883 (December 1995). It specifies IPv4 compatibility and transition mechanisms for IPv6 hosts and routers, so it is about IPv6 as chosen and keeps \"IPv6 transition\".",
+   "before": [
+    "IPv6 transition",
+    "tunneling"
+   ],
+   "after": [
+    "IPv6 transition",
+    "tunneling"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Transition Mechanisms for IPv6 Hosts and Routers",
+   "year": 1996,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC2185": {
+   "verdict": "keep",
+   "why": "RFC 2185 (September 1997) postdates the IPv6 choice (RFC 1752, 1995) and its specification (RFC 1883, 1995). It is about routing for transition to IPv6 as specified, building on RFC 1933's IPv6 transition mechanisms. \"IPv6 transition\" is therefore correct and stays; the tunneling tag is outside this review.",
+   "before": [
+    "IPv6 transition",
+    "tunneling"
+   ],
+   "after": [
+    "IPv6 transition",
+    "tunneling"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Routing Aspects of IPv6 Transition",
+   "year": 1997,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC2529": {
+   "verdict": "keep",
+   "why": "RFC 2529 was published in March 1999, after IPv6 was chosen (RFC 1752) and specified (RFC 2460, RFC 1883). It specifies IPv6 as chosen, over IPv4 multicast domains, and presents 6over4 as a transition mechanism, so its IPv6 tags are correct.",
+   "before": [
+    "IPv6 transition",
+    "neighbor discovery"
+   ],
+   "after": [
+    "IPv6 transition",
+    "neighbor discovery"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Transmission of IPv6 over IPv4 Domains without Explicit Tunnels",
+   "year": 1999,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC2766": {
+   "verdict": "keep",
+   "why": "RFC 2766 was published in February 2000, years after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It specifies NAT-PT as a transition mechanism between IPv6 and IPv4, citing IPv6 addressing (RFC 2373) and SIIT (RFC 2765), so the IPv6 transition and SIIT tags apply and nothing needs to be removed.",
+   "before": [
+    "NAT64",
+    "IPv6 transition",
+    "SIIT",
+    "DNS"
+   ],
+   "after": [
+    "NAT64",
+    "IPv6 transition",
+    "SIIT",
+    "DNS"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Network Address Translation - Protocol Translation (NAT-PT)",
+   "year": 2000,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC2767": {
+   "verdict": "keep",
+   "why": "RFC 2767 was published in February 2000, after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 2460, which it cites). It is about IPv6 as chosen: a dual-stack host mechanism that lets IPv4 applications talk to IPv6 hosts. Its IPv6 tags are therefore correct, and nothing in it concerns the IPng candidates.",
+   "before": [
+    "IPv6 transition",
+    "SIIT"
+   ],
+   "after": [
+    "IPv6 transition",
+    "SIIT"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Dual Stack Hosts using the \"Bump-In-the-Stack\" Technique (BIS)",
+   "year": 2000,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC2775": {
+   "verdict": "keep",
+   "why": "RFC 2775 is dated February 2000, years after IPv6 was chosen (RFC 1752) and specified (RFC 1883). Its section 5 analyses migration to, failure of and partial deployment of IPv6 as an existing protocol. The instructions say a document written after IPv6 was chosen keeps \"IPv6 transition\", so nothing changes.",
+   "before": [
+    "internet architecture",
+    "NAT",
+    "firewall",
+    "IPv6 transition"
+   ],
+   "after": [
+    "internet architecture",
+    "NAT",
+    "firewall",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Internet Transparency",
+   "year": 2000,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC2893": {
+   "verdict": "keep",
+   "why": "RFC 2893 was published in August 2000, after IPv6 was chosen (RFC 1752) and specified (RFC 1883, RFC 2460). It specifies IPv6/IPv4 transition mechanisms (dual stack, configured and automatic tunneling) for IPv6 hosts and routers, so it keeps \"IPv6 transition\".",
+   "before": [
+    "IPv6 transition",
+    "tunneling"
+   ],
+   "after": [
+    "IPv6 transition",
+    "tunneling"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Transition Mechanisms for IPv6 Hosts and Routers",
+   "year": 2000,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC2956": {
+   "verdict": "keep",
+   "why": "RFC 2956 (October 2000) was written after IPv6 was specified (RFC 1883, 1995; RFC 2460, 1998). It assesses IPv6 deployment and transition from IPv4 to IPv6, including NAT-PT, SIIT and 6to4, so \"IPv6 transition\" is about IPv6 as chosen and stays.",
+   "before": [
+    "workshop reports",
+    "NAT",
+    "IPv6 transition",
+    "renumbering",
+    "internet architecture",
+    "routing architecture",
+    "IPsec"
+   ],
+   "after": [
+    "workshop reports",
+    "NAT",
+    "IPv6 transition",
+    "renumbering",
+    "internet architecture",
+    "routing architecture",
+    "IPsec"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Overview of 1999 IAB Network Layer Workshop",
+   "year": 2000,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3053": {
+   "verdict": "keep",
+   "why": "RFC 3053 was published in January 2001, after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It describes the IPv6 Tunnel Broker, which gives IPv4-connected hosts IPv6 connectivity, so it is about IPv6 as chosen and keeps \"IPv6 transition\".",
+   "before": [
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Tunnel Broker",
+   "year": 2001,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3089": {
+   "verdict": "keep",
+   "why": "RFC 3089 (April 2001) was written after IPv6 was chosen (RFC 1752) and specified (RFC 1883, RFC 2460, which it cites). It describes an IPv6/IPv4 gateway between IPv6 and IPv4 nodes, so \"IPv6 transition\" is correct and stays.",
+   "before": [
+    "SOCKS",
+    "IPv6 transition"
+   ],
+   "after": [
+    "SOCKS",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "A SOCKS-based IPv6/IPv4 Gateway Mechanism",
+   "year": 2001,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3142": {
+   "verdict": "keep",
+   "why": "RFC 3142 was published in June 2001, years after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It describes a translator that lets IPv6-only hosts reach IPv4-only hosts, so it is about IPv6 coexistence with IPv4 and keeps \"IPv6 transition\".",
+   "before": [
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "An IPv6-to-IPv4 Transport Relay Translator",
+   "year": 2001,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3338": {
+   "verdict": "keep",
+   "why": "RFC 3338 (October 2002) was written after IPv6 was specified (RFC 2460, RFC 2893 are cited). It specifies a dual-stack mechanism for IPv4 applications to reach IPv6 hosts, so \"IPv6 transition\" is correct and the pre-IPv6 concern doesn't apply.",
+   "before": [
+    "IPv6 transition",
+    "sockets API"
+   ],
+   "after": [
+    "IPv6 transition",
+    "sockets API"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Dual Stack Hosts Using \"Bump-in-the-API\" (BIA)",
+   "year": 2002,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3574": {
+   "verdict": "keep",
+   "why": "RFC 3574 is dated August 2003, years after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It lists IPv4/IPv6 transition scenarios for 3GPP networks for the v6ops working group, so it is about IPv6 as chosen and keeps \"IPv6 transition\". The IPng rule does not apply, and the review leaves \"cellular\" alone.",
+   "before": [
+    "IPv6 transition",
+    "cellular"
+   ],
+   "after": [
+    "IPv6 transition",
+    "cellular"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Transition Scenarios for 3GPP Networks",
+   "year": 2003,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3701": {
+   "verdict": "keep",
+   "why": "RFC 3701 (March 2004) was written long after IPv6 was chosen and specified. It plans the phaseout of the 6bone IPv6 testbed and the 3FFE::/16 allocation, and says nothing about the IPng candidates or their selection. Under the instructions a post-IPv6 document keeps \"IPv6 transition\", and the IANA tag is outside the IPv6 subtree.",
+   "before": [
+    "IPv6 transition",
+    "IANA"
+   ],
+   "after": [
+    "IPv6 transition",
+    "IANA"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "6bone (IPv6 Testing Address Allocation) Phaseout",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3750": {
+   "verdict": "keep",
+   "why": "RFC 3750 was published in April 2004, long after IPv6 was chosen and specified. It cites RFC 2460 and defines scenarios for migrating from IPv4 to IPv6, so \"IPv6 transition\" stays. The home networking tag is outside this review.",
+   "before": [
+    "IPv6 transition",
+    "home networking"
+   ],
+   "after": [
+    "IPv6 transition",
+    "home networking"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Unmanaged Networks IPv6 Transition Scenarios",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3789": {
+   "verdict": "keep",
+   "why": "RFC 3789 was published in June 2004, after IPv6 was specified (RFC 1883, 1995, and later RFC 2460). It is about IPv6 readiness, meaning IPv4 dependencies in specifications, and the text says the outcome of the IPng process \"was IPv6\". This review only removes IPv6 tags from documents written before IPv6 was chosen, so it does not apply, and \"IPv6 transition\" stays.",
+   "before": [
+    "IPv4",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPv4",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Introduction to the Survey of IPv4 Addresses in Currently Deployed IETF Standards Track and Experimental Documents",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3790": {
+   "verdict": "keep",
+   "why": "RFC 3790 was published in June 2004, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883/2460). It audits IPv4 dependencies in existing protocols for IPv6 readiness, so it is about IPv6 as chosen and keeps \"IPv6 transition\". This review does not concern the IPv4 tag.",
+   "before": [
+    "IPv6 transition",
+    "IPv4"
+   ],
+   "after": [
+    "IPv6 transition",
+    "IPv4"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Survey of IPv4 Addresses in Currently Deployed IETF Internet Area Standards Track and Experimental Documents",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3791": {
+   "verdict": "keep",
+   "why": "RFC 3791 was published in June 2004, after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 2460). It surveys IPv4 dependencies in routing protocols to assess IPv6 readiness, and it cites the finished IPv6 protocols (RIPng, OSPFv3, RFC 2545). So this is not a pre-IPv6 IPng document, and \"IPv6 transition\" stays.",
+   "before": [
+    "IPv6 transition",
+    "BGP",
+    "OSPF",
+    "RIP"
+   ],
+   "after": [
+    "IPv6 transition",
+    "BGP",
+    "OSPF",
+    "RIP"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Survey of IPv4 Addresses in Currently Deployed IETF Routing Area Standards Track and Experimental Documents",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3792": {
+   "verdict": "keep",
+   "why": "RFC 3792 was published in June 2004, years after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It surveys IPv4 dependencies in Security Area specifications for the move to IPv6 as chosen. It is not about the IPng candidates or the selection among them, so the IPv6 transition tag stays.",
+   "before": [
+    "IPv6 transition",
+    "RADIUS",
+    "IPsec"
+   ],
+   "after": [
+    "IPv6 transition",
+    "RADIUS",
+    "IPsec"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Survey of IPv4 Addresses in Currently Deployed IETF Security Area Standards Track and Experimental Documents",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3794": {
+   "verdict": "keep",
+   "why": "RFC 3794 was published in June 2004, after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 2460). It surveys transport-area RFCs for IPv4 address dependencies as IPv6 readiness work, so the \"IPv6 transition\" tag is about IPv6 as chosen and stays.",
+   "before": [
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Survey of IPv4 Addresses in Currently Deployed IETF Transport Area Standards Track and Experimental Documents",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3795": {
+   "verdict": "keep",
+   "why": "RFC 3795 was published in June 2004, after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It surveys IPv4 dependencies in application specifications to make them IPv6-capable, so it is about IPv6 as chosen and keeps \"IPv6 transition\". The pre-IPv6 test does not apply, and it is not about the IPng candidates.",
+   "before": [
+    "IPv6 transition",
+    "IPv4"
+   ],
+   "after": [
+    "IPv6 transition",
+    "IPv4"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Survey of IPv4 Addresses in Currently Deployed IETF Application Area Standards Track and Experimental Documents",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3901": {
+   "verdict": "keep",
+   "why": "RFC 3901 was published in September 2004, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, then RFC 2460). It is about IPv6 as chosen, with DNS operation over mixed IPv4/IPv6 transport, so \"IPv6 transition\" stays.",
+   "before": [
+    "DNS",
+    "IPv6 transition"
+   ],
+   "after": [
+    "DNS",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "DNS IPv6 Transport Operational Guidelines",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3904": {
+   "verdict": "keep",
+   "why": "RFC 3904 is dated September 2004, well after IPv6 was chosen (RFC 1752, 1995) and specified (RFC 1883/2460). It evaluates transition from IPv4 to IPv6 using 6to4, Teredo and tunnel brokers, so its IPv6 tags are correct and the pre-IPv6 concern does not apply.",
+   "before": [
+    "IPv6 transition",
+    "6to4",
+    "Teredo",
+    "home networking",
+    "DHCPv6"
+   ],
+   "after": [
+    "IPv6 transition",
+    "6to4",
+    "Teredo",
+    "home networking",
+    "DHCPv6"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Evaluation of IPv6 Transition Mechanisms for Unmanaged Networks",
+   "year": 2004,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC3974": {
+   "verdict": "keep",
+   "why": "RFC 3974 was published in January 2005, after RFC 1752 (January 1995) chose IPv6 and RFC 1883 specified it in 1995. It is about IPv6 as chosen, with AAAA records, 2001:db8 addresses and IPv4/IPv6 dual-stack SMTP, so \"IPv6 transition\" is correct and the review does not apply.",
+   "before": [
+    "SMTP",
+    "IPv6 transition",
+    "DNS"
+   ],
+   "after": [
+    "SMTP",
+    "IPv6 transition",
+    "DNS"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "SMTP Operational Experience in Mixed IPv4/v6 Environments",
+   "year": 2005,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4029": {
+   "verdict": "keep",
+   "why": "RFC 4029 was published in March 2005, after the IPng recommendation (RFC 1752, January 1995) chose IPv6 and after IPv6 was specified (RFC 1883, December 1995). It is about introducing IPv6 as chosen into ISP networks, so its IPv6 transition, 6to4 and Teredo tags are correct and the pre-selection concern does not apply.",
+   "before": [
+    "IPv6 transition",
+    "6to4",
+    "Teredo"
+   ],
+   "after": [
+    "IPv6 transition",
+    "6to4",
+    "Teredo"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Scenarios and Analysis for Introducing IPv6 into ISP Networks",
+   "year": 2005,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4038": {
+   "verdict": "keep",
+   "why": "RFC 4038 was published in March 2005, after IPv6 was specified (RFC 2460, 1998) and chosen. It is about IPv6 as specified, covering IPv4-mapped addresses, IPV6_V6ONLY and dual-stack applications, so \"IPv6 transition\" stays.",
+   "before": [
+    "IPv6 transition",
+    "sockets API"
+   ],
+   "after": [
+    "IPv6 transition",
+    "sockets API"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Application Aspects of IPv6 Transition",
+   "year": 2005,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4057": {
+   "verdict": "keep",
+   "why": "RFC 4057 was published in June 2005, after IPv6 was chosen (RFC 1752, 1995) and specified (RFC 1883, 1995). It is about enterprise IPv6 deployment and coexistence with IPv4, so \"IPv6 transition\" stays.",
+   "before": [
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Enterprise Network Scenarios",
+   "year": 2005,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4213": {
+   "verdict": "keep",
+   "why": "RFC 4213 was published in October 2005, well after IPv6 was specified (RFC 1883/2460), and it specifies transition for IPv6 as chosen: dual stack and configured IPv6-over-IPv4 tunnels. The IPng-era exclusion does not apply, so \"IPv6 transition\" stays, and the tunneling tag is outside this review.",
+   "before": [
+    "IPv6 transition",
+    "tunneling"
+   ],
+   "after": [
+    "IPv6 transition",
+    "tunneling"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Basic Transition Mechanisms for IPv6 Hosts and Routers",
+   "year": 2005,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4215": {
+   "verdict": "keep",
+   "why": "RFC 4215 was published in October 2005, ten years after IPv6 was chosen and specified. It analyses transition from IPv4 to IPv6 as specified, using dual stack, tunnelling and NAT-PT/SIIT, so \"IPv6 transition\" is correct and the review's concern does not apply.",
+   "before": [
+    "IPv6 transition",
+    "cellular",
+    "SIP"
+   ],
+   "after": [
+    "IPv6 transition",
+    "cellular",
+    "SIP"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Analysis on IPv6 Transition in Third Generation Partnership Project (3GPP) Networks",
+   "year": 2005,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4241": {
+   "verdict": "keep",
+   "why": "RFC 4241 was published in December 2005, after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It describes a deployed IPv6/IPv4 dual stack service, so \"IPv6 transition\" stays. The instructions say not to revisit whether a post-choice document is really about transition.",
+   "before": [
+    "DHCPv6",
+    "PPPoE",
+    "IPv6 transition",
+    "DSL"
+   ],
+   "after": [
+    "DHCPv6",
+    "PPPoE",
+    "IPv6 transition",
+    "DSL"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "A Model of IPv6/IPv4 Dual Stack Internet Access Service",
+   "year": 2005,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4294": {
+   "verdict": "keep",
+   "why": "RFC 4294 was published in April 2006, after IPv6 was chosen (RFC 1752) and specified (RFC 1883, RFC 2460). It is about IPv6 as specified, so the IPv6 tags are correct. Its transition section covers IPv6 dual-stack and tunneling (RFC 4213), so \"IPv6 transition\" stays.",
+   "before": [
+    "IPv6",
+    "neighbor discovery",
+    "SLAAC",
+    "DHCPv6",
+    "IPsec",
+    "MLD",
+    "Mobile IPv6",
+    "IPv6 transition",
+    "DNS",
+    "PMTUD"
+   ],
+   "after": [
+    "IPv6",
+    "neighbor discovery",
+    "SLAAC",
+    "DHCPv6",
+    "IPsec",
+    "MLD",
+    "Mobile IPv6",
+    "IPv6 transition",
+    "DNS",
+    "PMTUD"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Node Requirements",
+   "year": 2006,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4554": {
+   "verdict": "keep",
+   "why": "RFC 4554 was published in June 2006, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883 onward). It is about deploying IPv6 as specified alongside IPv4, so \"IPv6 transition\" stays.",
+   "before": [
+    "IPv6 transition",
+    "Ethernet"
+   ],
+   "after": [
+    "IPv6 transition",
+    "Ethernet"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Use of VLANs for IPv4-IPv6 Coexistence in Enterprise Networks",
+   "year": 2006,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4779": {
+   "verdict": "keep",
+   "why": "RFC 4779 was published in January 2007, after IPv6 was specified (RFC 1883/2460) and widely deployed. It describes deploying IPv6 alongside IPv4 in broadband access networks, so it is about IPv6 as chosen and its transition. This review's concern does not apply, so \"IPv6 transition\" stays.",
+   "before": [
+    "IPv6 transition",
+    "DOCSIS",
+    "DSL",
+    "WiFi",
+    "Ethernet",
+    "DHCPv6",
+    "multicast",
+    "L2TP"
+   ],
+   "after": [
+    "IPv6 transition",
+    "DOCSIS",
+    "DSL",
+    "WiFi",
+    "Ethernet",
+    "DHCPv6",
+    "multicast",
+    "L2TP"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "ISP IPv6 Deployment Scenarios in Broadband Access Networks",
+   "year": 2007,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4798": {
+   "verdict": "keep",
+   "why": "RFC 4798 was published in February 2007, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883, then RFC 2460). It specifies 6PE for carrying IPv6 across an IPv4 MPLS core, so it is about IPv6 as chosen and its coexistence with IPv4. The \"IPv6 transition\" tag stays.",
+   "before": [
+    "IPv6 transition",
+    "MPLS",
+    "BGP"
+   ],
+   "after": [
+    "IPv6 transition",
+    "MPLS",
+    "BGP"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Connecting IPv6 Islands over IPv4 MPLS Using IPv6 Provider Edge Routers (6PE)",
+   "year": 2007,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4852": {
+   "verdict": "keep",
+   "why": "RFC 4852 was published in April 2007, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 2460). It analyses transition to IPv6 as specified, using mechanisms such as ISATAP, Teredo and 6to4. The IPv6 and IPv6 transition tags are correct, and the IPng-era concern doesn't apply.",
+   "before": [
+    "IPv6 transition",
+    "IPv6"
+   ],
+   "after": [
+    "IPv6 transition",
+    "IPv6"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Enterprise Network Analysis - IP Layer 3 Focus",
+   "year": 2007,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4891": {
+   "verdict": "keep",
+   "why": "RFC 4891 was published in May 2007, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883 and later). It is about securing IPv6-in-IPv4 tunnels, which is a transition mechanism for IPv6 as specified, so \"IPv6 transition\" is correct. This review's concern, IPv6 tags on pre-IPv6 documents, does not apply.",
+   "before": [
+    "IPsec",
+    "IPv6 transition",
+    "IKE"
+   ],
+   "after": [
+    "IPsec",
+    "IPv6 transition",
+    "IKE"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Using IPsec to Secure IPv6-in-IPv4 Tunnels",
+   "year": 2007,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4942": {
+   "verdict": "keep",
+   "why": "RFC 4942 was published in September 2007, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883, then RFC 2460). It is about security of IPv6 and IPv4/IPv6 coexistence, so the IPv6 and IPv6 transition tags are correct and this concern does not apply.",
+   "before": [
+    "IPv6 transition",
+    "IPv6",
+    "operational security",
+    "firewall"
+   ],
+   "after": [
+    "IPv6 transition",
+    "IPv6",
+    "operational security",
+    "firewall"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Transition/Co-existence Security Considerations",
+   "year": 2007,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC4966": {
+   "verdict": "keep",
+   "why": "RFC 4966 is dated July 2007, long after IPv6 was chosen and specified. It analyses NAT-PT, an IPv6/IPv4 transition mechanism for IPv6 as specified, and recommends moving RFC 2766 to Historic. \"IPv6 transition\" and \"SIIT\" are correct, and this review's concern does not apply.",
+   "before": [
+    "IPv6 transition",
+    "NAT",
+    "SIIT",
+    "DNS"
+   ],
+   "after": [
+    "IPv6 transition",
+    "NAT",
+    "SIIT",
+    "DNS"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Reasons to Move the Network Address Translator - Protocol Translator (NAT-PT) to Historic Status",
+   "year": 2007,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC5181": {
+   "verdict": "keep",
+   "why": "RFC 5181 was published in May 2008, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about IPv6 as specified, deployed over IEEE 802.16 alongside IPv4, so the review's rule keeps \"IPv6 transition\" and the other tags.",
+   "before": [
+    "WiMAX",
+    "IPv6 transition",
+    "Mobile IPv6"
+   ],
+   "after": [
+    "WiMAX",
+    "IPv6 transition",
+    "Mobile IPv6"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Deployment Scenarios in 802.16 Networks",
+   "year": 2008,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC5211": {
+   "verdict": "keep",
+   "why": "RFC 5211 (July 2008) was written well after IPv6 was chosen (RFC 1752) and specified (RFC 1883 and later). It is a plan for moving from IPv4 to IPv6, so \"IPv6 transition\" is correct and this review does not apply.",
+   "before": [
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "An Internet Transition Plan",
+   "year": 2008,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC5454": {
+   "verdict": "keep",
+   "why": "RFC 5454 was published in March 2009, long after IPv6 was chosen (RFC 1752) and specified (RFC 2460). It is about IPv6 as specified, tunnelled over IPv4 for dual-stack mobile nodes. The pre-IPv6 exemption does not apply, and a post-IPv6 document keeps \"IPv6 transition\".",
+   "before": [
+    "Mobile IPv4",
+    "IPv6 transition"
+   ],
+   "after": [
+    "Mobile IPv4",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Dual-Stack Mobile IPv4",
+   "year": 2009,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC5555": {
+   "verdict": "keep",
+   "why": "RFC 5555 was published in June 2009, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883 and successors). It is about IPv6 as chosen: Mobile IPv6 extended for dual-stack IPv4/IPv6 coexistence. The pre-IPv6 rule does not apply, so \"IPv6 transition\" stays.",
+   "before": [
+    "Mobile IPv6",
+    "NEMO",
+    "NAT",
+    "IPv6 transition"
+   ],
+   "after": [
+    "Mobile IPv6",
+    "NEMO",
+    "NAT",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Mobile IPv6 Support for Dual Stack Hosts and Routers",
+   "year": 2009,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC5572": {
+   "verdict": "keep",
+   "why": "RFC 5572 was published in February 2010, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It specifies a tunnel broker mechanism for IPv6/IPv4 coexistence, so the \"IPv6 transition\" tag is about IPv6 as chosen and stays.",
+   "before": [
+    "IPv6 transition",
+    "tunneling",
+    "NAT"
+   ],
+   "after": [
+    "IPv6 transition",
+    "tunneling",
+    "NAT"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Tunnel Broker with the Tunnel Setup Protocol (TSP)",
+   "year": 2010,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC5720": {
+   "verdict": "keep",
+   "why": "RFC 5720 was published in February 2010, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 2460). It is about IPv6/IPv4 coexistence using IPv6 as an overlay over IPv4, not about the IPng candidates. The \"IPv6 transition\" tag stays.",
+   "before": [
+    "routing architecture",
+    "IPv6 transition",
+    "tunneling",
+    "IP mobility",
+    "multihoming"
+   ],
+   "after": [
+    "routing architecture",
+    "IPv6 transition",
+    "tunneling",
+    "IP mobility",
+    "multihoming"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Routing and Addressing in Networks with Global Enterprise Recursion (RANGER)",
+   "year": 2010,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC5747": {
+   "verdict": "keep",
+   "why": "RFC 5747 was published in March 2010, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about IPv4-over-IPv6 transit on an IPv6 backbone, so its transition tags concern IPv6 as chosen and the review does not apply.",
+   "before": [
+    "BGP",
+    "IPv6 transition",
+    "softwire"
+   ],
+   "after": [
+    "BGP",
+    "IPv6 transition",
+    "softwire"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "4over6 Transit Solution Using IP Encapsulation and MP-BGP Extensions",
+   "year": 2010,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6036": {
+   "verdict": "keep",
+   "why": "RFC 6036 was published in October 2010, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It reports a 2010 survey of ISP IPv6 deployment, so it is about IPv6 as chosen and keeps its IPv6 and IPv6 transition tags.",
+   "before": [
+    "IPv6 transition",
+    "IPv6"
+   ],
+   "after": [
+    "IPv6 transition",
+    "IPv6"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Emerging Service Provider Scenarios for IPv6 Deployment",
+   "year": 2010,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6052": {
+   "verdict": "keep",
+   "why": "RFC 6052 was published in October 2010, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It specifies IPv4/IPv6 translator addressing for IPv6 as chosen, so the \"IPv6 transition\" tag stays.",
+   "before": [
+    "IPv6 transition",
+    "addressing"
+   ],
+   "after": [
+    "IPv6 transition",
+    "addressing"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Addressing of IPv4/IPv6 Translators",
+   "year": 2010,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6127": {
+   "verdict": "keep",
+   "why": "RFC 6127 was published in May 2011, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about IPv4/IPv6 co-existence and transition as IPv4 runs out, so its IPv6 transition tags are correct. The IPng-era rule does not apply.",
+   "before": [
+    "IPv6 transition",
+    "CGN",
+    "DS-Lite",
+    "NAT64"
+   ],
+   "after": [
+    "IPv6 transition",
+    "CGN",
+    "DS-Lite",
+    "NAT64"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv4 Run-Out and IPv4-IPv6 Co-Existence Scenarios",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6139": {
+   "verdict": "keep",
+   "why": "RFC 6139 was published in February 2011, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, then RFC 2460). It is not about the IPng candidates or their selection. Its Section 4.4 covers IPv4/IPv6 coexistence and translation, so \"IPv6 transition\" stays. Whether that tag is the right depth is outside this review.",
+   "before": [
+    "routing architecture",
+    "IPv6 transition",
+    "tunneling",
+    "IP mobility"
+   ],
+   "after": [
+    "routing architecture",
+    "IPv6 transition",
+    "tunneling",
+    "IP mobility"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Routing and Addressing in Networks with Global Enterprise Recursion (RANGER) Scenarios",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6144": {
+   "verdict": "keep",
+   "why": "RFC 6144 was published in April 2011, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about IPv4/IPv6 translation as a coexistence and transition tool for IPv6 as specified, not about the IPng candidates, so the IPv6 transition tag and its SIIT and NAT64 children stay.",
+   "before": [
+    "IPv6 transition",
+    "NAT64",
+    "SIIT",
+    "DNS64"
+   ],
+   "after": [
+    "IPv6 transition",
+    "NAT64",
+    "SIIT",
+    "DNS64"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Framework for IPv4/IPv6 Translation",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6156": {
+   "verdict": "keep",
+   "why": "RFC 6156 was published in April 2011, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It specifies IPv4/IPv6 relaying for TURN, so it is about IPv6 as chosen and its coexistence with IPv4. The pre-IPv6 concern does not apply, and the instructions say not to revisit whether it is really about transition.",
+   "before": [
+    "TURN",
+    "IPv6 transition"
+   ],
+   "after": [
+    "TURN",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Traversal Using Relays around NAT (TURN) Extension for IPv6",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6157": {
+   "verdict": "keep",
+   "why": "RFC 6157 was published in April 2011, long after IPv6 was chosen (RFC 1752, 1995) and specified (RFC 1883, 1995). It is about IPv4/IPv6 coexistence in SIP, so it keeps \"IPv6 transition\", and the pre-selection concern does not apply.",
+   "before": [
+    "SIP",
+    "IPv6 transition",
+    "SDP",
+    "ICE"
+   ],
+   "after": [
+    "SIP",
+    "IPv6 transition",
+    "SDP",
+    "ICE"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Transition in the Session Initiation Protocol (SIP)",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6169": {
+   "verdict": "keep",
+   "why": "RFC 6169 was published in April 2011, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883). Under the review's rule, a document written after IPv6 was chosen keeps \"IPv6 transition\", and whether it is really about transition is not this review's question.",
+   "before": [
+    "tunneling",
+    "NAT",
+    "IPv6 transition"
+   ],
+   "after": [
+    "tunneling",
+    "NAT",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Security Concerns with IP Tunneling",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6180": {
+   "verdict": "keep",
+   "why": "RFC 6180 was published in May 2011, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It gives guidance on deploying IPv6 alongside IPv4, so its IPv6 transition tags are about IPv6 as chosen and stay.",
+   "before": [
+    "IPv6 transition",
+    "DS-Lite",
+    "6rd",
+    "NAT64"
+   ],
+   "after": [
+    "IPv6 transition",
+    "DS-Lite",
+    "6rd",
+    "NAT64"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Guidelines for Using IPv6 Transition Mechanisms during IPv6 Deployment",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6219": {
+   "verdict": "keep",
+   "why": "RFC 6219 was published in May 2011, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It describes an IPv4/IPv6 translation deployment between CERNET (IPv4) and CERNET2 (IPv6), so its IPv6 transition and SIIT tags apply to IPv6 as chosen. This review does not apply.",
+   "before": [
+    "SIIT",
+    "IPv6 transition",
+    "DNS64"
+   ],
+   "after": [
+    "SIIT",
+    "IPv6 transition",
+    "DNS64"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "The China Education and Research Network (CERNET) IVI Translation Design and Deployment for the IPv4/IPv6 Coexistence and Transition",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6264": {
+   "verdict": "keep",
+   "why": "RFC 6264 was published in June 2011, well after IPv6 was chosen (RFC 1752, 1995) and specified (RFC 1883, 1995). It is about IPv4-to-IPv6 transition with 6rd and DS-Lite, so the IPv6 tags are correct and this review's concern does not apply.",
+   "before": [
+    "CGN",
+    "IPv6 transition",
+    "6rd",
+    "DS-Lite"
+   ],
+   "after": [
+    "CGN",
+    "IPv6 transition",
+    "6rd",
+    "DS-Lite"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "An Incremental Carrier-Grade NAT (CGN) for IPv6 Transition",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6272": {
+   "verdict": "keep",
+   "why": "RFC 6272 was published in June 2011, long after IPv6 was specified (RFC 1883/2460) and chosen. It advises on IPv4/IPv6 coexistence using RFC 6180, 6rd, and NAT64/SIIT, so \"IPv6 transition\" is about IPv6 as chosen and stays. The concern does not apply.",
+   "before": [
+    "internet architecture",
+    "IoT",
+    "security",
+    "IPv6 transition",
+    "routing"
+   ],
+   "after": [
+    "internet architecture",
+    "IoT",
+    "security",
+    "IPv6 transition",
+    "routing"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Internet Protocols for the Smart Grid",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6312": {
+   "verdict": "keep",
+   "why": "RFC 6312 was published in July 2011, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about deploying IPv6 as specified in mobile networks, including dual-stack and IPv6-IPv4 translation. The IPv6 transition tag is correct and stays.",
+   "before": [
+    "IPv6 transition",
+    "NAT",
+    "cellular",
+    "CGN"
+   ],
+   "after": [
+    "IPv6 transition",
+    "NAT",
+    "cellular",
+    "CGN"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Mobile Networks Considerations for IPv6 Deployment",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6324": {
+   "verdict": "keep",
+   "why": "RFC 6324 was published in August 2011, long after IPv6 was chosen (RFC 1752, 1995) and specified (RFC 1883). It is about attacks on IPv6-in-IPv4 tunnels (ISATAP, 6to4, 6rd), not the IPng candidates or the selection process, so its IPv6 tags are correct and the pre-selection concern does not apply.",
+   "before": [
+    "IPv6 transition",
+    "ISATAP",
+    "6rd",
+    "6to4",
+    "operational security"
+   ],
+   "after": [
+    "IPv6 transition",
+    "ISATAP",
+    "6rd",
+    "6to4",
+    "operational security"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Routing Loop Attack Using IPv6 Automatic Tunnels: Problem Statement and Proposed Mitigations",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6342": {
+   "verdict": "keep",
+   "why": "RFC 6342 was published in August 2011, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about deploying IPv6 and IPv4 coexistence in mobile networks, so \"IPv6 transition\" is correct. The pre-IPv6 concern does not apply.",
+   "before": [
+    "IPv6 transition",
+    "CGN",
+    "cellular"
+   ],
+   "after": [
+    "IPv6 transition",
+    "CGN",
+    "cellular"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Mobile Networks Considerations for IPv6 Deployment",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6384": {
+   "verdict": "keep",
+   "why": "RFC 6384 was published in October 2011, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about IPv6-to-IPv4 translation as deployed, citing RFC 6145 and RFC 6146, so the \"IPv6 transition\" tag stays. The pre-IPv6 rule does not apply.",
+   "before": [
+    "FTP",
+    "IPv6 transition"
+   ],
+   "after": [
+    "FTP",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "An FTP Application Layer Gateway (ALG) for IPv6-to-IPv4 Translation",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6434": {
+   "verdict": "keep",
+   "why": "RFC 6434 was published in December 2011, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883, then RFC 2460). It is about IPv6 as specified, and it states requirements for IPv6 nodes, including dual stack and tunneling transition (RFC 4213). The pre-IPv6 concern does not apply, so all IPv6-subtree tags stay.",
+   "before": [
+    "IPv6",
+    "neighbor discovery",
+    "SLAAC",
+    "DHCPv6",
+    "MLD",
+    "IPsec",
+    "IPv6 transition",
+    "IP mobility"
+   ],
+   "after": [
+    "IPv6",
+    "neighbor discovery",
+    "SLAAC",
+    "DHCPv6",
+    "MLD",
+    "IPsec",
+    "IPv6 transition",
+    "IP mobility"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Node Requirements",
+   "year": 2011,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6535": {
+   "verdict": "keep",
+   "why": "RFC 6535 was published in February 2012, long after IPv6 was specified (RFC 1883/2460). It is about IPv6 as chosen: translation between IPv4-only applications and IPv6-only peers. The \"IPv6 transition\" tag is therefore correct and stays, and no IPng candidate material is involved.",
+   "before": [
+    "IPv6 transition",
+    "sockets API",
+    "DNS64"
+   ],
+   "after": [
+    "IPv6 transition",
+    "sockets API",
+    "DNS64"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Dual-Stack Hosts Using \"Bump-in-the-Host\" (BIH)",
+   "year": 2012,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6586": {
+   "verdict": "keep",
+   "why": "RFC 6586 was published in April 2012, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It reports on running an IPv6-only network with NAT64/DNS64 access to IPv4, so its IPv6 tags describe IPv6 as chosen and are correct.",
+   "before": [
+    "IPv6 transition",
+    "NAT64",
+    "DNS64"
+   ],
+   "after": [
+    "IPv6 transition",
+    "NAT64",
+    "DNS64"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Experiences from an IPv6-Only Network",
+   "year": 2012,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6589": {
+   "verdict": "keep",
+   "why": "RFC 6589 was published in April 2012, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about transitioning content to IPv6 as chosen, including dual stack and World IPv6 Day, so \"IPv6 transition\" is correct and this review does not apply.",
+   "before": [
+    "IPv6 transition",
+    "DNS"
+   ],
+   "after": [
+    "IPv6 transition",
+    "DNS"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Considerations for Transitioning Content to IPv6",
+   "year": 2012,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6732": {
+   "verdict": "keep",
+   "why": "RFC 6732 was published in September 2012, long after IPv6 was specified (RFC 1883/2460). It is about IPv6 transition via 6to4 relays with prefix translation. The pre-IPv6 rule does not apply, so the IPv6 transition and 6to4 tags stay.",
+   "before": [
+    "6to4",
+    "CGN",
+    "IPv6 transition"
+   ],
+   "after": [
+    "6to4",
+    "CGN",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "6to4 Provider Managed Tunnels",
+   "year": 2012,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6751": {
+   "verdict": "keep",
+   "why": "RFC 6751 was published in October 2012, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883, RFC 2460). It specifies 6a44, an IPv6-over-UDP/IPv4 tunnelling mechanism, so \"IPv6 transition\" is correct and the review does not apply.",
+   "before": [
+    "IPv6 transition",
+    "NAT"
+   ],
+   "after": [
+    "IPv6 transition",
+    "NAT"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Native IPv6 behind IPv4-to-IPv4 NAT Customer Premises Equipment (6a44)",
+   "year": 2012,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6782": {
+   "verdict": "keep",
+   "why": "RFC 6782 was published in November 2012, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 2460). It is a deployment framework for IPv6 transition, so its IPv6 tags describe IPv6 as chosen, and the pre-IPv6 rule does not apply.",
+   "before": [
+    "IPv6 transition",
+    "6rd",
+    "DS-Lite",
+    "NAT64",
+    "CGN"
+   ],
+   "after": [
+    "IPv6 transition",
+    "6rd",
+    "DS-Lite",
+    "NAT64",
+    "CGN"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Wireline Incremental IPv6",
+   "year": 2012,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6883": {
+   "verdict": "keep",
+   "why": "RFC 6883 was published in March 2013, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883/2460). It is guidance on deploying IPv6 and dual-stack service and on coping with transition technologies, so it is about IPv6 as chosen. The IPv6 and IPv6 transition tags stay.",
+   "before": [
+    "IPv6",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPv6",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Guidance for Internet Content Providers and Application Service Providers",
+   "year": 2013,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6947": {
+   "verdict": "keep",
+   "why": "RFC 6947 was published in May 2013, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about IPv4/IPv6 coexistence in SDP, so \"IPv6 transition\" stays. This review does not apply to it.",
+   "before": [
+    "SDP",
+    "IPv6 transition"
+   ],
+   "after": [
+    "SDP",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "The Session Description Protocol (SDP) Alternate Connectivity (ALTC) Attribute",
+   "year": 2013,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC6992": {
+   "verdict": "keep",
+   "why": "RFC 6992 was published in July 2013, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about IPv4/IPv6 coexistence over an IPv6-only core, so the review's pre-IPv6 concern does not apply and \"IPv6 transition\" stays.",
+   "before": [
+    "OSPFv3",
+    "IPv6 transition"
+   ],
+   "after": [
+    "OSPFv3",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Routing for IPv4-Embedded IPv6 Packets",
+   "year": 2013,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC7059": {
+   "verdict": "keep",
+   "why": "RFC 7059 was published in November 2013, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It compares IPv6-over-IPv4 tunnel mechanisms such as 6to4, 6rd, ISATAP and Teredo, so its IPv6 tags are about IPv6 as chosen and the review does not apply.",
+   "before": [
+    "IPv6 transition",
+    "tunneling",
+    "6to4",
+    "Teredo",
+    "6rd",
+    "ISATAP",
+    "GRE",
+    "LISP"
+   ],
+   "after": [
+    "IPv6 transition",
+    "tunneling",
+    "6to4",
+    "Teredo",
+    "6rd",
+    "ISATAP",
+    "GRE",
+    "LISP"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "A Comparison of IPv6-over-IPv4 Tunnel Mechanisms",
+   "year": 2013,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC7123": {
+   "verdict": "keep",
+   "why": "RFC 7123 was published in February 2014, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 2460). It discusses filtering of native IPv6 and of transition mechanisms such as 6to4, Teredo, ISATAP and 6rd, so its IPv6 tags describe IPv6 as chosen and should stay.",
+   "before": [
+    "IPv6 transition",
+    "operational security",
+    "6to4",
+    "Teredo",
+    "ISATAP",
+    "6rd"
+   ],
+   "after": [
+    "IPv6 transition",
+    "operational security",
+    "6to4",
+    "Teredo",
+    "ISATAP",
+    "6rd"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Security Implications of IPv6 on IPv4 Networks",
+   "year": 2014,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC7269": {
+   "verdict": "keep",
+   "why": "RFC 7269 was published in June 2014, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, RFC 2460). It is about deploying NAT64 for IPv6/IPv4 coexistence, not about the IPng candidates, so \"IPv6 transition\" stays.",
+   "before": [
+    "NAT64",
+    "DNS64",
+    "IPv6 transition"
+   ],
+   "after": [
+    "NAT64",
+    "DNS64",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "NAT64 Deployment Options and Experience",
+   "year": 2014,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC7341": {
+   "verdict": "keep",
+   "why": "RFC 7341 was published in August 2014, well after IPv6 was specified (RFC 1883/2460) and deployed. It is about IPv6 as chosen, a DHCPv6 transport carrying DHCPv4 for IPv4 service over IPv6-only networks. The \"IPv6 transition\" tag stays, and the IPng pre-selection concern does not apply.",
+   "before": [
+    "DHCPv6",
+    "DHCP",
+    "IPv6 transition"
+   ],
+   "after": [
+    "DHCPv6",
+    "DHCP",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "DHCPv4-over-DHCPv6 (DHCP 4o6) Transport",
+   "year": 2014,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC7381": {
+   "verdict": "keep",
+   "why": "RFC 7381 was published in October 2014, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is guidance for deploying IPv6 as specified, including transition and translation (NAT64, DNS64, dual-stack), so its IPv6 tags are correct and this review does not apply.",
+   "before": [
+    "IPv6",
+    "IPv6 transition",
+    "addressing"
+   ],
+   "after": [
+    "IPv6",
+    "IPv6 transition",
+    "addressing"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Enterprise IPv6 Deployment Guidelines",
+   "year": 2014,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC7445": {
+   "verdict": "keep",
+   "why": "RFC 7445 was published in March 2015, long after IPv6 was chosen and specified. It analyses failure cases for IPv6 roaming in 3GPP networks, so it is about IPv6 as chosen, and its IPv6 transition tag stays.",
+   "before": [
+    "cellular",
+    "IPv6 transition"
+   ],
+   "after": [
+    "cellular",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Analysis of Failure Cases in IPv6 Roaming Scenarios",
+   "year": 2015,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC7849": {
+   "verdict": "keep",
+   "why": "RFC 7849 was published in May 2016, long after IPv6 was specified (RFC 1883/2460) and chosen. It is a profile of IPv6 as specified, so the \"IPv6 transition\" tag stays.",
+   "before": [
+    "cellular",
+    "464XLAT",
+    "DHCPv6",
+    "PCP",
+    "ROHC",
+    "IPv6 transition"
+   ],
+   "after": [
+    "cellular",
+    "464XLAT",
+    "DHCPv6",
+    "PCP",
+    "ROHC",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "An IPv6 Profile for 3GPP Mobile Devices",
+   "year": 2016,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC7949": {
+   "verdict": "keep",
+   "why": "RFC 7949 was published in August 2016, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, then RFC 2460). It is about moving from an IPv4-only OSPFv2 domain to dual-stack or IPv6, so \"IPv6 transition\" stays.",
+   "before": [
+    "OSPFv3",
+    "IPv6 transition"
+   ],
+   "after": [
+    "OSPFv3",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "OSPFv3 over IPv4 for IPv6 Transition",
+   "year": 2016,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8114": {
+   "verdict": "keep",
+   "why": "RFC 8114 was published in March 2017, well after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is about IPv4/IPv6 coexistence for DS-Lite multicast, not about the IPng candidates, so \"IPv6 transition\" and \"DS-Lite\" stay.",
+   "before": [
+    "multicast",
+    "IPv6 transition",
+    "DS-Lite",
+    "IGMP",
+    "MLD",
+    "PIM-SM",
+    "SSM"
+   ],
+   "after": [
+    "multicast",
+    "IPv6 transition",
+    "DS-Lite",
+    "IGMP",
+    "MLD",
+    "PIM-SM",
+    "SSM"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Delivery of IPv4 Multicast Services to IPv4 Clients over an IPv6 Multicast Network",
+   "year": 2017,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8115": {
+   "verdict": "keep",
+   "why": "RFC 8115 was published in March 2017, after IPv6 was chosen (RFC 1752) and specified (RFC 1883). The instructions say a document written after IPv6 was chosen keeps \"IPv6 transition\", and whether it is really about transition is not this review's question.",
+   "before": [
+    "DHCPv6",
+    "IPv6 transition"
+   ],
+   "after": [
+    "DHCPv6",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "DHCPv6 Option for IPv4-Embedded Multicast and Unicast IPv6 Prefixes",
+   "year": 2017,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8215": {
+   "verdict": "keep",
+   "why": "RFC 8215 was published in August 2017, after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It reserves an IPv6 prefix for IPv4/IPv6 translation, so it is about IPv6 as chosen and keeps \"IPv6 transition\". The pre-IPv6 rule does not apply.",
+   "before": [
+    "IPv6 transition",
+    "addressing"
+   ],
+   "after": [
+    "IPv6 transition",
+    "addressing"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Local-Use IPv4/IPv6 Translation Prefix",
+   "year": 2017,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8219": {
+   "verdict": "keep",
+   "why": "RFC 8219 was published in August 2017, well after IPv6 was chosen (RFC 1752, 1995) and specified (RFC 1883, 1995). It benchmarks IPv6 transition technologies such as NAT64, 464XLAT and MAP, so its IPv6 tags are correct and it is not about the IPng candidates.",
+   "before": [
+    "benchmarking",
+    "IPv6 transition",
+    "DNS64"
+   ],
+   "after": [
+    "benchmarking",
+    "IPv6 transition",
+    "DNS64"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Benchmarking Methodology for IPv6 Transition Technologies",
+   "year": 2017,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8468": {
+   "verdict": "keep",
+   "why": "RFC 8468 is dated November 2018 and cites RFC 8200 for IPv6, so it was written well after IPv6 was chosen and specified. The pre-IPv6 concern does not apply, and the instructions say such documents keep \"IPv6 transition\" without revisiting whether it fits.",
+   "before": [
+    "performance measurement",
+    "IPv6",
+    "IPv6 transition"
+   ],
+   "after": [
+    "performance measurement",
+    "IPv6",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv4, IPv6, and IPv4-IPv6 Coexistence: Updates for the IP Performance Metrics (IPPM) Framework",
+   "year": 2018,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8483": {
+   "verdict": "keep",
+   "why": "RFC 8483 was published in October 2018, after the IPng selection (RFC 1752, 1995) and IPv6's specification (RFC 1883, 1995). It describes IPv6-only operation of a DNS root testbed, so the \"IPv6 transition\" tag does not fall under this review's concern about pre-IPv6 documents.",
+   "before": [
+    "DNS",
+    "DNSSEC",
+    "IPv6 transition"
+   ],
+   "after": [
+    "DNS",
+    "DNSSEC",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Yeti DNS Testbed",
+   "year": 2018,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8585": {
+   "verdict": "keep",
+   "why": "RFC 8585 was published in May 2019, well after IPv6 was specified (RFC 1883 in 1995, later RFC 8200). It sets requirements for IPv6 CE routers to deliver IPv4-as-a-Service over IPv6-only access, so its transition content concerns IPv6 as chosen. The IPv6 tags stay, and none of them is there because a candidate later became IPv6.",
+   "before": [
+    "IPv6 transition",
+    "464XLAT",
+    "DS-Lite",
+    "MAP",
+    "DHCPv6",
+    "softwire"
+   ],
+   "after": [
+    "IPv6 transition",
+    "464XLAT",
+    "DS-Lite",
+    "MAP",
+    "DHCPv6",
+    "softwire"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Requirements for IPv6 Customer Edge Routers to Support IPv4-as-a-Service",
+   "year": 2019,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8925": {
+   "verdict": "keep",
+   "why": "RFC 8925 was published in October 2020, well after IPv6 was chosen and specified. It is about IPv6-only operation with NAT64 on IPv6-mostly networks, so the IPv6 transition tag is not a pre-IPv6 tag. Per the instructions, a post-choice document keeps it.",
+   "before": [
+    "DHCP",
+    "IPv6 transition"
+   ],
+   "after": [
+    "DHCP",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6-Only Preferred Option for DHCPv4",
+   "year": 2020,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8950": {
+   "verdict": "keep",
+   "why": "RFC 8950 is dated November 2020, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It deals with IPv6 as it exists, advertising IPv4 NLRI with an IPv6 next hop. The instructions say a document written after IPv6 was chosen keeps \"IPv6 transition\", so no tag changes.",
+   "before": [
+    "BGP",
+    "L3VPN",
+    "MVPN",
+    "IPv6 transition"
+   ],
+   "after": [
+    "BGP",
+    "L3VPN",
+    "MVPN",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Advertising IPv4 Network Layer Reachability Information (NLRI) with an IPv6 Next Hop",
+   "year": 2020,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC8983": {
+   "verdict": "keep",
+   "why": "RFC 8983 was published in February 2021, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It is not about the IPng candidates, so the review's rule keeps \"IPv6 transition\" and does not ask whether it fits.",
+   "before": [
+    "IKE",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IKE",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Internet Key Exchange Protocol Version 2 (IKEv2) Notification Status Types for IPv4/IPv6 Coexistence",
+   "year": 2021,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC9099": {
+   "verdict": "keep",
+   "why": "RFC 9099 was published in August 2021, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 8200). It is about operating IPv6 as specified, including its transition and coexistence mechanisms, so the IPv6 tags are correct and the pre-IPv6 concern does not apply.",
+   "before": [
+    "operational security",
+    "IPv6",
+    "neighbor discovery",
+    "IPv6 transition",
+    "SAVI"
+   ],
+   "after": [
+    "operational security",
+    "IPv6",
+    "neighbor discovery",
+    "IPv6 transition",
+    "SAVI"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Operational Security Considerations for IPv6 Networks",
+   "year": 2021,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC9313": {
+   "verdict": "keep",
+   "why": "RFC 9313 was published in October 2022, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883). It compares IPv4aaS transition technologies (464XLAT, DS-Lite, lw4o6, MAP-E, MAP-T) for IPv6-only networks, so it is about IPv6 as chosen. The pre-IPv6 rule does not apply, and every IPv6-subtree tag stays.",
+   "before": [
+    "464XLAT",
+    "DS-Lite",
+    "MAP",
+    "softwire",
+    "IPv6 transition"
+   ],
+   "after": [
+    "464XLAT",
+    "DS-Lite",
+    "MAP",
+    "softwire",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Pros and Cons of IPv6 Transition Technologies for IPv4-as-a-Service (IPv4aaS)",
+   "year": 2022,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC9386": {
+   "verdict": "keep",
+   "why": "RFC 9386 was published in April 2023, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, RFC 8200). It is about IPv6 as deployed, including dual-stack and IPv4aaS transition, so its IPv6 tags are correct and this concern does not apply.",
+   "before": [
+    "IPv6",
+    "IPv6 transition"
+   ],
+   "after": [
+    "IPv6",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "IPv6 Deployment Status",
+   "year": 2023,
+   "model": "claude-sonnet-5-5"
+  },
+  "RFC10001": {
+   "verdict": "keep",
+   "why": "RFC 10001 was published in August 2026, long after IPv6 was chosen (RFC 1752) and specified (RFC 1883, later RFC 8200). It is about IPv6 as deployed, namely DNS in mixed IPv4/IPv6 networks with NAT64 and PREF64. The pre-IPv6 rule does not apply, so \"IPv6 transition\" stays.",
+   "before": [
+    "DNS",
+    "IPv6 transition"
+   ],
+   "after": [
+    "DNS",
+    "IPv6 transition"
+   ],
+   "remove": [],
+   "add": [],
+   "notes": [],
+   "title": "Operational Guidelines for DNS Transport in Mixed IPv4/IPv6 Environments",
+   "year": 2026,
+   "model": "claude-sonnet-5-5"
+  }
+ }
+}

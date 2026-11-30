@@ -1,6 +1,6 @@
 # RFC Subject Tags — Code and Outputs
 
-How the tag system is built: the input corpus, the taxonomy file, the tagger that assigns tags, the derivation of the served view, and every file the pipeline produces. Aims, requirements and semantics are in README.md; acceptance checks and figures are in validation.md.
+How the tag system is built: the input corpus, the taxonomy file, the tagger that assigns tags, the reviews that change them, the derivation of the served view, and every file the pipeline produces. Aims, requirements and semantics are in README.md; acceptance checks and figures are in validation.md.
 
 ## Files at a glance
 
@@ -8,28 +8,32 @@ How the tag system is built: the input corpus, the taxonomy file, the tagger tha
 
 | File | Contains |
 |---|---|
-| `assignments.yaml` | Hand assignments: one entry per RFC a person has corrected or confirmed — tags to add or remove, a reason, who and when. Applied after the model's assignment; a document with an entry is reviewed. Currently empty: the entries that corrected the former rule engine were removed with it |
-| `tagging_instructions.md` | What the model is told: what a tag means, how to choose, and what to return. The taxonomy is appended to it at run time. Changing it changes what the next tagger run assigns |
+| `assignments.yaml` | Hand assignments: one entry per RFC a person has corrected or confirmed — tags to add or remove, a reason, who and when. Applied after the model's assignment; a document with an entry is reviewed. Optional, for correcting one document; a class of documents is a review. Empty: the entries that corrected the former rule engine did not carry over |
+| `tagging_instructions.md` | What the model is told: what a tag means, how to choose, and what to return. The taxonomy is appended to it at run time. Changing it changes what the tagger assigns to RFCs it tags afterwards, and no existing assignment |
+| `reviews/` | Recorded reviews (see Reviews): one directory per review holding the concern, the instructions the model was given, what it proposed for each RFC and what a person decided. `review.yaml` in each is written by a person; the rest by `review.py` |
+| `review_instructions.md` | What the reviewing model is told about every review: what a tag means, to answer only the review's question, and what to return. Each review's own feedback and instructions, then the taxonomy, are appended to it |
 | `taxonomy.yaml` | Every tag with its parent, kind, description, decomposition and implied topics. Each entry also carries a generated `stats` block (see below) that `regen.py` rewrites and curators do not edit |
 
 ### Code
 
 | File | Purpose |
 |---|---|
-| `tagger.py` | Has a model read each RFC with the taxonomy and choose its tags with reasons; applies the hand assignments; writes `rfc-tags.json`. Needs the `claude` command-line program and the RFC texts (see Assignment) |
+| `tagger.py` | Has a model read each RFC with the taxonomy and choose its tags with reasons; applies the hand assignments; writes `rfc-tags.json`. Needs the `claude` command-line program and the RFC texts (see Assignment). `--no-model` calls no model; `--check` writes nothing and fails if rebuilding `rfc-tags.json` from the committed files would change it |
+| `review.py` | Runs a recorded review: a model re-reads each RFC in the review's scope against its instructions and proposes tags to remove or add; a person then applies the result to `rfc-tags.json`, declines it, or later reverts it (see Reviews) |
 | `engine.py` | Reads and validates `taxonomy.yaml` and `assignments.yaml`; derives paths and the two-axis view. Used by `tagger.py` and `regen.py` |
-| `make_corpus_from_index.py` | Builds `rfcs.json` from the RFC Editor's `rfc-index.xml`, downloading it if absent |
+| `make_corpus_from_index.py` | Builds `rfcs.json` (one record per line) from the RFC Editor's `rfc-index.xml`, which it downloads fresh unless given `--no-fetch`; prints the index's date, size and RFC count. Run by a curator before tagging newly published RFCs |
 | `make_corpus_from_local.py` | Builds `rfcs.json` from a directory of per-RFC metadata files instead |
-| `regen.py` | Regenerates the generated files, assigns missing `uuid`s and regenerates `slug`s, writes those and the `stats` blocks into `taxonomy.yaml`, and refreshes the figures in validation.md and README.md and the generated blocks in this file |
-| `tag_candidates.py` | Harvests names that RFC titles introduce beside their expansion and that no tag makes reachable — candidates for absorbed technologies (R10); runs on every build, judges nothing |
+| `regen.py` | Regenerates the generated files, assigns missing `uuid`s and regenerates `slug`s, writes those and the `stats` blocks into `taxonomy.yaml`, and refreshes the figures in validation.md and README.md and the generated blocks in this file. `--check` writes nothing and fails if any of them is not current |
+| `tag_candidates.py` | Harvests names that RFC titles introduce beside their expansion and that no tag makes reachable — candidates for absorbed technologies (R10); judges nothing. Written for the former rule engine; now an optional local tool that CI does not run. The model's `gaps` in `rfc-tags.json` are the main source of candidate tags |
 | `browser_template.html` | The review page (five views: Vocabulary, Co-occurrence, Lifespan, Overlap, All RFCs) with its data removed; `regen.py` embeds the current data to produce `rfc-tags.html`. Fonts are embedded so the page works offline |
 
 ### Generated (never edit by hand)
 
-`rfc-tags.json` is tracked in the repository: it is the record of every assignment and the
-reasoning for it, and a change to it is reviewed like any other. The rest are gitignored build
-products. A local run produces them in the working directory, and CI publishes the current
-build to GitHub Pages:
+`rfc-tags.json` and `rfcs.json` are tracked. `rfc-tags.json` is the record of every assignment
+and the reasoning for it; `rfcs.json` is the corpus metadata the record covers. Nothing automated
+rewrites either: they change only by commits reviewed in pull requests. The rest are gitignored
+and produced by a local run in the working directory. CI renders the page from the committed
+files and publishes it, with the data files, to GitHub Pages on every push to `main`:
 
 | Artifact | Published at |
 |---|---|
@@ -38,35 +42,47 @@ build to GitHub Pages:
 | `rfc-tags.csv` | <https://rfc-editor.github.io/rfc-subject-tags/rfc-tags.csv> |
 | `rfcs.json` | <https://rfc-editor.github.io/rfc-subject-tags/rfcs.json> |
 
-The build runs daily, so the published page tracks the current corpus. The figures committed in
-README.md and validation.md describe the last curation run instead, and drift from it as RFCs
-publish; the page carries its own build date so the two can be told apart.
+Every input is committed, so the published page, the figures in README.md and validation.md, the
+generated blocks in this file and the `stats` in `taxonomy.yaml` all describe the same state, and
+change only when a commit changes an input. CI fetches nothing, assigns nothing and calls no
+model: it runs `tagger.py --check` and `regen.py --check`, renders the page, and publishes it (on
+a pull request it attaches the rendered site to the run instead; see CONTRIBUTING.md).
 
 | File | Contents |
 |---|---|
-| `rfcs.json` | Corpus metadata, one record per RFC — the list of RFCs to tag, produced by either corpus script. Fetched fresh at build time; the snapshot each build used is published alongside the other artifacts, so a published build can be reproduced exactly |
-| `rfc-tags.json` | Per RFC, keyed `RFCn` in number order: `title`, `year`; `summary` (the model's one sentence on what the document is); `tags` (ids); `reasons` (per tag: `role` `primary` or `secondary`, `why`, a `quote` from the document and its `section`; for a hand assignment `role` is `hand` with `why`, `by` and `date`, and a tag both chose carries the model's fields plus a `hand` object); `rejected` (tags the model considered and decided against, each with `why`); `gaps` (subjects the model found no tag for); `review` (what a person should check; empty if nothing); `reviewed` (true when `assignments.yaml` has an entry); full `paths` (R4) as arrays of ids; `technology` / `topic` coordinates for the served view; and `tagged` (the `model`, `date` and `prompt` hash of the run, its `notes`, the `tags` the model chose before hand assignments, and its reasoning for any that were `removed`), or null if the model has not tagged the RFC |
+| `rfcs.json` | Corpus metadata, one record per RFC — the RFCs the record covers, built from the index by `make_corpus_from_index.py`. Tracked: a curator refreshes it when tagging newly published RFCs and commits it with their tags |
+| `rfc-tags.json` | Per RFC, keyed `RFCn` in number order: `title`, `year`; `summary` (the model's one sentence on what the document is); `tags` (ids); `reasons` (per tag: `role` `primary` or `secondary`, `why`, a `quote` from the document and its `section`; for a hand assignment `role` is `hand` with `why`, `by` and `date`, and a tag both chose carries the model's fields plus a `hand` object); `rejected` (tags the model considered and decided against, each with `why`); `gaps` (subjects the model found no tag for); `review` (what a person should check; empty if nothing); `reviewed` (true when `assignments.yaml` has an entry); full `paths` (R4) as arrays of ids; `technology` / `topic` coordinates for the served view; and `tagged` (the `model`, `date` and `prompt` hash of the run, its `notes`, the `tags` the model chose before hand assignments, and its reasoning for any that were `removed`; and `reviews`, present when a recorded review changed the result: per review its `id`, `date`, `by`, `why`, the tags `added`, and the tags `removed` with the tagger's reasoning and the review's `review_why`), or null if the model has not tagged the RFC. A tag a review added has `review` (the review's id) in its `reasons` entry |
 | `rfc-tags.csv` | The same table for spreadsheet use; list fields are `;`-separated, paths `|`-separated with ids joined by ` / ` |
-| `tag-candidates.json` | Output of `tag_candidates.py`: candidate names by tag, most-seen first, with example RFCs |
+| `tag-candidates.json` | Output of `tag_candidates.py`, local only: candidate names by tag, most-seen first, with example RFCs |
 | `rfc-tags.html` | Self-contained review page. **Vocabulary**: the tree with corpus count and notifications-per-year (since 2021) per tag, search, technology/topic filter, multi-select with AND/OR and the matching RFCs. **Co-occurrence**: tag pairs sharing RFCs. **Lifespan**: each tag's first-to-last year, live or dormant. **Overlap**: Jaccard and one-way overlap flags for redundant or nested pairs. **All RFCs**: look-up with tags and served technology/topic coordinates |
 
-### To reproduce
+### Running it
+
+From the committed files, with no network and no model:
 
 ```
-pip install -r requirements.txt                          # PyYAML, the only dependency
-python3 make_corpus_from_index.py                        # rfcs.json from rfc-index.xml (downloads it)
-#   or: python3 make_corpus_from_local.py ~/Data/RFCs rfcs.json
-python3 tagger.py                                        # tags RFCs that rfc-tags.json has no result for; needs model access
-#   or: python3 tagger.py --no-model                     # no model: bring rfc-tags.json up to date with the other files
-python3 regen.py                                         # rendered files and document figures
-python3 tag_candidates.py                                # tag-candidates.json for the next vocabulary review
+pip install -r requirements.txt     # PyYAML, the only dependency
+python3 tagger.py --no-model        # brings rfc-tags.json up to date with taxonomy.yaml and assignments.yaml
+python3 regen.py                    # rfc-tags.csv, rfc-tags.html, stats and document figures
+python3 tagger.py --check           # what CI runs: rfc-tags.json is what the committed files produce
+python3 regen.py --check            # what CI runs: the committed figures and stats are current
 ```
 
-Every step reads and writes in the working directory. A full run leaves `rfc-index.xml`,
-`rfcs.json`, `rfc-tags.csv` and `rfc-tags.html` beside the sources as gitignored build products,
-and updates the tracked `rfc-tags.json`.
+Run the first two after any edit to `taxonomy.yaml`, `assignments.yaml` or the code, and commit
+what they change with it.
 
-Then run the checks in validation.md.
+Tagging newly published RFCs, which needs model access and the RFC texts (see Assignment):
+
+```
+python3 make_corpus_from_index.py   # downloads a fresh rfc-index.xml and rewrites rfcs.json
+python3 tagger.py                   # tags the RFCs that rfc-tags.json has no result for
+python3 regen.py
+```
+
+Commit `rfcs.json`, `rfc-tags.json` and the regenerated figures together. Changing the tags of
+RFCs already tagged is a review (see Reviews).
+
+Every step reads and writes in the working directory. Then run the checks in validation.md.
 
 ## Corpus
 
@@ -87,8 +103,8 @@ One record per published RFC:
 
 ### Sources
 
-- The rfc-editor.org index (`rfc-index.xml`), parsed to `rfcs.json` by `make_corpus_from_index.py`. <!-- generated:coverage -->Coverage: 9,869 RFCs; 7,276 with a working group; 7,458 with keywords; 9,162 with abstracts.<!-- /generated -->
-- A local directory of per-RFC `.json` files, via `make_corpus_from_local.py`. It expects one file per RFC, named `rfcNNNN.json`; the script defaults to `~/Data/RFCs` and takes the directory as its first argument. Field names vary between sources, so the script's `FIELD_MAP` is configurable — for example, the producing group may be under `source` rather than `wg`.
+- The rfc-editor.org index (`rfc-index.xml`), parsed to `rfcs.json` by `make_corpus_from_index.py`. The committed `rfcs.json` comes from here. <!-- generated:coverage -->Coverage: 9,869 RFCs; 7,276 with a working group; 7,458 with keywords; 9,162 with abstracts.<!-- /generated -->
+- A local directory of per-RFC `.json` files, via `make_corpus_from_local.py`, for local experiments; do not commit its output in place of the index's. It expects one file per RFC, named `rfcNNNN.json`; the script defaults to `~/Data/RFCs` and takes the directory as its first argument. Field names vary between sources, so the script's `FIELD_MAP` is configurable — for example, the producing group may be under `source` rather than `wg`.
 
 ### The `day` assumption
 
@@ -143,15 +159,15 @@ The character rule exists because ids appear inside other formats: ` / ` joins t
 
 | To | Do |
 |---|---|
-| Add a technology | Add an entry with `parent`, `kind: technology` and `desc`. Its subject topic follows from its root automatically. No existing RFC gains the tag until it is tagged again: `tagger.py --retag` the documents it should apply to. |
+| Add a technology | Add an entry with `parent`, `kind: technology` and `desc`. Its subject topic follows from its root automatically. No existing RFC gains the tag by itself: run a review over the documents it should apply to (see Reviews). |
 | Add a topic | Add an entry with `kind: topic` and `desc`; add it to `implies` on technologies whose purpose it is. |
 | Move a tag between axes | Change `kind` — one word. (Breaking once subscriptions exist; see README.md.) |
 | Split a tag | Add children with `parent` set to it; keep the parent. |
-| Rename a tag | Change `id` and every reference to it (`parent`, `implies`, `decomposes_to`); **keep the `uuid` line**. `rfc-tags.json` holds ids too: rename them there or `--retag` the documents that carry the tag, or they are flagged as carrying a tag no longer in the taxonomy. Run `regen.py`: the slug follows the new id, the uuid does not change. A serving layer that keys on `uuid` needs no redirect; one that keys on `slug` should redirect the old slug. |
+| Rename a tag | Change `id` and every reference to it (`parent`, `implies`, `decomposes_to`); **keep the `uuid` line**. `rfc-tags.json` holds ids too: rename them there, or the documents are flagged as carrying a tag no longer in the taxonomy. Run `regen.py`: the slug follows the new id, the uuid does not change. A serving layer that keys on `uuid` needs no redirect; one that keys on `slug` should redirect the old slug. |
 
 ## Assignment
 
-`tagger.py` assigns tags. For each RFC it sends a model the instructions in `tagging_instructions.md`, the taxonomy (each tag's id, kind and description, as an indented tree) and the full text of the RFC, and gets back the tags the document is about, with the reasoning for each.
+`tagger.py` assigns tags to newly published RFCs. A curator runs it locally and commits the result through a pull request; CI never runs it with a model. For each RFC it sends a model the instructions in `tagging_instructions.md`, the taxonomy (each tag's id, kind and description, as an indented tree) and the full text of the RFC, and gets back the tags the document is about, with the reasoning for each.
 
 ### What it needs
 
@@ -160,17 +176,17 @@ The character rule exists because ids appear inside other formats: ` / ` joins t
 
 ### What a run does
 
-1. **Chooses the RFCs.** By default, every RFC in `rfcs.json` for which `rfc-tags.json` holds no model result: after an index refresh, the newly published ones. `--retag RFC9000 RFC9001` tags the named RFCs again; `--all` tags the whole corpus again; `--limit N` stops after N.
+1. **Chooses the RFCs.** By default, every RFC in `rfcs.json` for which `rfc-tags.json` holds no model result: after an index refresh, the newly published ones. `--limit N` stops after N. `--retag RFC9000 RFC9001` tags the named RFCs again and `--all` the whole corpus; both are for recovering from something very wrong, not for routine changes, which are reviews.
 2. **Asks the model**, one RFC per fresh context, `--jobs` at a time (default 6). Text beyond 300,000 characters is cut off.
 3. **Checks the answer.** A tag id the taxonomy does not have is dropped. Each quote is looked for in the text, ignoring page headers (in either the `December 2007` or the older `1/6/84` date form) and footers, line breaks, spacing, punctuation, citation markers (`[1]`, `[RFC4741]`, `[MPLS-ARCH, MPLS-BGP]`) and list bullets. A quote not found exactly still passes if at least 90% of it lines up with the text where it fits best (`QUOTE_MATCH`), which allows for a word the model shortened or left out; a quote that is empty, invented, reworded or pieced together from separate places falls short and is noted as a possible quote error. Both leave a note in `review`. `--no-model --recheck` repeats the quote check for every stored result, for use after the check itself changes.
 4. **Applies hand assignments.** The RFC's entry in `assignments.yaml`, if any: `remove` tags are taken out, `add` tags put in.
 5. **Derives** `paths`, `technology` and `topic` (below) and writes `rfc-tags.json`.
 
-Steps 4 and 5 run for every RFC on every run, from what `rfc-tags.json` already holds; `--no-model` runs only those. A model result is therefore kept until someone asks for that RFC to be tagged again. Changing `tagging_instructions.md`, or a tag's description, does not by itself change any assignment: each entry records the hash of the prompt it was produced with (`tagged.prompt`), and re-tagging is a decision.
+Steps 4 and 5 run for every RFC on every run, from what `rfc-tags.json` already holds; `--no-model` runs only those. A model result is therefore kept until someone asks for that RFC to be tagged again. Changing `tagging_instructions.md`, or a tag's description, does not by itself change any assignment: each entry records the hash of the prompt it was produced with (`tagged.prompt`). To bring existing documents in line with such a change, run a review over them, not a re-tag.
 
 Results are saved in `.tagger-cache/` as they arrive, so an interrupted run resumes where it stopped. The run stops by itself after five consecutive failures (signed out, usage limit reached).
 
-A run over the whole corpus sends every RFC's text to the model: budget for it. The first full run (9,836 RFCs, November 2026) reported $893, about $0.09 per RFC, and on a subscription took five 5-hour usage windows.
+A run over the whole corpus sends every RFC's text to the model: budget for it. The first full run (9,836 RFCs, November 2026) reported $893, about $0.09 per RFC, and on a subscription took five 5-hour usage windows. Its results are the record; the exercise is not to be repeated routinely.
 
 ### What the tagger does not decide
 
@@ -180,9 +196,23 @@ Every RFC's `review` list says what a person should check: the model has not tag
 
 `closure(tags)` expands tags to their root-anchored paths, which appear as `paths` in `rfc-tags.json` (R4).
 
-## Recording a review
+## Reviews
 
-The model proposes; a person confirms (README, Search and subscription semantics). The reasoning in `rfc-tags.json` is there to be checked. A correction is recorded in `assignments.yaml`:
+Recorded reviews are how tags change. A change to the model's tags for a class of documents, whether prompted by feedback, a new tag or a changed description, is made through a review, not by editing `rfc-tags.json`, re-tagging, or adding hand assignments. A person starts a review, runs it once (again only if its instructions prove wrong), and decides what to do with the result; no build runs one. The review keeps the feedback, the instructions the model was given, every RFC it looked at, what it proposed for each and why, and what a person decided, so anyone can see why a document's tags changed and the review can be run again with amended instructions.
+
+1. **Open it.** `python3 review.py new <slug> --by <name>` writes `reviews/<date>-<slug>/review.yaml`. Fill in `title` (the concern), `feedback` (what was reported, by whom or where, about which RFC), `instructions` (what the reviewer is to check and do in each case, which tags it may remove or add, and that it changes nothing else), and `scope`: RFCs carrying any of `tags` directly, the RFCs listed in `rfcs`, and the RFCs earlier `reviews` covered. `python3 review.py scope <review>` lists them. Write instructions for the class of documents the feedback is an example of, not for the one document reported.
+2. **Run it.** `python3 review.py run <review>` asks the model about each RFC in scope, one fresh context per RFC (a sub-agent: the `claude` program, as for the tagger), given `review_instructions.md`, the review's feedback and instructions, the taxonomy, the RFC's current tags with their reasoning, and its full text. It returns `keep` or `change`, its reasoning, and tags to remove and to add, each added tag with a quote checked against the text as the tagger's are. A tag the RFC does not carry cannot be removed and one not in the taxonomy cannot be added; either leaves a note. The results go to `results.json` and, for reading, `report.md`. The model and effort default to the tagger's; `review.yaml` may set `model` and `effort`. `--only RFCn ...` runs part of the scope, for a trial; a later run asks only about the RFCs not yet answered.
+3. **Amend and run again** if the report shows the instructions were wrong or unclear: edit `instructions` and run again. The earlier results are kept as `results-<hash>.json`, and every RFC is asked again.
+4. **Decide.** The person running the review reads `report.md` and either applies it, `python3 review.py apply <review> --by <name>` (all proposed changes; `--only` or `--except RFCn ...` to take some, `--note` to say why), or declines it, `python3 review.py decline <review> --by <name> --note <why>`. The decision goes to `decision.yaml` and into `report.md`. Run `regen.py` afterwards for the stats and figures.
+5. **Commit** the review directory, the changed `rfc-tags.json` and the regenerated files together, on a branch, through a pull request like any other change. The report is the PR's evidence: every RFC whose tags change, before and after, and why.
+
+Applying a review changes the model's results as stored in `rfc-tags.json`, and nothing else: `assignments.yaml` is not touched and the RFCs are not marked reviewed. A tag the review removed leaves the entry's `tags`; the tagger's reasoning for it, with the review's, is kept in `tagged.reviews`. A tag it added carries the review's id in its `reasons` entry (`review`). An RFC whose tags have changed since the review ran is skipped and named. `python3 review.py revert <review> --by <name> --note <why>` undoes an applied review in every RFC that still carries its changes; revert, amend and run again to replace an applied review's results.
+
+Re-tagging an RFC with `tagger.py` replaces its whole result, including changes reviews made to it; the tagger names such RFCs when it starts. If the review's concern still applies, fix the class in `tagging_instructions.md` or the tag's description as well, or run the review again over the re-tagged RFCs (`scope: reviews: [<id>]`).
+
+## Recording a hand assignment
+
+A correction to one document can be recorded in `assignments.yaml`. The mechanism is optional and the file is empty: the entries that corrected the former rule engine did not carry over.
 
 ```yaml
 overrides:
@@ -193,7 +223,7 @@ overrides:
     date: 2026-09-30
 ```
 
-An entry may confirm the model's result with no `add` or `remove` at all; what matters is that the document has been looked at. The loader rejects an entry naming a tag that does not exist or lacking a reason. Run `tagger.py --no-model` to apply the change. When wrong assignments form a *class* of documents, the fix belongs in `tagging_instructions.md` or in the tag's description, followed by `--retag` of the documents affected.
+An entry may confirm the model's result with no `add` or `remove` at all; what matters is that the document has been looked at. The loader rejects an entry naming a tag that does not exist or lacking a reason. Run `tagger.py --no-model` to apply the change. When wrong assignments form a *class* of documents, the fix is a review (above), not a set of hand assignments.
 
 The page's Review tab lists the documents with review reasons, filterable by reason, and the RFC card marks each tag as the model's primary or secondary subject or a hand assignment; the page reports, it does not edit `assignments.yaml`.
 
@@ -206,7 +236,7 @@ The page's Review tab lists the documents with review reasons, filterable by rea
 3. Replace composite topics by their `decomposes_to` targets.
 4. Add each tag's `implies` topics (R20). Technologies imply the topic that is their purpose; a topic may imply another — the `cryptography` root implies `security`.
 
-Nothing is decided by hand at this stage; editing `taxonomy.yaml` and re-running re-derives the whole corpus.
+Nothing is decided by hand at this stage; editing `taxonomy.yaml` and running `tagger.py --no-model` re-derives the whole corpus.
 
 ### The composites
 
@@ -261,6 +291,6 @@ The `implies` field is consulted over the ancestor closure, so `DKIM` inherits `
 
 ## Regeneration
 
-`regen.py` assigns a `uuid` to any tag without one, regenerates every `slug`, computes each tag's `stats` block, and writes all three back into `taxonomy.yaml`; renders `rfc-tags.csv`; builds `rfc-tags.html` by embedding into `browser_template.html` the tags (with `stats`, notification rate and lifetime), every RFC's row (leaf tags and served coordinates), and tag co-occurrence pairs; and refreshes the figures in validation.md and README.md. Run it after `tagger.py`, after any change to the YAML.
+`regen.py` assigns a `uuid` to any tag without one, regenerates every `slug`, computes each tag's `stats` block, and writes all three back into `taxonomy.yaml`; renders `rfc-tags.csv`; builds `rfc-tags.html` by embedding into `browser_template.html` the tags (with `stats`, notification rate and lifetime), every RFC's row (leaf tags and served coordinates), and tag co-occurrence pairs; and refreshes the figures in validation.md and README.md and the generated blocks in this file. Run it after `tagger.py` or `review.py apply`, and after any change to the YAML.
 
-Everything is read and written in the working directory. Three tracked files are rewritten **in place** — `taxonomy.yaml` (its `stats` blocks), `README.md` and `validation.md` (their figures) — so run it on a clean working tree and review the resulting diff as part of the change. The figures move whenever the corpus does: a run against an index one RFC newer than the last shifted two lines of validation.md and 24 lines of `stats`.
+Everything is read and written in the working directory. Four tracked files are rewritten **in place** — `taxonomy.yaml` (its `stats` blocks), `README.md` and `validation.md` (their figures) and this file (its generated blocks) — so run it on a clean working tree and commit the resulting diff with the change that caused it. Every input is committed, so the figures move only when a commit changes an input. `regen.py --check` writes nothing and fails if any figure, block or `stats` would change; CI runs it.

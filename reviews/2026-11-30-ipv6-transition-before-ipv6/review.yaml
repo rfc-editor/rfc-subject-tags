@@ -1,0 +1,34 @@
+# A recorded review: see code.md, Reviews. Run with: python3 review.py run 2026-11-30-ipv6-transition-before-ipv6
+id: 2026-11-30-ipv6-transition-before-ipv6
+title: IPv6 tags on documents written before IPv6 was chosen
+opened: 2026-11-30
+by: Jay Daley
+feedback: |
+  Feedback received by Jay Daley on RFC 1454, "Comparison of Proposals for Next Version of IP" (1993),
+  which carries IPng and "IPv6 transition": the "IPv6 transition" tag is incorrect, because IPv6 had
+  not been decided upon when the document was written, so the tag misleads the reader into thinking
+  the document covers IPv6. The IPng tag is both correct and sufficient.
+instructions: |
+  "IPv6 transition" sits under "IPv6" in the taxonomy, so a document carrying it is also listed under
+  IPv6. "IPng" covers the historic candidates for the next version of IP (TUBA, PIP, SIPP, TP/IX,
+  CATNIP) and the process of requirements, comparison and selection that chose among them. That
+  process ended with the IPng recommendation, published as RFC 1752 (January 1995), which chose a
+  protocol based on SIPP and named it IPv6; IPv6 itself was first specified in RFC 1883 (December 1995).
+
+  Decide whether this document is about IPv6 as chosen and specified, or about the next-generation
+  IP before IPv6 was chosen.
+
+  - If it was written before IPv6 was chosen, or is about the IPng candidates, their requirements or
+    the selection among them, then its discussion of transition is about moving from IPv4 to a
+    next-generation protocol not yet decided, or to one of the candidates: remove "IPv6 transition".
+    The document should carry "IPng"; add it if it does not.
+  - Apply the same test to any other tag it carries from the IPv6 subtree ("IPv6" itself,
+    "neighbor discovery", "SLAAC", or a transition mechanism under "IPv6 transition" such as "SIIT"):
+    remove such a tag if the document is about it only because a candidate later became IPv6.
+  - A document that makes or announces the choice of IPv6, or that is about IPv6 as chosen
+    (including its transition and coexistence with IPv4), keeps its IPv6 tags.
+  - A document written after IPv6 was chosen keeps "IPv6 transition". Whether such a document is
+    really about transition is not this review's question; do not revisit it.
+  - Change no other tag.
+scope:
+  tags: [IPv6 transition]

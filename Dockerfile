@@ -7,17 +7,20 @@
 #            through apt here.
 #
 #   runtime  Minimal: Python and PyYAML, nothing else. For a scripted or automated run
-#            where no human is at the keyboard.
+#            where no human is at the keyboard. This example checks the committed files
+#            and renders the page from them, as CI does:
 #
 #              docker build --target runtime -t rfc-subject-tags-runtime .
 #              docker run --rm -v "$PWD:/work" rfc-subject-tags-runtime \
-#                sh -c 'python3 make_corpus_from_index.py && python3 tagger.py --no-model && python3 regen.py'
+#                sh -c 'python3 tagger.py --check && python3 regen.py --check && python3 regen.py'
 #
 # CI uses neither today — the workflow installs Python with actions/setup-python. The
 # runtime target is here for scripted runs, and if CI is ever containerised it is the
 # stage to point at.
 #
-# Both targets need network egress to www.rfc-editor.org for the corpus fetch.
+# Neither the checks nor rendering need the network: every input is committed. Network
+# egress to www.rfc-editor.org is needed only by make_corpus_from_index.py, when a curator
+# refreshes rfcs.json to tag newly published RFCs.
 
 
 # --------------------------------------------------------------------- runtime

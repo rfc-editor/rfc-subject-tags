@@ -12,7 +12,10 @@ working group's *name*), obsoletes/obsoleted_by/updates/updated_by. That schema
 has no stream field and gives no day of month; both come from the index. Adjust the FIELD_MAP below to match —
 each entry maps a field name used here to a list of candidate keys tried in order.
 
-Usage:  python3 make_corpus_from_local.py ~/Data/RFCs rfcs.json
+Usage:  python3 make_corpus_from_local.py ~/Data/RFCs rfcs.local.json
+
+For local experiments only. The committed rfcs.json comes from make_corpus_from_index.py: these
+records lack some of its fields (draft, area), so writing over rfcs.json with them changes the record.
 
 Local metadata files may lack fields the model is given alongside the text: the
 publication stream, the day of month for the April 1st series, and the
@@ -58,7 +61,8 @@ def parse_date(s):
     return year, month, day
 
 def index_fields(path='rfc-index.xml'):
-    """{id: {stream, day, wg}} from the RFC Editor index, downloading it if absent."""
+    """{id: {stream, day, wg}} from the RFC Editor index, downloading it if absent (an existing copy
+    may be stale; make_corpus_from_index.py downloads a fresh one)."""
     try:
         import make_corpus_from_index as mci, xml.etree.ElementTree as ET, urllib.request, os
         if not os.path.exists(path):
@@ -117,10 +121,11 @@ def main(src_dir, out_path):
     named = sum(1 for r in out if r['wg'] and ' ' in r['wg'])
     if named:
         print(f'warning: {named} records carry a working-group name rather than an acronym', file=sys.stderr)
-    json.dump(out, open(out_path, 'w'))
+    import make_corpus_from_index as mci
+    mci.write_rfcs(out, out_path)
     print(f'wrote {len(out)} records to {out_path}')
 
 if __name__ == '__main__':
     src = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path.home() / 'Data/RFCs')
-    dst = sys.argv[2] if len(sys.argv) > 2 else 'rfcs.json'
+    dst = sys.argv[2] if len(sys.argv) > 2 else 'rfcs.local.json'
     main(src, dst)

@@ -3367,9 +3367,9 @@ tags:
   kind: technology
   desc: 'IPv6 (Internet Protocol version 6): specification, addressing, deployment'
   stats:
-    direct: 203
-    total: 463
-    first_year: 1993
+    direct: 202
+    total: 455
+    first_year: 1995
     last_year: 2026
 - id: neighbor discovery
   uuid: 34d6f67c-0202-4100-8fb7-c0942f2b7411
@@ -3415,11 +3415,11 @@ tags:
   kind: topic
   desc: IPv6/IPv4 coexistence and transition mechanisms
   stats:
-    direct: 102
-    total: 181
-    first_year: 1993
+    direct: 94
+    total: 173
+    first_year: 1995
     last_year: 2026
-    served: 183
+    served: 175
 - id: softwire
   uuid: b689c32b-f49d-4552-a7b8-b3870256ea5e
   slug: softwire
@@ -3941,8 +3941,8 @@ tags:
   kind: technology
   desc: 'IPng (IP Next Generation): the historic candidate protocols TUBA, PIP, SIPP and TP/IX'
   stats:
-    direct: 42
-    total: 42
+    direct: 43
+    total: 43
     first_year: 1992
     last_year: 2018
 - id: DECnet

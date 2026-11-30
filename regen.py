@@ -1,12 +1,34 @@
-"""Regenerate all derived deliverables from taxonomy.yaml and rfc-tags.json, and refresh document figures.
-Run after: python3 tagger.py (or tagger.py --no-model). Writes rfc-tags.csv and rfc-tags.html, the stats block in taxonomy.yaml,
-and refreshes the figures in README.md and validation.md and the generated blocks in code.md. Everything is read and written in the
-working directory; the three tracked files are rewritten in place.
+"""Regenerate the page and the figures from the committed taxonomy.yaml, rfcs.json and rfc-tags.json.
+
+Usage:  python3 regen.py           write rfc-tags.html, rfc-tags.csv and the generated parts of the tracked files
+        python3 regen.py --check   write nothing; exit 1 if any generated part of a tracked file is out of date
+
+Run after any change to taxonomy.yaml, rfcs.json or rfc-tags.json (tagger.py, review.py apply/revert),
+and commit the tracked files it changes with that change. It writes rfc-tags.html and rfc-tags.csv (not
+committed), and in tracked files the uuid, slug and stats of each tag in taxonomy.yaml, the figures in
+README.md and validation.md and the generated blocks in code.md. Those depend only on the committed
+inputs, so CI runs --check to confirm they are current. The page carries the date it was rendered;
+--check ignores the page. Everything is read and written in the working directory.
 """
-import json, collections, statistics, csv, re
+import json, collections, statistics, csv, re, sys, argparse
 import engine
+ap=argparse.ArgumentParser(description=__doc__.split('\n')[0])
+ap.add_argument('--check',action='store_true',help='write nothing; exit 1 if a generated part of a tracked file is out of date')
+CHECK=ap.parse_args().check; stale=[]; lost=[]
+def put(path,text):
+    """Write a tracked file, or under --check note that it would change."""
+    if CHECK:
+        if open(path).read()!=text: stale.append(path)
+    else: open(path,'w').write(text)
+def sub(pattern,repl,text,what):
+    """re.sub that reports a passage no longer in the file (its figure would silently go stale); --check fails on it."""
+    new,n=re.subn(pattern,repl,text,flags=re.S)
+    if not n: lost.append(what); print(f'regen: {"" if CHECK else "warning: "}{what}: passage not found; not refreshed ({pattern})', file=sys.stderr)
+    return new
 tax=engine.Taxonomy('taxonomy.yaml', require_ids=False)   # tags may still lack uuid/slug; assigned below
 rfcs=json.load(open('rfcs.json')); RT=json.load(open('rfc-tags.json'))
+if {r['id'] for r in rfcs}!=set(RT):
+    sys.exit('regen: rfcs.json and rfc-tags.json do not cover the same RFCs; run tagger.py (see its --check)')
 res={k:v['tags'] for k,v in RT.items()}; two={k:{'technology':v['technology'],'topic':v['topic']} for k,v in RT.items()}
 used=collections.Counter(t for v in res.values() for t in v)
 SEP=' / '   # ids may contain '/' and spaces; ' / ' occurs in no id
@@ -58,8 +80,8 @@ for e in doc['tags']:
     if tax.kind[t]=='topic' and t not in tax.decomp: e['stats']['served']=served[t]
 class Dm(yaml.SafeDumper): pass
 Dm.add_representer(str, lambda dd,x: dd.represent_scalar('tag:yaml.org,2002:str', x, style="'" if ('\\' in x or ':' in x) and '\n' not in x else None))
-yaml.dump(doc, open('taxonomy.yaml','w'), Dumper=Dm, sort_keys=False, allow_unicode=True, width=200)
-engine.Taxonomy('taxonomy.yaml')   # strict re-load: every tag now has a uuid and the generated slug
+put('taxonomy.yaml', yaml.dump(doc, Dumper=Dm, sort_keys=False, allow_unicode=True, width=200))
+if not CHECK: engine.Taxonomy('taxonomy.yaml')   # strict re-load: every tag now has a uuid and the generated slug
 # ---- browser page: the review page (data model: tags / rows / pairs / window)
 years_all=[byid[k]['year'] for k in byid if byid[k]['year']]
 W0=2021; today=datetime.date.today(); window_years=round((today-datetime.date(W0,1,1)).days/365.25,2)
@@ -105,15 +127,16 @@ html=html.replace('__DATA__', json.dumps(data, separators=(',',':')).replace('</
 html=html.replace('__REASONING__', json.dumps(reasoning, separators=(',',':'), ensure_ascii=False).replace('</','<\\/'))
 html=html.replace('__EYEBROW__', f'taxonomy.yaml &middot; {len(tax.by_id)} tags in {len(ROOTS)} roots &middot; corpus {len(rfcs):,} RFCs &middot; {today:%B %Y}')
 html=html.replace('__DATE__', f'{today:%-d %B %Y}')
-open('rfc-tags.html','w').write(html)
-# ---- rfc-tags.csv: the same table as rfc-tags.json
-with open('rfc-tags.csv','w',newline='') as f:
-    w=csv.writer(f); w.writerow(['rfc','title','year','tags','paths','technology','topic'])
-    for k in sorted(RT, key=lambda x:int(x[3:])):
-        v=RT[k]; w.writerow([k, v['title'], v['year'], ';'.join(v['tags']), ' | '.join(SEP.join(p) for p in v['paths']), ';'.join(v['technology']), ';'.join(v['topic'])])
+if not CHECK:   # the page and the CSV are not committed, and the page carries today's date
+    open('rfc-tags.html','w').write(html)
+    # ---- rfc-tags.csv: the same table as rfc-tags.json
+    with open('rfc-tags.csv','w',newline='') as f:
+        w=csv.writer(f); w.writerow(['rfc','title','year','tags','paths','technology','topic'])
+        for k in sorted(RT, key=lambda x:int(x[3:])):
+            v=RT[k]; w.writerow([k, v['title'], v['year'], ';'.join(v['tags']), ' | '.join(SEP.join(p) for p in v['paths']), ';'.join(v['technology']), ';'.join(v['topic'])])
 # ---- figures in validation.md
 tech_n=len(set(t for v in two.values() for t in v['technology'])); ocnt=collections.Counter(t for v in two.values() for t in v['topic'])
-fig=f"""## Figures (current build)
+fig=f"""
 
 ### Curated tree
 
@@ -137,12 +160,12 @@ fig=f"""## Figures (current build)
 - **Documents whose only topics are roots:** {sum(1 for v in two.values() if v['topic'] and set(v['topic'])<=set(ROOTS)):,}.
 - **Topic replay:** {m2} documents debut two or more topics. Debuts since 2003: {", ".join(f"{nt[0]} ({y})" for i,y,nt in late)}.
 """
-p='validation.md'; n=open(p).read(); n=re.sub(r'## Figures \(current build\).*', lambda m: fig, n, flags=re.S); open(p,'w').write(n)
+p='validation.md'; n=open(p).read(); put(p, sub(r'(## Figures \([^)\n]*\)).*', lambda m: m.group(1)+fig, n, p+' figures'))   # the heading is kept as written
 p='README.md'; r=open(p).read()
-r=re.sub(r'- \d+ tags: \d+ roots, \d+ at level 2, \d+ at level 3, \d+ at level 4\.', f'- {len(tax.by_id)} tags: {depth[1]} roots, {depth[2]} at level 2, {depth[3]} at level 3, {depth[4]} at level 4.', r)
-r=re.sub(r'- \d+ technologies and \d+ topics in the tree \(\d+ topics reach the served view', f'- {kinds["technology"]} technologies and {kinds["topic"]} topics in the tree ({len(ocnt)} topics reach the served view', r)
-r=re.sub(r'- Mean [\d.]+ tags per RFC including ancestors', f'- Mean {statistics.mean(counts):.2f} tags per RFC including ancestors', r)
-r=re.sub(r'- \*\*technology\*\* — \d+ tags', f'- **technology** — {tech_n} tags', r); r=re.sub(r'- \*\*topic\*\* — \d+ tags', f'- **topic** — {len(ocnt)} tags', r)
+r=sub(r'- \d+ tags: \d+ roots, \d+ at level 2, \d+ at level 3, \d+ at level 4\.', lambda m: f'- {len(tax.by_id)} tags: {depth[1]} roots, {depth[2]} at level 2, {depth[3]} at level 3, {depth[4]} at level 4.', r, 'README.md')
+r=sub(r'- \d+ technologies and \d+ topics in the tree \(\d+ topics reach the served view', lambda m: f'- {kinds["technology"]} technologies and {kinds["topic"]} topics in the tree ({len(ocnt)} topics reach the served view', r, 'README.md')
+r=sub(r'- Mean [\d.]+ tags per RFC including ancestors', lambda m: f'- Mean {statistics.mean(counts):.2f} tags per RFC including ancestors', r, 'README.md')
+r=sub(r'- \*\*technology\*\* — \d+ tags', lambda m: f'- **technology** — {tech_n} tags', r, 'README.md'); r=sub(r'- \*\*topic\*\* — \d+ tags', lambda m: f'- **topic** — {len(ocnt)} tags', r, 'README.md')
 last=collections.defaultdict(int); per=collections.defaultdict(int)
 for kk,v in RT.items():
     y=v['year'] or 0
@@ -150,15 +173,15 @@ for kk,v in RT.items():
         last[t]=max(last[t],y)
         if 2021<=y<=2025: per[t]+=1
 dormant=sum(1 for t in tax.by_id if last[t]<2021)
-r=re.sub(r'- `security` averaged about \d+ RFCs a year,', f'- `security` averaged about {round(per["security"]/5)} RFCs a year,', r)
-r=re.sub(r'- `routing` about \d+,', f'- `routing` about {round(per["routing"]/5)},', r)
-r=re.sub(r'- `network-management` about \d+\.', f'- `network-management` about {round(per["network-management"]/5)}.', r)
-r=re.sub(r'Dormant tags are equally legitimate: \d+ of the \d+ tags have had no RFC since 2021\.', f'Dormant tags are equally legitimate: {dormant} of the {len(tax.by_id)} tags have had no RFC since 2021.', r)
-open(p,'w').write(r)
+r=sub(r'- `security` averaged about \d+ RFCs a year,', lambda m: f'- `security` averaged about {round(per["security"]/5)} RFCs a year,', r, 'README.md')
+r=sub(r'- `routing` about \d+,', lambda m: f'- `routing` about {round(per["routing"]/5)},', r, 'README.md')
+r=sub(r'- `network management` about \d+\.', lambda m: f'- `network management` about {round(per["network management"]/5)}.', r, 'README.md')
+r=sub(r'Dormant tags are equally legitimate: \d+ of the \d+ tags have had no RFC since 2021\.', lambda m: f'Dormant tags are equally legitimate: {dormant} of the {len(tax.by_id)} tags have had no RFC since 2021.', r, 'README.md')
+put(p,r)
 
 # ---- generated blocks in code.md
 def fill(text, name, body):
-    return re.sub(r'(<!-- generated:%s -->).*?(<!-- /generated -->)' % name, lambda m: m.group(1)+body+m.group(2), text, flags=re.S)
+    return sub(r'(<!-- generated:%s -->).*?(<!-- /generated -->)' % name, lambda m: m.group(1)+body+m.group(2), text, 'code.md '+name)
 cov=f"Coverage: {len(rfcs):,} RFCs; {sum(1 for x in rfcs if x.get('wg')):,} with a working group; {sum(1 for x in rfcs if x.get('keywords')):,} with keywords; {sum(1 for x in rfcs if x.get('abstract')):,} with abstracts."
 comp=['','| Composite tag | Becomes |','|---|---|']
 for t in tax.order:
@@ -172,5 +195,10 @@ for x in sorted(byt, key=lambda x:-len(byt[x])): imp.append(f"| `{x}` | {', '.jo
 imp.append('')
 p='code.md'; c=open(p).read()
 c=fill(c,'coverage',cov); c=fill(c,'composites','\n'.join(comp)); c=fill(c,'implies','\n'.join(imp))
-open(p,'w').write(c)
+put(p,c)
+if CHECK:
+    if stale: print(f'regen: out of date: {", ".join(stale)}. Run python3 regen.py and commit the result.', file=sys.stderr)
+    if lost: print('regen: a passage regen.py refreshes is missing; fix the document or the pattern in regen.py', file=sys.stderr)
+    if stale or lost: sys.exit(1)
+    print('regen: taxonomy.yaml, README.md, validation.md and code.md are current'); sys.exit(0)
 print(f'regenerated: {len(tax.by_id)} tags, mean {statistics.mean(counts):.2f}, unused {len([t for t in tax.by_id if total[t]==0])}, zero-topic {sum(1 for x in oc if x==0)}')

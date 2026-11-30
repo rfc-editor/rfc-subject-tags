@@ -93619,8 +93619,7 @@
   "year": 1993,
   "summary": "A RARE report comparing the three main IPng candidate proposals (PIP, SIP, TUBA) to replace IPv4, covering shared features, gaps, differences and transition plans.",
   "tags": [
-   "IPng",
-   "IPv6 transition"
+   "IPng"
   ],
   "reasons": {
    "IPng": {
@@ -93628,12 +93627,6 @@
     "why": "The document compares the historic IPng candidates PIP, SIP and TUBA, which is exactly what the IPng tag covers.",
     "quote": "TUBA is based on CLNP (ISO 8473) and the ES-IS (ISO 9542) control protocol.",
     "section": "5. WHAT MAKES THE PROPOSALS DIFFERENT?"
-   },
-   "IPv6 transition": {
-    "role": "secondary",
-    "why": "A substantial section discusses dual stacks, translation and tunnelling for IPv4/IPng coexistence.",
-    "quote": "The transition plans espoused by the various proposals are simply different combinations of the above.",
-    "section": "6. Transition Plans"
    }
   },
   "rejected": [
@@ -93668,23 +93661,12 @@
    [
     "internet layer",
     "IPng"
-   ],
-   [
-    "internet layer",
-    "IPv6"
-   ],
-   [
-    "internet layer",
-    "IPv6",
-    "IPv6 transition"
    ]
   ],
   "technology": [
-   "IPng",
-   "IPv6"
+   "IPng"
   ],
   "topic": [
-   "IPv6 transition",
    "internet layer"
   ],
   "tagged": {
@@ -93692,9 +93674,30 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-ipv6-transition-before-ipv6",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "RFC 1454 (May 1993) compares the IPng candidates PIP, SIP and TUBA, long before IPv6 was chosen (RFC 1752, 1995). Its transition section is about moving from IPv4 to an undecided next-generation protocol, so \"IPv6 transition\" (and the IPv6 ancestor) misleads. IPng is already carried.",
+     "added": [],
+     "removed": {
+      "IPv6 transition": {
+       "role": "secondary",
+       "why": "A substantial section discusses dual stacks, translation and tunnelling for IPv4/IPng coexistence.",
+       "quote": "The transition plans espoused by the various proposals are simply different combinations of the above.",
+       "section": "6. Transition Plans",
+       "review_why": "Written in 1993 before IPv6 was chosen; the transition discussion concerns IPv4 to an undecided IPng candidate (PIP, SIP or TUBA), which the IPng tag covers."
+      }
+     },
+     "order": [
+      "IPng",
+      "IPv6 transition"
+     ]
+    }
+   ],
    "tags": [
-    "IPng",
-    "IPv6 transition"
+    "IPng"
    ],
    "removed": {}
   }
@@ -106773,7 +106776,6 @@
    "IPng",
    "addressing",
    "routing architecture",
-   "IPv6 transition",
    "IP mobility"
   ],
   "reasons": {
@@ -106794,12 +106796,6 @@
     "why": "Covers multi-level path-vector routing (MLPV), exit routing, and routing information filtering across hierarchy levels.",
     "quote": "At the top-level of the Pip Address hierarchy, a path-vector routing algorithm is used.",
     "section": "10. Routing Algorithms in Pip"
-   },
-   "IPv6 transition": {
-    "role": "secondary",
-    "why": "A full section on IP/Pip translation, tunneling and DNS transition, relevant to coexistence of old and new IP protocols.",
-    "quote": "The transition scheme for Pip has two major components, 1) translation, and 2) encapsulation.",
-    "section": "11. Transition"
    },
    "IP mobility": {
     "role": "secondary",
@@ -106856,15 +106852,6 @@
    ],
    [
     "internet layer",
-    "IPv6"
-   ],
-   [
-    "internet layer",
-    "IPv6",
-    "IPv6 transition"
-   ],
-   [
-    "internet layer",
     "addressing"
    ],
    [
@@ -106876,12 +106863,10 @@
    ]
   ],
   "technology": [
-   "IPng",
-   "IPv6"
+   "IPng"
   ],
   "topic": [
    "IP mobility",
-   "IPv6 transition",
    "addressing",
    "internet layer",
    "routing",
@@ -106892,11 +106877,35 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-ipv6-transition-before-ipv6",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "RFC 1621 (May 1994) records Pip, one of the IPng candidates, before IPv6 was chosen (RFC 1752, 1995). Its Transition section covers IP-to-Pip translation and tunnelling, not IPv6, so \"IPv6 transition\" misleads. IPng is already carried.",
+     "added": [],
+     "removed": {
+      "IPv6 transition": {
+       "role": "secondary",
+       "why": "A full section on IP/Pip translation, tunneling and DNS transition, relevant to coexistence of old and new IP protocols.",
+       "quote": "The transition scheme for Pip has two major components, 1) translation, and 2) encapsulation.",
+       "section": "11. Transition",
+       "review_why": "The document predates the choice of IPv6 and describes transition from IP to the Pip candidate, so the IPv6 subtree tag is misleading."
+      }
+     },
+     "order": [
+      "IPng",
+      "addressing",
+      "routing architecture",
+      "IPv6 transition",
+      "IP mobility"
+     ]
+    }
+   ],
    "tags": [
     "IPng",
     "addressing",
     "routing architecture",
-    "IPv6 transition",
     "IP mobility"
    ],
    "removed": {}
@@ -110767,14 +110776,15 @@
   "year": 1994,
   "summary": "An IPng white paper by Brian Carpenter setting out requirements for IPv4-to-IPng transition (interworking, dual stack, no header translation, address mapping, DNS), plus remarks on multicast, ATM, policy routing/accounting and firewall security.",
   "tags": [
-   "IPv6 transition"
+   "IPng"
   ],
   "reasons": {
-   "IPv6 transition": {
+   "IPng": {
     "role": "primary",
-    "why": "The core of the paper is requirements for stepwise IPv4/IPng coexistence: interworking, dual-stack hosts, address mapping, and avoiding header translation. It was written as an input to the IPv6 design.",
-    "quote": "It identifies the following requirements for stepwise transition",
-    "section": "Summary"
+    "why": "The document is a white paper submitted to the IPng area in response to RFC 1550. It sets out requirements for the next-generation IP, including transition, before any protocol was selected.",
+    "quote": "This white paper outlines some general requirements for IPng in selected areas.",
+    "section": "Summary",
+    "review": "2026-11-30-ipv6-transition-before-ipv6"
    }
   },
   "rejected": [
@@ -110812,19 +110822,13 @@
    ],
    [
     "internet layer",
-    "IPv6"
-   ],
-   [
-    "internet layer",
-    "IPv6",
-    "IPv6 transition"
+    "IPng"
    ]
   ],
   "technology": [
-   "IPv6"
+   "IPng"
   ],
   "topic": [
-   "IPv6 transition",
    "internet layer"
   ],
   "tagged": {
@@ -110832,8 +110836,31 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-ipv6-transition-before-ipv6",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "RFC 1671 (August 1994) is an IPng white paper submitted in response to RFC 1550, before IPv6 was chosen. Its transition requirements are about moving from IPv4 to an undecided \"IPng\", so \"IPv6 transition\" is wrong and \"IPng\" is the right tag.",
+     "added": [
+      "IPng"
+     ],
+     "removed": {
+      "IPv6 transition": {
+       "role": "primary",
+       "why": "The core of the paper is requirements for stepwise IPv4/IPng coexistence: interworking, dual-stack hosts, address mapping, and avoiding header translation. It was written as an input to the IPv6 design.",
+       "quote": "It identifies the following requirements for stepwise transition",
+       "section": "Summary",
+       "review_why": "Written in 1994 before IPv6 was chosen; the transition discussed is IPv4 to an undecided IPng, not IPv6 as specified."
+      }
+     },
+     "order": [
+      "IPv6 transition"
+     ]
+    }
+   ],
    "tags": [
-    "IPv6 transition"
+    "IPng"
    ],
    "removed": {}
   }
@@ -111152,8 +111179,7 @@
   "summary": "INFN's white paper responding to RFC 1550 sets out its requirements for IPng: address exhaustion, flat addressing and routing, a CLNS/NSAP-based network layer, policy routing, multicast, and a dual-stack transition with a deadline.",
   "tags": [
    "IPng",
-   "CLNP",
-   "IPv6 transition"
+   "CLNP"
   ],
   "reasons": {
    "IPng": {
@@ -111167,12 +111193,6 @@
     "why": "The paper proposes CLNS and its 20-byte NSAP addressing as the basis for IPng, a substantial part of its argument. CLNP is the connectionless network protocol of CLNS.",
     "quote": "CLNS could be a solution and a reliable starting point for the IPng.",
     "section": "3. Network layer: service and address"
-   },
-   "IPv6 transition": {
-    "role": "secondary",
-    "why": "A full section discusses dual stack, translation, tunnelling and a deadline for IPv4 backward compatibility, which are transition mechanisms.",
-    "quote": "We think that a dual stack approach could simplify very much the transition, whereas a translation mechanism would need a widely and deep coordination",
-    "section": "6. Transition and Deployment"
    }
   },
   "rejected": [
@@ -111206,15 +111226,6 @@
    ],
    [
     "internet layer",
-    "IPv6"
-   ],
-   [
-    "internet layer",
-    "IPv6",
-    "IPv6 transition"
-   ],
-   [
-    "internet layer",
     "OSI"
    ],
    [
@@ -111226,11 +111237,9 @@
   "technology": [
    "CLNP",
    "IPng",
-   "IPv6",
    "OSI"
   ],
   "topic": [
-   "IPv6 transition",
    "internet layer"
   ],
   "tagged": {
@@ -111238,10 +111247,32 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-ipv6-transition-before-ipv6",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "RFC 1676 (August 1994) is a white paper submitted to the IPng area in response to RFC 1550. It predates the IPng recommendation (RFC 1752) and IPv6 (RFC 1883). Its transition section is about moving from IPv4 to an undecided IPng, which it proposes should be CLNS/NSAP-based.",
+     "added": [],
+     "removed": {
+      "IPv6 transition": {
+       "role": "secondary",
+       "why": "A full section discusses dual stack, translation, tunnelling and a deadline for IPv4 backward compatibility, which are transition mechanisms.",
+       "quote": "We think that a dual stack approach could simplify very much the transition, whereas a translation mechanism would need a widely and deep coordination",
+       "section": "6. Transition and Deployment",
+       "review_why": "The document was written before IPv6 was chosen. Its dual-stack, translation and tunnelling discussion concerns moving from IPv4 to an undecided IPng, not IPv6 as specified. IPng is already carried."
+      }
+     },
+     "order": [
+      "IPng",
+      "CLNP",
+      "IPv6 transition"
+     ]
+    }
+   ],
    "tags": [
     "IPng",
-    "CLNP",
-    "IPv6 transition"
+    "CLNP"
    ],
    "removed": {}
   }
@@ -111383,7 +111414,6 @@
   "summary": "Informational IBM submission to the IPng area (response to RFC 1550) listing large corporate network requirements for the next-generation IP: IPv4 migration/coexistence, SLAs and service classes, security, multiprotocol support, mobility, and DNS/DHCP operations.",
   "tags": [
    "IPng",
-   "IPv6 transition",
    "QoS"
   ],
   "reasons": {
@@ -111392,12 +111422,6 @@
     "why": "The document is a requirements submission to the IPng area, so it belongs on the IPng page.",
     "quote": "This draft summarizes some of the requirements of large corporate networks for the next generation of the Internet protcol suite.",
     "section": "Abstract"
-   },
-   "IPv6 transition": {
-    "role": "secondary",
-    "why": "Migration from and coexistence with IPv4 is the first major requirement and gets its own section.",
-    "quote": "IPng must have a viable strategy for migration from, and coexistence with, IPv4.",
-    "section": "Executive Overview"
    },
    "QoS": {
     "role": "secondary",
@@ -111444,15 +111468,6 @@
     "IPng"
    ],
    [
-    "internet layer",
-    "IPv6"
-   ],
-   [
-    "internet layer",
-    "IPv6",
-    "IPv6 transition"
-   ],
-   [
     "transport"
    ],
    [
@@ -111461,11 +111476,9 @@
    ]
   ],
   "technology": [
-   "IPng",
-   "IPv6"
+   "IPng"
   ],
   "topic": [
-   "IPv6 transition",
    "QoS",
    "internet layer",
    "transport"
@@ -111475,9 +111488,31 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-ipv6-transition-before-ipv6",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "RFC 1678 (August 1994) is an IBM requirements submission to the IPng area in response to RFC 1550. It was written before IPv6 was chosen, so its migration and coexistence discussion is about moving from IPv4 to a next-generation protocol that had not been decided. It already carries IPng, which is correct.",
+     "added": [],
+     "removed": {
+      "IPv6 transition": {
+       "role": "secondary",
+       "why": "Migration from and coexistence with IPv4 is the first major requirement and gets its own section.",
+       "quote": "IPng must have a viable strategy for migration from, and coexistence with, IPv4.",
+       "section": "Executive Overview",
+       "review_why": "The document predates the IPng recommendation (RFC 1752) and RFC 1883. Its migration and coexistence text concerns an undecided 'IPng', not IPv6 as chosen."
+      }
+     },
+     "order": [
+      "IPng",
+      "IPv6 transition",
+      "QoS"
+     ]
+    }
+   ],
    "tags": [
     "IPng",
-    "IPv6 transition",
     "QoS"
    ],
    "removed": {}
@@ -111751,8 +111786,7 @@
   "summary": "A 1994 IPng white paper analysing the changes a BSD TCP/IP host implementation (sockets, transport, network, link layers, APIs, transition software) would need to support a next-generation IP replacing IPv4.",
   "tags": [
    "IPng",
-   "sockets API",
-   "IPv6 transition"
+   "sockets API"
   ],
   "reasons": {
    "IPng": {
@@ -111766,12 +111800,6 @@
     "why": "A substantial part covers socket address structure and network API changes needed on BSD hosts for larger addresses.",
     "quote": "There will have to be enhancements to the network APIs that an application uses to retrieve BIND DNS records to differentiate between IPv4 and IPng address requests.",
     "section": "3.2 Transport Interfaces and Network APIs"
-   },
-   "IPv6 transition": {
-    "role": "secondary",
-    "why": "Section 5 lists the host transition software for IPv4/IPng coexistence, including dual network layers and no recompilation of IPv4 applications.",
-    "quote": "Transition software on a host will be required to maintain compatibility between IPv4 and IPng, and to manage both the existing IPv4 and IPng environments",
-    "section": "5. Transition Software"
    }
   },
   "rejected": [
@@ -111809,24 +111837,13 @@
    [
     "internet layer",
     "IPng"
-   ],
-   [
-    "internet layer",
-    "IPv6"
-   ],
-   [
-    "internet layer",
-    "IPv6",
-    "IPv6 transition"
    ]
   ],
   "technology": [
    "IPng",
-   "IPv6",
    "sockets API"
   ],
   "topic": [
-   "IPv6 transition",
    "applications",
    "internet layer"
   ],
@@ -111835,10 +111852,32 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-ipv6-transition-before-ipv6",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "RFC 1682 (August 1994) is an IPng white paper written during the selection process, before IPv6 was chosen. It says it does not promote any specific IPng, and its transition discussion concerns moving from IPv4 to an undecided IPng. It already carries IPng.",
+     "added": [],
+     "removed": {
+      "IPv6 transition": {
+       "role": "secondary",
+       "why": "Section 5 lists the host transition software for IPv4/IPng coexistence, including dual network layers and no recompilation of IPv4 applications.",
+       "quote": "Transition software on a host will be required to maintain compatibility between IPv4 and IPng, and to manage both the existing IPv4 and IPng environments",
+       "section": "5. Transition Software",
+       "review_why": "Written in 1994 before IPv6 was chosen. Its transition section covers IPv4 to an undecided next-generation IP, not IPv6 as specified. IPng already covers the document."
+      }
+     },
+     "order": [
+      "IPng",
+      "sockets API",
+      "IPv6 transition"
+     ]
+    }
+   ],
    "tags": [
     "IPng",
-    "sockets API",
-    "IPv6 transition"
+    "sockets API"
    ],
    "removed": {}
   }
@@ -114083,9 +114122,7 @@
   "year": 1994,
   "summary": "A white paper by the SIPP working group giving an overview of the Simple Internet Protocol Plus, a candidate for IPng (the next IP), covering its history, header, addressing, routing, QoS flow labels, security options and IPAE transition mechanisms.",
   "tags": [
-   "IPng",
-   "IPv6",
-   "IPv6 transition"
+   "IPng"
   ],
   "reasons": {
    "IPng": {
@@ -114093,18 +114130,6 @@
     "why": "The document presents SIPP as a candidate IPng, submitted in response to RFC 1550, and describes the history of the IPAE, SIP and Pip efforts that merged. This matches the historic IPng candidates tag.",
     "quote": "one of the candidates being considered in the Internet Engineering Task Force (IETF) for the next version of the Internet Protocol",
     "section": "1. Introduction"
-   },
-   "IPv6": {
-    "role": "secondary",
-    "why": "SIPP became the basis of IPv6. The paper covers its header format, addressing (unicast, cluster, multicast), options and routing, which readers of IPv6 history would want.",
-    "quote": "SIPP is a new version of the Internet Protocol, designed as a successor to IP version 4 [IPV4].  SIPP is assigned IP version number 6.",
-    "section": "4. SIPP Overview"
-   },
-   "IPv6 transition": {
-    "role": "secondary",
-    "why": "A full section covers IPv4/SIPP coexistence: embedded IPv4 addresses, tunnelling SIPP in IPv4, and header translation. Transition is also a main theme of sections 2.2 and 6.",
-    "quote": "The mechanisms and policies of the SIPP transition are called \"IPAE\".",
-    "section": "5. SIPP Transition Mechanisms"
    }
   },
   "rejected": [
@@ -114139,23 +114164,12 @@
    [
     "internet layer",
     "IPng"
-   ],
-   [
-    "internet layer",
-    "IPv6"
-   ],
-   [
-    "internet layer",
-    "IPv6",
-    "IPv6 transition"
    ]
   ],
   "technology": [
-   "IPng",
-   "IPv6"
+   "IPng"
   ],
   "topic": [
-   "IPv6 transition",
    "internet layer"
   ],
   "tagged": {
@@ -114163,10 +114177,38 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-ipv6-transition-before-ipv6",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "RFC 1710 (October 1994) is a SIPP white paper submitted to the IPng area in response to RFC 1550. It presents SIPP as \"one of the candidates\" for the next IP, before IPv6 was chosen (RFC 1752, 1995) or specified (RFC 1883). Its transition discussion (IPAE) concerns moving from IPv4 to a candidate, not to IPv6 as chosen. IPv6 and IPv6 transition are therefore only retroactive tags; IPng already covers it.",
+     "added": [],
+     "removed": {
+      "IPv6": {
+       "role": "secondary",
+       "why": "SIPP became the basis of IPv6. The paper covers its header format, addressing (unicast, cluster, multicast), options and routing, which readers of IPv6 history would want.",
+       "quote": "SIPP is a new version of the Internet Protocol, designed as a successor to IP version 4 [IPV4].  SIPP is assigned IP version number 6.",
+       "section": "4. SIPP Overview",
+       "review_why": "The document is about SIPP as one IPng candidate, not IPv6 as chosen and specified. It is listed under IPv6 only because SIPP later became its basis."
+      },
+      "IPv6 transition": {
+       "role": "secondary",
+       "why": "A full section covers IPv4/SIPP coexistence: embedded IPv4 addresses, tunnelling SIPP in IPv4, and header translation. Transition is also a main theme of sections 2.2 and 6.",
+       "quote": "The mechanisms and policies of the SIPP transition are called \"IPAE\".",
+       "section": "5. SIPP Transition Mechanisms",
+       "review_why": "Written in 1994 before IPv6 was chosen; the IPAE transition is about moving from IPv4 to the SIPP candidate for IPng, not IPv6 as specified."
+      }
+     },
+     "order": [
+      "IPng",
+      "IPv6",
+      "IPv6 transition"
+     ]
+    }
+   ],
    "tags": [
-    "IPng",
-    "IPv6",
-    "IPv6 transition"
+    "IPng"
    ],
    "removed": {}
   }
@@ -115430,8 +115472,7 @@
   "year": 1994,
   "summary": "An informational memo submitted to the IPng area defining technical criteria (scale, transition, security, multicast, mobility, extensibility, etc.) for evaluating candidate next-generation IP protocols.",
   "tags": [
-   "IPng",
-   "IPv6 transition"
+   "IPng"
   ],
   "reasons": {
    "IPng": {
@@ -115439,12 +115480,6 @@
     "why": "The whole document sets out requirements for choosing among the IPng candidate protocols, which is the subject of the IPng tag.",
     "quote": "define a set of criteria to be used in evaluating the protocols being proposed for adoption as the next generation of IP",
     "section": "1. Introduction"
-   },
-   "IPv6 transition": {
-    "role": "secondary",
-    "why": "A full criterion covers IPv4-to-IPng coexistence, dual stacks and the lack of a flag day. This is the transition subject, though the document is about IPng generally and not IPv6 specifically.",
-    "quote": "The protocol must have a straightforward transition plan from the current IPv4.",
-    "section": "5.5 Transition"
    }
   },
   "rejected": [
@@ -115479,23 +115514,12 @@
    [
     "internet layer",
     "IPng"
-   ],
-   [
-    "internet layer",
-    "IPv6"
-   ],
-   [
-    "internet layer",
-    "IPv6",
-    "IPv6 transition"
    ]
   ],
   "technology": [
-   "IPng",
-   "IPv6"
+   "IPng"
   ],
   "topic": [
-   "IPv6 transition",
    "internet layer"
   ],
   "tagged": {
@@ -115503,9 +115527,30 @@
    "date": "2026-11-24",
    "prompt": "5568eab4951d",
    "notes": [],
+   "reviews": [
+    {
+     "id": "2026-11-30-ipv6-transition-before-ipv6",
+     "date": "2026-11-30",
+     "by": "Jay Daley",
+     "why": "RFC 1726 (December 1994) sets criteria for evaluating candidate next-generation IP protocols, before IPng was recommended (RFC 1752, January 1995) or IPv6 was specified. Its transition criterion concerns moving from IPv4 to an undecided \"IPng\", so the IPv6 subtree tag misleads. IPng is already carried.",
+     "added": [],
+     "removed": {
+      "IPv6 transition": {
+       "role": "secondary",
+       "why": "A full criterion covers IPv4-to-IPng coexistence, dual stacks and the lack of a flag day. This is the transition subject, though the document is about IPng generally and not IPv6 specifically.",
+       "quote": "The protocol must have a straightforward transition plan from the current IPv4.",
+       "section": "5.5 Transition",
+       "review_why": "Written before IPv6 was chosen; the transition criterion (Section 5.5) concerns moving from IPv4 to an as-yet-undecided IPng, not IPv6 as specified. The IPng tag covers it."
+      }
+     },
+     "order": [
+      "IPng",
+      "IPv6 transition"
+     ]
+    }
+   ],
    "tags": [
-    "IPng",
-    "IPv6 transition"
+    "IPng"
    ],
    "removed": {}
   }

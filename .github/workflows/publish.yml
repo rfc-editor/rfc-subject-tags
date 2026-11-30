@@ -1,9 +1,15 @@
-# Builds the taxonomy artifacts and publishes them to GitHub Pages.
+# Checks the committed files, renders the page from them and publishes it to GitHub Pages.
 #
-# The build fetches the RFC index fresh each run, so the published page tracks the
-# current corpus. tagger.py --no-model rewrites rfc-tags.json, and regen.py rewrites
-# taxonomy.yaml, README.md and validation.md; those edits are discarded here. Keeping them current is a curator step, run locally
-# and committed by a person — this workflow commits nothing.
+# Every input is committed: rfcs.json (the corpus metadata), taxonomy.yaml, assignments.yaml
+# and rfc-tags.json (the record of tag assignments). This workflow assigns nothing, calls no
+# model and fetches nothing: no RFC index, no corpus text. It checks that rfc-tags.json and
+# the generated figures agree with the other committed files, renders rfc-tags.html and
+# rfc-tags.csv from them, and on main publishes the result. It commits nothing.
+#
+# Tags change only through commits reviewed in a pull request: a recorded review (review.py),
+# or a curator's tagger.py run for newly published RFCs after refreshing rfcs.json with
+# make_corpus_from_index.py. Both run locally, never here. tag_candidates.py is likewise a
+# local tool and is not run here.
 #
 # Requires: repository Settings > Pages > Source set to "GitHub Actions".
 
@@ -13,10 +19,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    # Daily, to pick up newly published RFCs. Note GitHub disables scheduled
-    # workflows after 60 days without repository activity.
-    - cron: '17 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -44,27 +46,30 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build corpus
-        run: python3 make_corpus_from_index.py
+      # Fails if rebuilding rfc-tags.json from the committed rfcs.json, taxonomy.yaml and
+      # assignments.yaml would change it. Writes nothing. A failure means a commit changed one
+      # of those inputs without bringing rfc-tags.json up to date: run
+      # `python3 tagger.py --no-model` locally (it calls no model) and commit the result.
+      - name: Check rfc-tags.json is current
+        run: python3 tagger.py --check
 
-      # Tags are assigned by tagger.py, which a curator runs locally (it needs model access)
-      # and commits as rfc-tags.json. The build calls no model: it brings that file up to date
-      # with the index, taxonomy.yaml and assignments.yaml. An RFC published since the last
-      # tagger run appears with no tags until a curator runs the tagger and the result is merged.
-      - name: Rebuild assignments
-        run: python3 tagger.py --no-model
+      # Fails if the figures regen.py writes (README.md, validation.md, code.md generated
+      # blocks, taxonomy.yaml stats) differ from what the committed inputs give. Writes
+      # nothing. A failure means the inputs changed without the figures: run
+      # `python3 regen.py` locally and commit the result.
+      - name: Check generated figures are current
+        run: python3 regen.py --check
 
-      - name: Regenerate artifacts
+      # Renders rfc-tags.html and rfc-tags.csv from the committed files. The checks above
+      # have already established that the figures it would also rewrite are current.
+      - name: Render page
         run: python3 regen.py
-
-      - name: Harvest tag candidates
-        run: python3 tag_candidates.py
 
       - name: Stage site
         run: |
           mkdir -p _site
           cp rfc-tags.html _site/index.html
-          cp rfc-tags.json rfc-tags.csv rfcs.json tag-candidates.json _site/
+          cp rfc-tags.json rfc-tags.csv rfcs.json _site/
 
       # On a pull request, build only: Pages serves one live site, so a PR must not
       # deploy over it. The staged site is attached to the run instead — download it
@@ -76,14 +81,15 @@ jobs:
           name: site-preview
           path: _site
 
+      # Only main publishes: a manual run on another branch checks and renders but does not deploy.
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

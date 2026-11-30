@@ -12,16 +12,17 @@ using the name as the name of the thing -- which is exactly what a title does.
     python3 tag_candidates.py --since 2025          # recent RFCs only
     python3 tag_candidates.py --min-rfcs 2
 
-This calls no model and costs nothing, so it runs on every build and its output
-is published beside the assignments. It generates candidates; it does not judge
-them. Roughly half of what it finds is not a missing tag -- a component (LSP under
+An optional local tool, not run in CI: it calls no model and costs nothing. The
+`gaps` the tagger's model records in rfc-tags.json are now the main source of
+candidate tags; this is a second, cruder one. It generates candidates; it does
+not judge them. Roughly half of what it finds is not a missing tag -- a component (LSP under
 mpls), a version (IKEv2 under ike), or a name for the tag itself. A curator reads
 from the top, where the counts are highest, and decides.
 
 Derived from the alias harvester on the alias-candidates branch by R. Sparks;
 reframed here for the tag vocabulary.
 
-Reads, all of which the build already has on disk at this point:
+Reads, all committed in the repository:
     taxonomy.yaml   for ids and descriptions
     rfcs.json       for titles
     rfc-tags.json   for the tags each RFC was assigned
