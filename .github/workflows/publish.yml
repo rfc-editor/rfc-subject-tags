@@ -6,10 +6,6 @@
 # the generated figures agree with the other committed files, renders rfc-tags.html and
 # rfc-tags.csv from them, and on main publishes the result. It commits nothing.
 #
-# It runs on a push to any branch, not only main, so a branch's page can be reviewed before
-# it is merged: every run that does not deploy attaches the rendered site to the run as
-# site-preview (download it and open index.html).
-#
 # Tags change only through commits reviewed in a pull request: a recorded review (review.py),
 # or a curator's tagger.py run for newly published RFCs after refreshing rfcs.json with
 # make_corpus_from_index.py. Both run locally, never here. tag_candidates.py is likewise a
@@ -21,21 +17,21 @@ name: Build and publish
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Runs on main share one group so they queue instead of racing: Pages serves a single
-# live site. Nothing else deploys, so each pull request and each other branch gets its
-# own group, where a newer push cancels an older build. While pull requests shared the
-# 'pages' group, GitHub kept only one run queued per group and cancelled the rest — two
-# pull requests opened together could each cancel the other's build, and merge with the
-# build having never run.
+# Deploying runs share one group so they queue instead of racing: Pages serves a
+# single live site. Pull requests do not deploy, so each gets its own group. While
+# they shared the 'pages' group, GitHub kept only one run queued per group and
+# cancelled the rest — two pull requests opened together could each cancel the
+# other's build, and merge with the build having never run.
 concurrency:
-  group: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'pages' || format('{0}-{1}', github.event_name, github.ref) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref != 'refs/heads/main' }}
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -75,11 +71,11 @@ jobs:
           cp rfc-tags.html _site/index.html
           cp rfc-tags.json rfc-tags.csv rfcs.json _site/
 
-      # Anywhere but main, build only: Pages serves one live site, so a branch or pull
-      # request must not deploy over it. The staged site is attached to the run instead —
-      # download it and open index.html to review the page that branch would publish.
-      - name: Upload preview (branches and pull requests)
-        if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+      # On a pull request, build only: Pages serves one live site, so a PR must not
+      # deploy over it. The staged site is attached to the run instead — download it
+      # and open index.html to review the page a merge would publish.
+      - name: Upload preview (pull requests)
+        if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: site-preview
