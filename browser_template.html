@@ -222,15 +222,22 @@ h1{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.018em;line-he
 main{padding:12px 0 12px}
 .panel[hidden]{display:none}
 .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
-/* Vocabulary: each column is a flex column the height of the window below the header. Everything above the
-   list (heading, controls, legend) is a fixed header; only the list body scrolls. Same on both sides. */
-/* Every card is a flex column the height of the window below the site header. Everything above the
-   body (.card-head, notes, controls, legend, axis) is a fixed header; only the .cbody scrolls. */
+/* Every card (both Vocabulary columns included) is a flex column the height of the window below the site
+   header. Everything above the body (lead note, notes, controls, legend, axis) is a fixed header; only the
+   .cbody scrolls. */
 .panel>.card,#panel-vocab .split>.card{height:calc(100vh - var(--chrome-h,110px) - var(--footer-h,40px) - 24px);display:flex;flex-direction:column;overflow:hidden}
 .card>*{flex:none}
 .card>.cbody{flex:1 1 auto;min-height:0;overflow-y:auto}
-/* 4: the header controls fold away behind the icon in the card head */
-.card.collapsed>*:not(.card-head):not(.cbody){display:none}
+/* Every card: the heading runs in at the start of the first note (.lead), with the fold icon floated top
+   right. Folded, everything between the lead and the body goes, and the note keeps only the heading and
+   the icon. */
+.card.collapsed>*:not(.lead):not(.cbody){display:none}
+.card.collapsed>.lead>.note-text{display:none}
+/* folded, the note is one line: tighter padding, and the heading truncates rather than wraps */
+.card.collapsed>.lead{padding:7px 16px}
+.card.collapsed>.lead>.fold{margin:1px 0 0 12px}
+.card.collapsed>.lead>h2{display:block;margin:0;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){.card.collapsed>.lead>h2{letter-spacing:.04em}}
 .rev{display:inline-block;font-family:var(--ff-mono);font-size:10.5px;letter-spacing:.04em;padding:1px 6px;border-radius:9px;background:#f3e9d8;color:#7a5200;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .rev.ok{background:#e4efe6;color:#1f5f34}
 /* an RFC with no tags: why it has none, in place of the empty tags cell */
@@ -249,25 +256,28 @@ button.rev:hover{text-decoration:underline;text-underline-offset:2px;box-shadow:
 tr.flash td{background:var(--accent-soft)!important;transition:background .6s}
 .why{font-size:12px;color:var(--ink-2);font-family:var(--ff-serif)}.why li{margin:2px 0}.why ul{margin:0;padding-left:16px}
 .ev{font-family:var(--ff-mono);font-size:10px;color:var(--ink-3);margin-left:3px}
-.card-head .fold{margin-left:auto;width:26px;height:26px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);cursor:pointer;color:var(--ink-2);font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-.card-head .fold:hover{background:var(--surface-2,#f4f4f4)}
+/* the fold icon: a bare bold chevron (down = show, up = hide), no box. Its visible footprint is the 18px
+   glyph; ::before widens the hit area to 34px without taking layout space. */
+.fold{position:relative;flex:none;width:18px;height:18px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer;color:var(--ink-3);display:inline-grid;place-items:center}
+.fold::before{content:"";position:absolute;inset:-8px}
+.fold svg{width:18px;height:18px;display:block;transition:transform .15s}
+.fold[aria-expanded="true"] svg{transform:rotate(180deg)}
+.fold:hover{color:var(--ink)}
+.lead>.fold{float:right;margin:1px 0 4px 12px}
 
 @media (max-width:980px){.split{grid-template-columns:1fr}}
+/* Stacked (narrow) Vocabulary: a window-high card would leave the list no room under an expanded lead note
+   and controls (at 375px they fill it). Here the card grows instead of clipping: it is at least the window
+   high, as on desktop, and the list (.cbody) always keeps min(60vh, 480px), so the page scrolls to it. */
+@media (max-width:980px){
+  #panel-vocab .split>.card{height:auto;min-height:calc(100vh - var(--chrome-h,110px) - var(--footer-h,40px) - 24px)}
+  #panel-vocab .split>.card>.cbody{flex:1 1 0;min-height:min(60vh,480px)}
+}
 .card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
-.card-head{padding:14px 16px;border-bottom:1px solid var(--rule-2);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.card-head h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.lead>h2{display:inline;font-family:var(--ff-ui);margin-right:.5em;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .card-note{font-family:var(--ff-serif);font-size:15px;color:var(--ink-2);padding:12px 16px;border-bottom:1px solid var(--rule-2);background:var(--surface-2);margin:0}
 .card-note code{font-size:13px;color:var(--ink)}
 .card-note .k-tech,.card-note .k-topic{font-size:13.5px}
-.card-head{position:relative}
-.info{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink-3);background:none;color:var(--ink-3);cursor:pointer;
-  display:inline-grid;place-items:center;padding:0;font-family:var(--ff-serif);font-style:italic;font-weight:500;font-size:13px;line-height:1}
-.info span{transform:translateY(-.5px)}
-.info:hover,.info[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
-.popover{position:absolute;top:calc(100% + 6px);left:12px;right:12px;max-width:560px;z-index:30;
-  background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);padding:6px 16px 10px}
-.popover p{font-family:var(--ff-serif);font-size:15px;color:var(--ink-2);margin:10px 0}
-.popover .k-tech,.popover .k-topic{font-size:13.5px}
 
 /* controls */
 .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--rule-2)}
@@ -337,6 +347,26 @@ li.root .tdesc{white-space:normal}
 .bar .fill-count{background:var(--bar)} .bar .fill-rate{background:var(--accent)}
 .rate-0 b{color:var(--ink-3)}
 .hit{font-style:normal;font-family:var(--ff-ui);font-size:11px;color:var(--accent-ink);background:var(--accent-soft);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px}
+/* Narrow (phone) Vocabulary rows. Three columns leave the tag cell ~150px at 375, so pills shrink to a letter
+   and descriptions run to six lines. Here each row stacks: the tag line (caret, pill, kind, implied pills)
+   and the description take the full width, and the two measures sit on a line below, in the same columns
+   as their headings so they still read down the list and sort from the headings. A pill keeps its full
+   width (implied pills and "tags below" wrap under it); only a name wider than the whole row ellipsizes. */
+@media (max-width:600px){
+  .listhead,.trow{grid-template-columns:minmax(0,1fr) 112px 112px}
+  .trow{row-gap:5px}
+  .trow>span:first-child{grid-column:1/-1}
+  .trow>.metric:nth-child(2){grid-column:2}
+  .trow>.metric{flex-direction:row;align-items:center;gap:6px}
+  .trow>.metric b{flex:none;width:5ch;font-size:12px}
+  .trow>.metric .bar{flex:1 1 0}
+  .tname{flex-wrap:wrap;row-gap:4px}
+  .tname .tag,.tname .tag.imp{flex:none}
+  .tdesc,li.root .tdesc{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+  .d1 .tline,.d1 .tdesc{padding-left:10px}
+  .d2 .tline,.d2 .tdesc{padding-left:20px}
+  .d3 .tline,.d3 .tdesc{padding-left:30px}
+}
 
 /* detail */
 .detail-empty{padding:30px 20px;font-family:var(--ff-serif);color:var(--ink-2);font-size:16px;margin:0}
@@ -477,27 +507,15 @@ footer code{font-size:12px}
     <section class="panel" id="panel-vocab">
       <div class="split">
         <div class="card">
-          <div class="card-head"><h2>The hierarchy</h2>
-            <button class="info" id="hierInfoBtn" aria-expanded="false" aria-controls="hierInfo" aria-label="About the hierarchy"><span>i</span></button>
-            <div class="popover" id="hierInfo" hidden>
-          <p><b>Roots are tags too.</b> The top-level subjects head
-            the tree for browsing, and a document about a subject in general carries the root
-            alone. A tag applied to an RFC implies its whole path, so a parent's count includes
-            its children; the root row's bar is the whole subject.</p>
-          <p><span class="tag k-topic">Topics</span> are subjects and cross-cutting
-            aspects, shown as violet pills in the text face; <span class="tag k-tech">technologies</span>
-            are named protocols, systems and formats, shown as teal pills in the RFC series' own
-            typewriter face. Roots are always topics. Hover any tag, anywhere on the page, to see its
-            place in the hierarchy; switch on <b>Full tag path</b> at the top to show every tag with
-            its ancestors. <b>Tree</b> shows the hierarchy; <b>List</b> shows every tag in one list. Both are sorted by
-            tag name to start with: click a column heading to sort by it instead, and click it again to reverse
-            the order. In the tree the sort applies among the roots and among each tag&rsquo;s children. Search
-            matches tag names and descriptions on whole words.
-            Two measures, kept apart: <b>Corpus</b> is how many RFCs carry a tag; <b>Per year</b>
-            is how many notifications a subscriber would have received per year since January
-            2021. When they disagree, the disagreement is the finding.</p>
-            </div>
-          </div>
+          <div class="card-note lead"><h2>The hierarchy</h2> <span class="note-text">Every tag, as a tree or one list.
+            Click a tag to see it and its RFCs under <b>Selection</b>; click more to combine them.
+            <b>Corpus</b> is how many RFCs carry a tag; <b>Per year</b> is how many notifications a
+            subscriber would have had each year since January 2021. When the two disagree, the
+            disagreement is the finding. A tag implies its whole path, so a parent&rsquo;s count includes
+            its children; an RFC about a subject in general carries the root alone.
+            <span class="tag k-topic">Topics</span> are subjects and aspects, and every root is one;
+            <span class="tag k-tech">technologies</span> are named protocols, systems and formats. Click a
+            column heading to sort, again to reverse.</span></div>
           <div class="controls">
             <input type="search" id="tagSearch" placeholder="Search a tag name or description &mdash; dns, congestion, yang&hellip;" aria-label="Search tags and descriptions">
             <div class="seg kindseg" role="group" aria-label="Kind of tag">
@@ -532,28 +550,30 @@ footer code{font-size:12px}
         </div>
 
         <div class="card" id="detail">
-          <div class="card-head"><h2>Selection</h2>
+          <div class="card-note lead"><h2>Selection</h2> <span class="note-text">The tags you pick and the RFCs
+            that carry them, lowest number first. Click any other tag here to add it. With several tags,
+            <b>Any</b> lists RFCs carrying at least one and <b>All</b> only those carrying every one.
+            <i>Direct</i> counts only RFCs given the tag itself, not a tag under it. An RFC number opens
+            that RFC on the All RFCs tab.</span></div>
+          <div class="controls">
             <button type="button" class="clearbtn" id="selClear" hidden>Clear selection</button>
             <div class="seg" role="group" aria-label="Combine selected tags">
               <button data-mode="or" aria-pressed="true">Any (OR)</button>
               <button data-mode="and" aria-pressed="false">All (AND)</button>
             </div>
           </div>
-          <div id="detailBody" class="cbody"><p class="detail-empty">Pick a tag on the left. You will get its
-            place in the tree, its kind and definition, the tags it travels with, and the RFCs
-            themselves by number and title.</p></div>
+          <div id="detailBody" class="cbody"><p class="detail-empty">Pick a tag in the hierarchy.</p></div>
         </div>
       </div>
     </section>
 
     <section class="panel" id="panel-cooc" hidden>
       <div class="card">
-        <div class="card-head"><h2>Tags that travel together</h2></div>
-        <p class="card-note">Every pair of tags directly assigned to the same RFC. A pair near
+        <div class="card-note lead"><h2>Tags that travel together</h2> <span class="note-text">Every pair of tags directly assigned to the same RFC. A pair near
           the top that also sounds like one idea is a merge candidate; a tag that appears only
           inside pairs never stands on its own. Pairs where one tag is the other's ancestor are
           marked <b>kin</b>: the tree already states that relationship. Raise the threshold to
-          cut the tail.</p>
+          cut the tail.</span></div>
         <div class="controls">
           <label class="slider">at least <input type="range" id="coThresh" min="5" max="200" value="20">
             <output id="coOut">20</output> shared RFCs</label>
@@ -566,13 +586,12 @@ footer code{font-size:12px}
 
     <section class="panel" id="panel-life" hidden>
       <div class="card">
-        <div class="card-head"><h2>When each tag was in use</h2></div>
-        <p class="card-note">First to last RFC carrying the tag, across 1968&ndash;2026, newest
+        <div class="card-note lead"><h2>When each tag was in use</h2> <span class="note-text">First to last RFC carrying the tag, across 1968&ndash;2026, newest
           last use first. <b style="color:var(--accent)">Blue</b> means the tag has been used
           since 2021 and would still notify someone; <b style="color:var(--warn)">rust</b> means
           nothing has carried it in over a decade; grey is in between. A vocabulary for
           subscription should be mostly blue, and the rust rows are the ones to weigh: a
-          finished protocol still deserves a search tag, but not a subscription.</p>
+          finished protocol still deserves a search tag, but not a subscription.</span></div>
         <div class="controls">
           <div class="seg" role="group" aria-label="Show">
             <button data-life="all" aria-pressed="true">All tags</button>
@@ -593,13 +612,12 @@ footer code{font-size:12px}
 
     <section class="panel" id="panel-overlap" hidden>
       <div class="card">
-        <div class="card-head"><h2>Tags assigned to the same RFCs</h2></div>
-        <p class="card-note">Two different measures, because they mean different things.
+        <div class="card-note lead"><h2>Tags assigned to the same RFCs</h2> <span class="note-text">Two different measures, because they mean different things.
           <b>Two-way overlap</b> (Jaccard, shared &divide; combined) high in both directions
           says two tags are doing one job &mdash; a <b>redundancy</b> candidate.
           <b>One-way overlap</b> (containment) high in one direction and low in the other says
           one tag sits inside the other &mdash; a <b>broader/narrower</b> candidate the tree
-          does not yet record. Pairs already related as ancestor and descendant are excluded.</p>
+          does not yet record. Pairs already related as ancestor and descendant are excluded.</span></div>
         <p class="card-note" style="border-top:1px solid var(--rule-2)">A third possibility is
           worth naming, because it looks like the second. High containment can mean the tags are
           genuinely nested, or it can mean <b>one of the two tags is being assigned too freely</b>. Read
@@ -634,11 +652,10 @@ footer code{font-size:12px}
 
     <section class="panel" id="panel-review" hidden>
       <div class="card">
-        <div class="card-head"><h2>Assignments to look at</h2></div>
-        <p class="card-note">RFCs whose tags a person should check, newest first. The <b>Why</b> column gives
+        <div class="card-note lead"><h2>Assignments to look at</h2> <span class="note-text">RFCs whose tags a person should check, newest first. The <b>Why</b> column gives
           the tagger&rsquo;s reason and the buttons filter by it. Turn on <b>Reasoning</b> to see, under
           each RFC, why each tag was set, with the passage quoted as evidence. A document that is not listed is not thereby right, only unremarkable.
-          Corrections are made by a recorded review (<code>reviews/</code>; code.md, Reviews), which keeps the instructions, every RFC looked at and every change; a correction to one RFC alone may go in <code>assignments.yaml</code>, which marks it reviewed.</p>
+          Corrections are made by a recorded review (<code>reviews/</code>; code.md, Reviews), which keeps the instructions, every RFC looked at and every change; a correction to one RFC alone may go in <code>assignments.yaml</code>, which marks it reviewed.</span></div>
         <div class="controls">
           <div class="seg" role="group" aria-label="Reason" id="revSeg">
             <button data-rev="all" aria-pressed="true">All</button>
@@ -665,12 +682,11 @@ footer code{font-size:12px}
     </section>
     <section class="panel" id="panel-corpus" hidden>
       <div class="card">
-        <div class="card-head"><h2>Every published RFC and its tags</h2></div>
-        <p class="card-note">All 9,835, newest first. Type a number to jump straight to one
+        <div class="card-note lead"><h2>Every published RFC and its tags</h2> <span class="note-text">All 9,835, newest first. Type a number to jump straight to one
           &mdash; <b>8446</b>, <b>rfc 1149</b> &mdash; or type words to search titles. Tags are
           clickable: any of them takes you to that tag in the hierarchy. A single RFC also shows
           its served coordinates: the <span class="tag k-tech">technology</span> tags it carries and
-          the <span class="tag k-topic">topics</span> they imply.</p>
+          the <span class="tag k-topic">topics</span> they imply.</span></div>
         <div class="controls">
           <input type="search" id="rfcSearch" placeholder="RFC number, or words from a title&hellip;" aria-label="Look up an RFC by number, or search titles">
           <button type="button" class="clearbtn" id="rfcClear" hidden>Clear</button>
@@ -775,15 +791,6 @@ TAGS.forEach(function(t){ANC[t.id]=t.path.split(' / ').slice(0,-1);ANC[t.id].for
 function foldAll(){folded={};TAGS.forEach(function(t){if(BELOW[t.id])folded[t.id]=true;});}
 function unfoldTo(id){ANC[id].forEach(function(a){folded[a]=false;});}
 foldAll();
-/* info popover on the hierarchy card */
-(function(){
-  var btn=document.getElementById('hierInfoBtn'),pop=document.getElementById('hierInfo');
-  function setOpen(o){pop.hidden=!o;btn.setAttribute('aria-expanded',String(o));}
-  btn.addEventListener('click',function(e){e.stopPropagation();setOpen(pop.hidden);});
-  pop.addEventListener('click',function(e){e.stopPropagation();});
-  document.addEventListener('click',function(){if(!pop.hidden)setOpen(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){setOpen(false);btn.focus();}});
-})();
 var listEl=document.getElementById('tagList');
 function words(s){return String(s||'').toLowerCase().split(/[^a-z0-9.+#/]+/).filter(Boolean);}
 function subs(s){return String(s||'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);}
@@ -938,8 +945,7 @@ function crumb(t){
 function drawDetail(){
   var el=document.getElementById('detailBody');
   document.getElementById('selClear').hidden=!sel.length;
-  if(!sel.length){el.innerHTML='<p class="detail-empty">Pick a tag on the left. You will get its '+
-    'place in the tree, its kind and definition, the tags it travels with, and the RFCs themselves by number and title.</p>';return;}
+  if(!sel.length){el.innerHTML='<p class="detail-empty">Pick a tag in the hierarchy.</p>';return;}
   var rows=selectedRows();
   var head=sel.map(function(id){
     var t=byId[id];
@@ -1297,8 +1303,9 @@ document.querySelectorAll('.rsnToggle').forEach(function(cb){cb.checked=RSN;cb.a
 });});
 document.getElementById('maxRfc').textContent=ROWS[ROWS.length-1][0];
 drawTags();drawDetail();drawPairs();drawCorpus();drawOverlap();drawReview();
-document.querySelectorAll('.card>.card-head').forEach(function(hd){var card=hd.parentNode;var b=document.createElement('button');b.className='fold';b.type='button';b.title='Hide the controls above the list';b.setAttribute('aria-expanded','true');b.textContent='\u25B4';
-  b.addEventListener('click',function(){var c=card.classList.toggle('collapsed');b.textContent=c?'\u25BE':'\u25B4';b.title=c?'Show the controls above the list':'Hide the controls above the list';b.setAttribute('aria-expanded',String(!c));});hd.appendChild(b);});
+document.querySelectorAll('.card>.lead').forEach(function(hd){var card=hd.parentNode;var b=document.createElement('button');b.className='fold';b.type='button';b.title='Hide the controls above the list';b.setAttribute('aria-expanded','true');
+  b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  b.addEventListener('click',function(){var c=card.classList.toggle('collapsed');b.title=c?'Show the controls above the list':'Hide the controls above the list';b.setAttribute('aria-expanded',String(!c));});hd.insertBefore(b,hd.firstChild);});
 (function(){var c=document.querySelector && document.querySelector('.chrome');if(!c)return;var f=document.querySelector('footer');function m(){document.documentElement.style.setProperty('--chrome-h',c.offsetHeight+'px');if(f)document.documentElement.style.setProperty('--footer-h',f.offsetHeight+'px');}m();if(window.ResizeObserver){var ro=new ResizeObserver(m);ro.observe(c);if(f)ro.observe(f);}else window.addEventListener('resize',m);})();
 })();
 </script>
