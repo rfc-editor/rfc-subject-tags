@@ -153,21 +153,30 @@ for d in sorted((x for x in pathlib.Path('reviews').glob('*') if (x/'review.yaml
                     [[_ti(x['id']),x.get('role',''),x.get('why',''),x.get('quote',''),x.get('section','')] for x in rs[k].get('add',[])],
                     rs[k].get('notes',[]),1 if k in applied else 0] for k in ch]})
 # the model's suggested tags: every `gaps` entry in rfc-tags.json ({name, why}: a subject the model found no tag for),
-# grouped by engine.id_key of the name. Per suggested tag: [names, existing, entries], where names are the spellings
-# as written, most used first; existing is the index of the taxonomy tag the name names (tagger.named_tags: the same
-# id_key, or X or Y of a name "X (Y)"), else -1 -- some of these RFCs may carry that tag (a gap the build keeps:
-# see tagger.keep_gap), so the page says only that the name names it; entries are
-# [rfc, name index, why], newest first. Title, year and current tags come from rows. Most RFCs first, then by key.
+# grouped by engine.id_key of the name. A gap the tidy step judged the same as an existing tag the RFC lacks is not
+# among them: tagger.py moved it to the RFC's review notes. Per suggested tag: [names, entries], where names are the
+# spellings as written, most used first, and entries are [rfc, name index, why, mark], newest first. mark is 0, or
+# [[tag index], reason] when the name names an existing tag the RFC does not carry (tagger.named_tags) and the tidy
+# step could not tell whether the suggestion means that tag (verdict unclear); reason is the tidy step's. No other
+# suggestion is marked: one the tidy step judged a different subject sharing the tag's name, and one whose name
+# names a carried tag but proposes more (kept by the tidy step). Title, year and current tags come from rows.
+# Most RFCs first, then by key.
+tidy={(v['rfc'],v['gap']['name'],v['class']):v for v in tagger.tidy_verdicts()}
+def sugg_mark(k,v,name):
+    named=tagger.named_tags(tax,name)
+    if not named: return 0
+    if any(t in v['tags'] for t in named): return 0
+    tv=tidy.get((k,name,tagger.UNA))
+    if tv and tv['verdict']=='different': return 0
+    return [[tag_index[t] for t in named],tv['reason'] if tv else '']
 sg=collections.defaultdict(list); sg_raw=0
 for k,v in RT.items():
     for g in v.get('gaps') or []:
-        sg_raw+=1; sg[engine.id_key(g['name'])].append((int(k[3:]),g['name'],g.get('why','')))
+        sg_raw+=1; sg[engine.id_key(g['name'])].append((int(k[3:]),g['name'],g.get('why',''),sugg_mark(k,v,g['name'])))
 suggestions=[]
 for key,es in sorted(sg.items(), key=lambda i:(-len({e[0] for e in i[1]}),i[0])):
     nc=collections.Counter(e[1] for e in es); names=sorted(nc, key=lambda n:(-nc[n],n))
-    named=tagger.named_tags(tax, names[0])
-    suggestions.append([names, tag_index[named[0]] if named else -1,
-                        [[n,names.index(nm),why] for n,nm,why in sorted(es, key=lambda e:(-e[0],e[1],e[2]))]])
+    suggestions.append([names,[[n,names.index(nm),why,mk] for n,nm,why,mk in sorted(es, key=lambda e:(-e[0],e[1],e[2]))]])
 data={'version':f'taxonomy.yaml, {len(tax.by_id)} tags in {len(ROOTS)} roots, build of {today:%-d %B %Y}','tags':tags_data,'rows':rows,'pairs':pairs,
       'window':[W0, today.year],'reviewNote':'A document with an entry in assignments.yaml has been reviewed by a person.','windowYears':window_years,'yearMin':min(years_all),'yearMax':max(years_all),'months':months,'reviews':reviews,
       'suggestions':suggestions,'suggestionsRaw':sg_raw}

@@ -10,7 +10,8 @@ Usage:  python3 tagger.py                 tag every RFC in rfcs.json that rfc-ta
         python3 tagger.py --no-model      call no model: rebuild the derived fields of rfc-tags.json
         python3 tagger.py --check         as --no-model but write nothing; exit 1 if rfc-tags.json is not current
                                           or a candidate gap has no recorded verdict
-        python3 tagger.py --judge-gaps    tag nothing: judge the candidate gaps that have no verdict (recovery)
+        python3 tagger.py --judge-gaps    tag nothing: judge the candidate gaps (naming an existing tag) that have no verdict (recovery)
+        python3 tagger.py --judge-gaps --rejudge keep   also judge again those whose verdict is keep (after an instructions change)
         python3 tagger.py --no-model --recheck   also look for every stored quote in the corpus text again
 Recovery only, when something has gone badly wrong (a new result replaces the old one, changes
 from recorded reviews included):
@@ -21,9 +22,10 @@ Reads   taxonomy.yaml, assignments.yaml, tagging_instructions.md, rfcs.json, rfc
         and the text of each RFC to be tagged from a local copy of the RFC corpus (--corpus).
 Writes  rfc-tags.json: for every RFC its tags, the reasoning for each, the tags considered and
         rejected, subjects the taxonomy lacks, full paths and technology/topic coordinates.
-        gap-tidy/<date>.json: after a model run, the tidy step's verdict on each new "Name (ACRONYM)"
-        gap that names a tag the RFC carries (instructions in gap_tidy_instructions.md); build()
-        drops those judged duplicates.
+        gap-tidy/<date>.json: after a model run, the tidy step's verdict on each new gap that names an
+        existing tag (instructions in gap_tidy_instructions.md): a "Name (ACRONYM)" gap naming a tag
+        the RFC carries (build() drops those judged duplicates), and a gap naming a tag the RFC does
+        not carry (build() moves those judged the same subject to the RFC's review notes).
 
 The model is reached through the `claude` command-line program (Claude Code), which each user
 installs and signs in to themselves, or runs with ANTHROPIC_API_KEY set. Nothing else is needed.
@@ -218,12 +220,13 @@ def fields(t):
     tag a recorded review added, the review's id."""
     return {k: t[k] for k in MODEL_FIELDS + (REVIEW_FIELD,) if k in t}
 
-# A gap is a subject the model found no tag for, but the model sometimes lists a tag it has already
-# chosen. build() drops a gap whose whole name is the id of a tag the RFC carries (under
-# engine.id_key), so gaps lists only subjects the RFC has no tag for. A name of the form
-# "Name (ACRONYM)" / "ACRONYM (Name)" where one part names a carried tag is not dropped: the text
-# alone does not show the gap means that tag, so those are left for judgement (paren_tags finds them):
-# the tidy step records a verdict in gap-tidy/, and build() drops the gaps it judged duplicates.
+# A gap is a subject the model found no tag for, but the model sometimes lists a tag that exists.
+# build() drops a gap whose whole name is the id of a tag the RFC carries (under engine.id_key).
+# Any other gap whose name names an existing tag (named_tags) is left for judgement, because the
+# text alone does not show the gap means that tag: a "Name (ACRONYM)" / "ACRONYM (Name)" gap where
+# one part names a carried tag (class duplicate-check), and a gap naming a tag the RFC does not carry
+# (class unassigned). The tidy step records a verdict in gap-tidy/; build() drops the gaps judged
+# duplicates and moves those judged the same as an uncarried tag to the RFC's review notes.
 NAME_PARENS = re.compile(r'([^()]+?)\s*\(([^()]+)\)\s*')
 
 def paren_tags(tax, name):
@@ -240,44 +243,79 @@ def named_tags(tax, name):
     return list(dict.fromkeys(t for t in [tax.lookup(name)] + paren_tags(tax, name) if t))
 
 GAP_TIDY = pathlib.Path('gap-tidy')
+DUP, UNA = 'duplicate-check', 'unassigned'      # the two classes of candidate (see code.md, Tidying suggested tags)
+UNASSIGNED_NOTE = 'existing tag suggested but not assigned'
+
+def unassigned_note(v):
+    """The review note for a gap judged the same subject as an existing tag the RFC does not carry:
+    '<tags>: existing tag suggested but not assigned, as “<name>”. Why: <why> Tidy step: <reason>'.
+    Ids contain no ':' or ',' (engine.ID_RE), so the page can take the note apart."""
+    return (f"{', '.join(v['matched_tags'])}: {UNASSIGNED_NOTE}, as \u201c{v['gap']['name']}\u201d. "
+            f"Why: {v['gap']['why']} Tidy step: {v['reason']}")
 
 def tidy_verdicts(root=GAP_TIDY):
-    """Every verdict recorded in gap-tidy/<date>.json (see code.md), files in name order."""
-    return [v for f in sorted(root.glob('*.json')) for v in json.load(open(f))['verdicts']]
+    """The verdict in force for each (rfc, gap name, class) recorded in gap-tidy/<date>.json (see
+    code.md): the most recent, by file date and then run, so judging a case again (--rejudge)
+    replaces its earlier verdict without rewriting it. In file, run and record order."""
+    latest = {}
+    for f in sorted(root.glob('*.json')):
+        for v in sorted(json.load(open(f))['verdicts'], key=lambda v: v['run']):   # stable: record order within a run
+            k = (v['rfc'], v['gap']['name'], v['class']); latest.pop(k, None); latest[k] = v
+    return list(latest.values())
 
-def gap_duplicates(root=GAP_TIDY):
+def gap_duplicates(verdicts):
     """{(rfc, gap name)} that the tidy step judged "duplicate": a "Name (ACRONYM)" gap that repeats
     only a tag the RFC carries. Matching is on the RFC and the exact name."""
-    return {(v['rfc'], v['gap']['name']) for v in tidy_verdicts(root) if v['verdict'] == 'duplicate'}
+    return {(v['rfc'], v['gap']['name']) for v in verdicts if v['class'] == DUP and v['verdict'] == 'duplicate'}
 
-def keep_gap(tax, rid, g, tags, dups):
-    """Whether build() keeps gap g of RFC rid carrying tags: not if its whole name is a carried tag's
-    id, nor if the tidy step judged it a duplicate and the RFC still carries a tag it names."""
+def gap_same(verdicts):
+    """{rfc: [verdict]} for the gaps the tidy step judged "same": the subject of an existing tag the
+    RFC does not carry."""
+    res = collections.defaultdict(list)
+    for v in verdicts:
+        if v['class'] == UNA and v['verdict'] == 'same': res[v['rfc']].append(v)
+    return res
+
+def moved(tax, v, tags):
+    """Whether a "same" verdict v applies to an RFC carrying tags: every tag it names is still in the
+    taxonomy and the RFC carries none of them."""
+    return all(t in tax.by_id for t in v['matched_tags']) and not any(t in tags for t in v['matched_tags'])
+
+def keep_gap(tax, rid, g, tags, dups, same):
+    """Whether build() keeps gap g of RFC rid carrying tags in `gaps`: not if its whole name is a
+    carried tag's id, nor if the tidy step judged it a duplicate and the RFC still carries a tag it
+    names, nor if it judged it the same as a tag the RFC does not carry (moved to `review`)."""
     if tax.lookup(g['name']) in tags: return False
-    return not ((rid, g['name']) in dups and any(t in tags for t in paren_tags(tax, g['name'])))
+    if (rid, g['name']) in dups and any(t in tags for t in paren_tags(tax, g['name'])): return False
+    return not any(v['gap']['name'] == g['name'] and moved(tax, v, tags) for v in same.get(rid, []))
 
-# ---- tidying "Name (ACRONYM)" gaps -----------------------------------------------
-# A candidate is a gap that paren_tags() ties to a tag the RFC carries and that the exact-name rule
-# does not already drop. Every candidate needs a verdict in gap-tidy/: after a model run tagger.py
-# asks the model for one per unjudged candidate (one case per fresh context) and records it in
-# gap-tidy/<date>.json; --judge-gaps does only that; --check fails while any candidate has none.
-# A verdict only ever removes a suggestion, never a tag, and the record keeps each gap's name and
-# why verbatim.
+# ---- tidying gaps that name existing tags ------------------------------------------
+# A candidate is a gap that the exact-name rule does not already drop and whose name names an
+# existing tag: class duplicate-check when paren_tags() ties it to a tag the RFC carries, class
+# unassigned when named_tags() ties it only to tags the RFC does not carry. Every candidate needs a
+# verdict of its class in gap-tidy/: after a model run tagger.py asks the model for one per unjudged
+# candidate (one case per fresh context) and records it in gap-tidy/<date>.json; --judge-gaps does
+# only that; --check fails while any candidate has none. A verdict only ever removes a suggestion or
+# moves it to the review notes, never changes a tag, and the record keeps each gap's name and why
+# verbatim.
 JUDGE_INSTRUCTIONS = 'gap_tidy_instructions.md'
 JUDGE_MODEL = 'claude-opus-5-5'     # the model the first verdicts (2026-12-04) were made with
-JUDGE_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['verdict', 'reason'], 'properties': {
-    'verdict': {'type': 'string', 'enum': ['duplicate', 'keep']}, 'reason': {'type': 'string'}}}
+VERDICTS = {DUP: ['duplicate', 'keep'], UNA: ['same', 'different', 'unclear']}
+JUDGE_SCHEMAS = {c: {'type': 'object', 'additionalProperties': False, 'required': ['verdict', 'reason'], 'properties': {
+    'verdict': {'type': 'string', 'enum': vs}, 'reason': {'type': 'string'}}} for c, vs in VERDICTS.items()}
 
 def judge_prompt(instructions=JUDGE_INSTRUCTIONS):
     """The judge's system prompt: gap_tidy_instructions.md."""
     return open(instructions).read()
 
 def gap_verdicts(root=GAP_TIDY):
-    """{(rfc, gap name)} with any verdict recorded in gap-tidy/."""
-    return {(v['rfc'], v['gap']['name']) for v in tidy_verdicts(root)}
+    """{(rfc, gap name, class)} with any verdict recorded in gap-tidy/."""
+    return {(v['rfc'], v['gap']['name'], v['class']) for v in tidy_verdicts(root)}
 
 def gap_candidates(tax, rfcs, store, out):
-    """[(rfc, gap index, gap, matched tags)]: every gap needing a verdict, judged or not, in RFC order."""
+    """[(rfc, gap index, gap, matched tags, class)]: every gap needing a verdict, judged or not, in RFC
+    order. The gaps are the model's as rfc-tags.json holds them, so a gap already dropped or moved is
+    not listed again."""
     res = []
     for r in rfcs:
         rid = r['id']; rec = store.get(rid)
@@ -286,51 +324,60 @@ def gap_candidates(tax, rfcs, store, out):
         for i, g in enumerate(rec['gaps']):
             if tax.lookup(g['name']) in tags: continue          # dropped by the exact-name rule
             m = [t for t in paren_tags(tax, g['name']) if t in tags]
-            if m: res.append((rid, i, g, m))
+            if m: res.append((rid, i, g, m, DUP)); continue
+            m = [t for t in named_tags(tax, g['name']) if t not in tags]
+            if m: res.append((rid, i, g, m, UNA))
     return res
 
-def unjudged(tax, rfcs, store, out, root=GAP_TIDY):
-    have = gap_verdicts(root)
-    return [c for c in gap_candidates(tax, rfcs, store, out) if (c[0], c[2]['name']) not in have]
+def unjudged(tax, rfcs, store, out, root=GAP_TIDY, again=()):
+    """The candidates with no verdict of their class, and those whose verdict in force is one of
+    `again` (--rejudge: to judge them again after a change to the instructions)."""
+    have = {(v['rfc'], v['gap']['name'], v['class']): v['verdict'] for v in tidy_verdicts(root)}
+    return [c for c in gap_candidates(tax, rfcs, store, out) if have.get((c[0], c[2]['name'], c[4]), None) in (None,) + tuple(again)]
 
 def judge_message(tax, rfc, e, case):
-    """One case, with what the hand run gave its judges: the RFC's title, abstract and tags with
-    paths; the gap; each matched tag's id, kind, path, description and children, and the RFC's
-    reasoning for it."""
-    rid, i, g, matched = case
+    """One case, with what the hand run gave its judges: the question (the case's class); the RFC's
+    title, abstract and tags with paths; the gap; each matched tag's id, kind, path, description and
+    children, and the RFC's reasoning for it (duplicate-check) or the tagger's reasoning for rejecting
+    it, if it did (unassigned)."""
+    rid, i, g, matched, cls = case
     kind = lambda t: 'topic' if tax.kind[t] == 'topic' else 'technology'
-    lines = [f'Case: {rid}#{i}', f'RFC: {rid}', f"Title: {rfc.get('title')}", f"Published: {rfc.get('year')}", '',
+    rejected = {x['id']: x.get('why', '') for x in e.get('rejected') or []}
+    lines = [f'Question: {cls}', f'Case: {rid}#{i}', f'RFC: {rid}', f"Title: {rfc.get('title')}", f"Published: {rfc.get('year')}", '',
              'Abstract:', (rfc.get('abstract') or '(none in rfcs.json)').strip(), '', 'Tags the RFC carries (id [kind]: path):']
     lines += [f"- {t} [{kind(t)}]: {' > '.join(tax.path[t])}" for t in e['tags']]
     lines += ['', 'Gap (suggested new tag):', f"name: {g['name']}", f"why: {g['why']}"]
     for t in matched:
         kids = [x['id'] for x in tax.tags if x.get('parent') == t]
         lines += ['', f'Matched tag: {t}', f'kind: {kind(t)}', f"path: {' > '.join(tax.path[t])}",
-                  f"description: {tax.desc[t]}", f"children: {', '.join(kids) or 'none'}",
-                  "the RFC's reasoning for this tag: " + json.dumps(e['reasons'].get(t, {}), ensure_ascii=False)]
+                  f"description: {tax.desc[t]}", f"children: {', '.join(kids) or 'none'}"]
+        if cls == DUP: lines.append("the RFC's reasoning for this tag: " + json.dumps(e['reasons'].get(t, {}), ensure_ascii=False))
+        else: lines.append('the RFC does not carry this tag; the tagger ' + (f'considered and rejected it: {rejected[t]}' if t in rejected
+                           else 'recorded no reasoning about it'))
     return '\n'.join(lines) + '\n'
 
 class TidyLog:
     """gap-tidy/<date>.json: a header for each run of the tidy step that day (`runs`) and every
     verdict (`verdicts`, each naming its run), rewritten after each verdict so an interrupted run
     keeps what it paid for. A later run on the same day is added to the file: verdicts stay sorted
-    by RFC number and gap index, and runs are listed in the order they ran."""
-    def __init__(self, model, effort, prompt_hash, date=None, root=GAP_TIDY):
+    by RFC number and gap index, and runs are listed in the order they ran. A run's header counts
+    each verdict value of the classes it judged."""
+    def __init__(self, model, effort, prompt_hash, classes=(DUP,), date=None, root=GAP_TIDY):
         self.date = date or datetime.date.today().isoformat(); self.path = root / f'{self.date}.json'
         doc = json.load(open(self.path)) if self.path.exists() else {'date': self.date, 'runs': [], 'verdicts': []}
         self.runs = doc['runs']; self.verdicts = doc['verdicts']
         self.run = {'run': len(self.runs) + 1, 'produced_by': 'tagger.py, automatically after tagging (or --judge-gaps): '
                     'one request per candidate in a fresh context, through the claude program as for tagging',
                     'model': model, 'effort': effort, 'instructions': JUDGE_INSTRUCTIONS, 'prompt_hash': prompt_hash,
-                    'cost': 0.0, 'cases': 0, 'duplicate': 0, 'keep': 0, 'rfcs': []}
+                    'cost': 0.0, 'cases': 0, **{x: 0 for c in VERDICTS if c in classes for x in VERDICTS[c]}, 'rfcs': []}
         self.runs.append(self.run)
         self.lock = threading.Lock()
 
     def add(self, case, verdict, reason, cost):
-        rid, i, g, matched = case
+        rid, i, g, matched, cls = case
         with self.lock:
             self.verdicts.append({'rfc': rid, 'gap_index': i, 'gap': {'name': g['name'], 'why': g['why']},
-                                  'matched_tags': matched, 'verdict': verdict, 'reason': reason, 'run': self.run['run']})
+                                  'matched_tags': matched, 'class': cls, 'verdict': verdict, 'reason': reason, 'run': self.run['run']})
             self.verdicts.sort(key=lambda v: (int(v['rfc'][3:]), v['gap_index'], v['gap']['name']))
             self.run['cases'] += 1; self.run[verdict] += 1; self.run['cost'] = round(self.run['cost'] + cost, 4)
             self.run['rfcs'] = sorted(set(self.run['rfcs']) | {rid}, key=lambda k: int(k[3:]))
@@ -341,19 +388,19 @@ def write_tidy(path, date, runs, verdicts):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({'date': date, 'runs': runs, 'verdicts': verdicts}, indent=1, ensure_ascii=False) + '\n')
 
-def judge_gaps(tax, rfcs, store, out, model=JUDGE_MODEL, effort=EFFORT, jobs=6, tries=3):
-    """Ask the model for a verdict on every unjudged candidate gap and record each as it arrives.
-    Returns the number still unjudged (failures)."""
-    todo = unjudged(tax, rfcs, store, out)
+def judge_gaps(tax, rfcs, store, out, model=JUDGE_MODEL, effort=EFFORT, jobs=6, tries=3, again=()):
+    """Ask the model for a verdict on every unjudged candidate gap (and on those whose verdict in
+    force is one of `again`) and record each as it arrives. Returns the number of failures."""
+    todo = unjudged(tax, rfcs, store, out, again=again)
     if not todo: print('tagger: no unjudged candidate gaps', flush=True); return 0
     prompt = judge_prompt(); phash = hashlib.sha256(prompt.encode()).hexdigest()[:12]
     CACHE.mkdir(exist_ok=True); pf = CACHE / f'gap-judge-prompt-{phash}.txt'; pf.write_text(prompt)
-    by = {r['id']: r for r in rfcs}; rec = TidyLog(model, effort, phash)
+    by = {r['id']: r for r in rfcs}; rec = TidyLog(model, effort, phash, classes={c[4] for c in todo})
     print(f'tagger: judging {len(todo)} candidate gaps with {model}, {jobs} at a time; prompt {phash}; record {rec.path}', flush=True)
     def work(case):
         err = None
         for attempt in range(tries):
-            try: return case, ask(pf, judge_message(tax, by[case[0]], out[case[0]], case), model, schema=JUDGE_SCHEMA, effort=effort)
+            try: return case, ask(pf, judge_message(tax, by[case[0]], out[case[0]], case), model, schema=JUDGE_SCHEMAS[case[4]], effort=effort)
             except ModelError as e: err = e; time.sleep(20 * (attempt + 1))
         return case, err
     failed = 0
@@ -361,21 +408,21 @@ def judge_gaps(tax, rfcs, store, out, model=JUDGE_MODEL, effort=EFFORT, jobs=6, 
         for case, res in ex.map(work, todo):
             if isinstance(res, ModelError): failed += 1; print(f'  {case[0]} {case[2]["name"]!r}: failed: {res}', flush=True); continue
             o, used, cost = res; rec.add(case, o['verdict'], o['reason'], cost)
-            print(f"  {case[0]} {case[2]['name']!r}: {o['verdict']}", flush=True)
+            print(f"  {case[0]} {case[2]['name']!r} ({case[4]}): {o['verdict']}: {o['reason']}", flush=True)
     print(f"tagger: judged {rec.run['cases']}, failed {failed}, reported cost ${rec.run['cost']:.2f}"
           + ('; run tagger.py --judge-gaps to judge the rest' if failed else ''), flush=True)
     return failed
 
 def unjudged_message(cands):
-    lines = [f'tagger: {len(cands)} candidate gap{"s" if len(cands) != 1 else ""} ("Name (ACRONYM)" naming a carried tag) '
+    lines = [f'tagger: {len(cands)} candidate gap{"s" if len(cands) != 1 else ""} (naming an existing tag) '
              'with no verdict in gap-tidy/; run tagger.py --judge-gaps and commit gap-tidy/ with rfc-tags.json:']
-    lines += [f"  {rid}: {g['name']!r} (names {', '.join(m)})" for rid, i, g, m in cands[:20]]
+    lines += [f"  {rid}: {g['name']!r} ({cls}: names {', '.join(m)})" for rid, i, g, m, cls in cands[:20]]
     if len(cands) > 20: lines.append(f'  ... and {len(cands) - 20} more')
     return '\n'.join(lines)
 
 def build(tax, rfcs, store):
     """rfc-tags.json from the model results, the hand assignments and the taxonomy. Calls no model."""
-    out = {}; dups = gap_duplicates()
+    verdicts = tidy_verdicts(); out = {}; dups = gap_duplicates(verdicts); same = gap_same(verdicts)
     for r in rfcs:
         rid = r['id']; rec = store.get(rid); ov = tax.overrides.get(rid, {})
         tags = []; reasons = {}; review = []; removed = {}   # removed: the model's reasoning for tags the entry does not carry
@@ -399,9 +446,10 @@ def build(tax, rfcs, store):
         if HUMOR in tags and len(tags) > 1: review.append(f'{HUMOR} beside other tags (R16)')
         if rec and not tags: review.append('no tags (R7)')
         if tags and not topic: review.append('no topic (R8)')
+        if rec and not ov: review += [unassigned_note(v) for v in same.get(rid, []) if moved(tax, v, tags)]
         e = {'title': r.get('title'), 'year': r.get('year'), 'summary': rec['summary'] if rec else None, 'tags': tags, 'reasons': reasons,
              'rejected': rec['rejected'] if rec else [],
-             'gaps': [g for g in rec['gaps'] if keep_gap(tax, rid, g, tags, dups)] if rec else [],
+             'gaps': [g for g in rec['gaps'] if keep_gap(tax, rid, g, tags, dups, {} if ov else same)] if rec else [],
              'review': [] if ov else review, 'reviewed': bool(ov),
              'paths': [list(p) for p in sorted({tax.path[t][:i] for t in tags for i in range(1, len(tax.path[t]) + 1)})],
              'technology': tech, 'topic': topic, 'tagged': None}
@@ -452,8 +500,11 @@ def main():
     ap.add_argument('--limit', type=int, help='tag at most this many RFCs in this run (lowest numbers first)')
     ap.add_argument('--jobs', type=int, default=6, help='RFCs in flight at once (default 6)')
     ap.add_argument('--model', default=MODEL, help=f'model to ask (default {MODEL})')
-    ap.add_argument('--judge-gaps', action='store_true', help='tag nothing: ask the model for a verdict on each "Name (ACRONYM)" '
-                    'candidate gap that has none (done automatically after tagging), record it in gap-tidy/ and rebuild')
+    ap.add_argument('--judge-gaps', action='store_true', help='tag nothing: ask the model for a verdict on each candidate gap '
+                    '(naming an existing tag) that has none (done automatically after tagging), record it in gap-tidy/ and rebuild')
+    ap.add_argument('--rejudge', nargs='+', metavar='VERDICT', default=[], choices=sorted({x for vs in VERDICTS.values() for x in vs}),
+                    help='with --judge-gaps: also judge again the candidates whose verdict in force is one of these (after a change to '
+                    'gap_tidy_instructions.md); the new verdict is added to gap-tidy/ and takes precedence over the earlier one')
     ap.add_argument('--judge-model', default=JUDGE_MODEL, help=f'model to judge candidate gaps with (default {JUDGE_MODEL})')
     ap.add_argument('--corpus', default=os.environ.get('RFC_CORPUS', os.path.expanduser('~/Data/RFCs')),
                     help='directory holding rfcNNNN.txt (default $RFC_CORPUS or ~/Data/RFCs)')
@@ -475,6 +526,7 @@ def main():
         check(out, old)
         if cands: sys.exit(1)
         return
+    if a.rejudge and not a.judge_gaps: sys.exit('tagger: --rejudge works only with --judge-gaps')
     if a.judge_gaps and (a.no_model or a.retag or a.all): sys.exit('tagger: --judge-gaps tags nothing and calls the model; use it without --no-model, --retag and --all')
 
     if not a.no_model and not a.judge_gaps:
@@ -516,7 +568,7 @@ def main():
     if a.recheck: print(f'tagger: quote notes changed for {recheck(store, a.corpus)} RFCs', flush=True)
     out = build(tax, rfcs, store)
     if not a.no_model:                                         # after tagging, or --judge-gaps: judge new candidate gaps
-        judge_gaps(tax, rfcs, store, out, a.judge_model, jobs=a.jobs); out = build(tax, rfcs, store)
+        judge_gaps(tax, rfcs, store, out, a.judge_model, jobs=a.jobs, again=a.rejudge); out = build(tax, rfcs, store)
     write(out)
     if not a.no_model and (left := unjudged(tax, rfcs, store, out)): print(unjudged_message(left), flush=True)
     carried = collections.Counter(t for v in out.values() for p in v['paths'] for t in p)

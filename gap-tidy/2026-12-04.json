@@ -145,9 +145,140 @@
     "RFC10039",
     "RFC10083"
    ]
+  },
+  {
+   "run": 2,
+   "produced_by": "tagger.py, automatically after tagging (or --judge-gaps): one request per candidate in a fresh context, through the claude program as for tagging",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "instructions": "gap_tidy_instructions.md",
+   "prompt_hash": "a66e22164793",
+   "cost": 0.2943,
+   "cases": 10,
+   "same": 3,
+   "different": 5,
+   "unclear": 2,
+   "rfcs": [
+    "RFC352",
+    "RFC365",
+    "RFC694",
+    "RFC707",
+    "RFC2130",
+    "RFC4060",
+    "RFC5348",
+    "RFC6545",
+    "RFC7555",
+    "RFC9482"
+   ]
+  },
+  {
+   "run": 3,
+   "produced_by": "tagger.py, automatically after tagging (or --judge-gaps): one request per candidate in a fresh context, through the claude program as for tagging",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "instructions": "gap_tidy_instructions.md",
+   "prompt_hash": "1b499cffcf19",
+   "cost": 0.6547,
+   "cases": 32,
+   "duplicate": 30,
+   "keep": 2,
+   "rfcs": [
+    "RFC2520",
+    "RFC2565",
+    "RFC2566",
+    "RFC2568",
+    "RFC3064",
+    "RFC4077",
+    "RFC4080",
+    "RFC4439",
+    "RFC5205",
+    "RFC5206",
+    "RFC5356",
+    "RFC7417",
+    "RFC7472",
+    "RFC7603",
+    "RFC7612",
+    "RFC8010",
+    "RFC8013",
+    "RFC8171",
+    "RFC8249",
+    "RFC8316",
+    "RFC8610",
+    "RFC8895",
+    "RFC8964",
+    "RFC9055",
+    "RFC9404",
+    "RFC9425",
+    "RFC9447",
+    "RFC9529",
+    "RFC9711",
+    "RFC9735",
+    "RFC9893",
+    "RFC9912"
+   ]
   }
  ],
  "verdicts": [
+  {
+   "rfc": "RFC352",
+   "gap_index": 0,
+   "gap": {
+    "name": "TIP (Terminal Interface Message Processor)",
+    "why": "The document is about ARPANET TIP sites. The taxonomy has no tag for TIP terminal-access hardware, so only the general ARPANET topic applies."
+   },
+   "matched_tags": [
+    "TIP"
+   ],
+   "class": "unassigned",
+   "verdict": "different",
+   "reason": "The gap names the 1972 ARPANET Terminal Interface Message Processor (terminal-access hardware), which is a different thing from the existing TIP tag (Transaction Internet Protocol); they only share the acronym.",
+   "run": 2
+  },
+  {
+   "rfc": "RFC365",
+   "gap_index": 0,
+   "gap": {
+    "name": "TIP (Terminal IMP)",
+    "why": "The document is about the ARPANET Terminal Interface Message Processor and its user commands. The taxonomy has no tag for it beyond the ARPANET topic."
+   },
+   "matched_tags": [
+    "TIP"
+   ],
+   "class": "unassigned",
+   "verdict": "different",
+   "reason": "The gap is about the 1972 ARPANET Terminal IMP (Terminal Interface Message Processor), a terminal-access host. The existing TIP tag is the Transaction Internet Protocol, a different thing that only shares the acronym.",
+   "run": 2
+  },
+  {
+   "rfc": "RFC694",
+   "gap_index": 0,
+   "gap": {
+    "name": "National Software Works / Distributed Programming System (PCP)",
+    "why": "A sizable section covers NSW protocols, but the taxonomy has no tag for it."
+   },
+   "matched_tags": [
+    "PCP"
+   ],
+   "class": "unassigned",
+   "verdict": "different",
+   "reason": "In this 1975 RFC, PCP is the Procedure Call Protocol of the National Software Works / Distributed Programming System, which is not the same thing as the existing tag's Port Control Protocol (a NAT port-mapping protocol from decades later).",
+   "run": 2
+  },
+  {
+   "rfc": "RFC707",
+   "gap_index": 0,
+   "gap": {
+    "name": "Distributed programming system / remote procedure call (PCP)",
+    "why": "The core subject is a general remote procedure call protocol and distributed programming framework. The taxonomy only has ONC RPC, which is a different, later protocol."
+   },
+   "matched_tags": [
+    "PCP"
+   ],
+   "class": "unassigned",
+   "verdict": "different",
+   "reason": "In this 1975 RFC, PCP is the Procedure Call Protocol, a remote procedure call and distributed programming framework, while the PCP tag is the modern Port Control Protocol under NAT, so they share only the acronym.",
+   "run": 2
+  },
   {
    "rfc": "RFC1459",
    "gap_index": 0,
@@ -158,6 +289,7 @@
    "matched_tags": [
     "IRC"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IRC (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -176,6 +308,7 @@
    "matched_tags": [
     "NFS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag NFS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -194,6 +327,7 @@
    "matched_tags": [
     "RMON"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag RMON (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -201,6 +335,21 @@
     "verdict": "duplicate",
     "reason": "Repeats the carried tag RMON as the acronym with its expansion; the gap names nothing beyond it."
    }
+  },
+  {
+   "rfc": "RFC2130",
+   "gap_index": 0,
+   "gap": {
+    "name": "workshop reports",
+    "why": "The taxonomy has this tag, but I excluded it from the tags above. Under the stated rules the document is arguably about it, so add it if genre tagging is wanted."
+   },
+   "matched_tags": [
+    "workshop reports"
+   ],
+   "class": "unassigned",
+   "verdict": "same",
+   "reason": "The gap is the tag's exact id, and the RFC is the report of an IAB-sponsored workshop, squarely within the tag's description; the tagger's rejection rests only on whether document-type tagging is wanted, which is the curators' decision, not a difference in subject.",
+   "run": 2
   },
   {
    "rfc": "RFC2520",
@@ -212,9 +361,25 @@
    "matched_tags": [
     "NHRP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The reason argues NHRP is misplaced under ATM although NHRP is not ATM-specific: placement input for curators.",
    "run": 1
+  },
+  {
+   "rfc": "RFC2520",
+   "gap_index": 0,
+   "gap": {
+    "name": "NHRP (NBMA Next Hop Resolution Protocol)",
+    "why": "The taxonomy has the tag NHRP only as a child of ATM, with the description 'NHRP (Next Hop Resolution Protocol) for NBMA networks'. The id is exactly 'NHRP', so I used it, but it sits under ATM even though this document is not about ATM."
+   },
+   "matched_tags": [
+    "NHRP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name repeats the carried tag NHRP with its expansion (\"Next Hop Resolution Protocol\" for NBMA, as in the tag description); the why's objection to its placement under ATM is a placement argument, not a new proposed subject.",
+   "run": 3
   },
   {
    "rfc": "RFC2565",
@@ -226,6 +391,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names a general printing topic tag as absent, a broader subject than IPP.",
    "run": 1,
@@ -233,6 +399,21 @@
     "verdict": "duplicate",
     "reason": "Repeats IPP: the gap is the tag's acronym with its expansion."
    }
+  },
+  {
+   "rfc": "RFC2565",
+   "gap_index": 0,
+   "gap": {
+    "name": "IPP (Internet Printing Protocol)",
+    "why": "The taxonomy has IPP in the applications section but the tag list I used is IPP, which exists as 'IPP'. No gap in the taxonomy, but there is no general printing topic tag; none is needed."
+   },
+   "matched_tags": [
+    "IPP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The gap name \"IPP (Internet Printing Protocol)\" is the carried tag IPP plus its spelled-out name, which also appears in the tag's description, so it doesn't propose any new subject.",
+   "run": 3
   },
   {
    "rfc": "RFC2566",
@@ -244,9 +425,25 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names printing-specific semantics (job and printer state) as an untagged narrower subject beyond IPP.",
    "run": 1
+  },
+  {
+   "rfc": "RFC2566",
+   "gap_index": 0,
+   "gap": {
+    "name": "Internet Printing Protocol (IPP)",
+    "why": "The taxonomy has an IPP tag under applications; it is used above. The document also defines printing-specific semantics, such as job and printer state, which have no separate tag."
+   },
+   "matched_tags": [
+    "IPP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Internet Printing Protocol (IPP)\" is just the carried IPP tag written out with its expansion; the printing semantics mentioned only in the why don't make the name propose anything new.",
+   "run": 3
   },
   {
    "rfc": "RFC2568",
@@ -258,6 +455,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why says the taxonomy has no printing tag, putting forward printing in general beyond IPP.",
    "run": 1,
@@ -265,6 +463,21 @@
     "verdict": "duplicate",
     "reason": "Repeats the carried tag IPP as its acronym/expansion; the gap names nothing beyond it."
    }
+  },
+  {
+   "rfc": "RFC2568",
+   "gap_index": 0,
+   "gap": {
+    "name": "Internet Printing Protocol (IPP)",
+    "why": "The taxonomy has no printing tag. The only printing-related tags are LPD and IPP, and I used IPP for this document, so I treated it as covered. Check that the taxonomy actually includes the IPP tag I used."
+   },
+   "matched_tags": [
+    "IPP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Internet Printing Protocol (IPP)\" is just the carried IPP tag written out with its acronym, and the broader printing subject the why mentions is not proposed by the name.",
+   "run": 3
   },
   {
    "rfc": "RFC2569",
@@ -276,6 +489,7 @@
    "matched_tags": [
     "LPD"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Repeats LPD; the IPP it says is missing is already carried by the same RFC, so the why is only id confusion.",
    "run": 1,
@@ -294,6 +508,7 @@
    "matched_tags": [
     "SPKI"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag SPKI (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -312,6 +527,7 @@
    "matched_tags": [
     "AgentX"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag AgentX (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -330,6 +546,7 @@
    "matched_tags": [
     "IRC"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IRC (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -348,6 +565,7 @@
    "matched_tags": [
     "IRC"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IRC (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -366,6 +584,7 @@
    "matched_tags": [
     "RMON"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag RMON (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -384,6 +603,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -402,6 +622,7 @@
    "matched_tags": [
     "MGCP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names Channel Associated Signaling (CAS) trunk signalling as an untagged subject beyond MGCP.",
    "run": 1,
@@ -409,6 +630,21 @@
     "verdict": "duplicate",
     "reason": "Repeats MGCP: the acronym with its expansion (CAS is mentioned only in the why, not the gap)."
    }
+  },
+  {
+   "rfc": "RFC3064",
+   "gap_index": 0,
+   "gap": {
+    "name": "MGCP (Media Gateway Control Protocol)",
+    "why": "The taxonomy lists MGCP only as a technology under PSTN interop, and I've used that. I'm not certain the id is exactly 'MGCP'; it appears in the taxonomy as 'MGCP' under PSTN interop. Channel Associated Signaling (CAS) trunk signalling itself has no dedicated tag."
+   },
+   "matched_tags": [
+    "MGCP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"MGCP (Media Gateway Control Protocol)\" is just the carried MGCP tag plus its expansion; CAS is mentioned only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC3149",
@@ -420,6 +656,7 @@
    "matched_tags": [
     "MGCP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag MGCP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -438,6 +675,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -456,6 +694,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -474,6 +713,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -492,6 +732,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -510,6 +751,7 @@
    "matched_tags": [
     "L2TP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag L2TP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -528,6 +770,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -546,6 +789,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -564,6 +808,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -582,6 +827,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -589,6 +835,21 @@
     "verdict": "duplicate",
     "reason": "Repeats IPP: the expansion with its acronym."
    }
+  },
+  {
+   "rfc": "RFC4060",
+   "gap_index": 0,
+   "gap": {
+    "name": "Distributed Speech Recognition (DSR)",
+    "why": "The document is about transporting DSR front-end features to a speech recognition server, and the taxonomy has no tag for DSR or speech recognition transport."
+   },
+   "matched_tags": [
+    "DSR"
+   ],
+   "class": "unassigned",
+   "verdict": "different",
+   "reason": "The gap is Distributed Speech Recognition, which means sending ETSI speech-recognition front-end features over RTP, while the existing DSR tag is Dynamic Source Routing, a MANET routing protocol, so only the acronym is shared.",
+   "run": 2
   },
   {
    "rfc": "RFC4077",
@@ -600,8 +861,39 @@
    "matched_tags": [
     "SigComp"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "Argues SigComp is wrongly placed and described as SIP-only, though it is not tied to SIP: curator input on placement/scope.",
+   "run": 1
+  },
+  {
+   "rfc": "RFC4077",
+   "gap_index": 0,
+   "gap": {
+    "name": "SigComp (Signaling Compression)",
+    "why": "The taxonomy lists SigComp only as a child of SIP, and SigComp is not tied to SIP exclusively. I used SigComp as the tag id, but it sits in the taxonomy under SIP in real-time communications, and header compression has no SigComp-specific tag outside that. This RFC would be best served by a SigComp tag or a compression-of-signalling tag."
+   },
+   "matched_tags": [
+    "SigComp"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"SigComp (Signaling Compression)\" is just the carried SigComp tag plus its expansion; the why's complaint about where the tag sits under SIP doesn't add a new subject to the name.",
+   "run": 3
+  },
+  {
+   "rfc": "RFC4080",
+   "gap_index": 0,
+   "gap": {
+    "name": "NSIS (Next Steps in Signaling)",
+    "why": "The taxonomy has an NSIS tag, so the primary subject fits it. The tag is nested under QoS, though, and the framework also covers middlebox and other non-QoS signaling."
+   },
+   "matched_tags": [
+    "NSIS"
+   ],
+   "class": "duplicate-check",
+   "verdict": "keep",
+   "reason": "Keeps curator input: the reason argues NSIS is misplaced under QoS since the framework also covers middlebox and other non-QoS signalling.",
    "run": 1
   },
   {
@@ -614,9 +906,10 @@
    "matched_tags": [
     "NSIS"
    ],
-   "verdict": "keep",
-   "reason": "Keeps curator input: the reason argues NSIS is misplaced under QoS since the framework also covers middlebox and other non-QoS signalling.",
-   "run": 1
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name repeats the carried NSIS tag as acronym plus expansion, identical to the tag's description; the concern about its placement under QoS appears only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC4081",
@@ -628,6 +921,7 @@
    "matched_tags": [
     "NSIS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag NSIS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -646,6 +940,7 @@
    "matched_tags": [
     "DCCP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag DCCP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -664,9 +959,25 @@
    "matched_tags": [
     "fibre channel"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "Names native Fibre Channel fabric management (FC-SW, FC-FS), whereas the 'fibre channel' tag is described as Fibre Channel over IP transports.",
    "run": 1
+  },
+  {
+   "rfc": "RFC4439",
+   "gap_index": 0,
+   "gap": {
+    "name": "Fibre Channel (native fabric, FC-SW, FC-FS)",
+    "why": "The taxonomy has Fibre Channel only as 'fibre channel' (over IP transports) under storage. Native FC switch fabric management, such as the other T11 MIBs in the series, has no tag of its own."
+   },
+   "matched_tags": [
+    "fibre channel"
+   ],
+   "class": "duplicate-check",
+   "verdict": "keep",
+   "reason": "The name's bracket adds subjects the 'fibre channel' tag doesn't cover: native fabric, FC-SW and FC-FS. The tag only covers Fibre Channel over IP transports, so the gap proposes native Fibre Channel switch fabric as a separate subject.",
+   "run": 3
   },
   {
    "rfc": "RFC4515",
@@ -678,6 +989,7 @@
    "matched_tags": [
     "LDAP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag LDAP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -696,6 +1008,7 @@
    "matched_tags": [
     "LDAP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag LDAP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -714,6 +1027,7 @@
    "matched_tags": [
     "ASN.1"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ASN.1 (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -732,6 +1046,7 @@
    "matched_tags": [
     "MSRP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag MSRP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -750,6 +1065,7 @@
    "matched_tags": [
     "ROHC"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Repeats ROHC; the why argues for a ROHC tag (which exists) and names no missing narrower subject.",
    "run": 1,
@@ -768,6 +1084,7 @@
    "matched_tags": [
     "SigComp"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag SigComp (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -786,6 +1103,7 @@
    "matched_tags": [
     "HIP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names the HIP rendezvous extension as a narrower subject with no tag.",
    "run": 1,
@@ -793,6 +1111,21 @@
     "verdict": "duplicate",
     "reason": "Repeats the carried tag HIP as its acronym/expansion; the gap names nothing beyond it."
    }
+  },
+  {
+   "rfc": "RFC5205",
+   "gap_index": 0,
+   "gap": {
+    "name": "Host Identity Protocol (HIP)",
+    "why": "The taxonomy has a HIP tag in the internet layer group, which I used. No tag exists for the HIP rendezvous extension specifically, but HIP is a close enough fit."
+   },
+   "matched_tags": [
+    "HIP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Host Identity Protocol (HIP)\" is just the carried HIP tag written out with its expansion; the HIP rendezvous extension appears only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC5206",
@@ -804,8 +1137,54 @@
    "matched_tags": [
     "HIP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why argues for a narrower subject, HIP mobility and multihoming extensions, with no child tag under HIP.",
+   "run": 1
+  },
+  {
+   "rfc": "RFC5206",
+   "gap_index": 0,
+   "gap": {
+    "name": "Host Identity Protocol (HIP)",
+    "why": "The taxonomy has a HIP tag, but this document's most specific subject is HIP mobility and multihoming extensions; no child tag exists for it."
+   },
+   "matched_tags": [
+    "HIP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Host Identity Protocol (HIP)\" is just the carried HIP tag with its expansion spelled out. The narrower HIP mobility and multihoming subject is raised only in the why, not in the name.",
+   "run": 3
+  },
+  {
+   "rfc": "RFC5348",
+   "gap_index": 0,
+   "gap": {
+    "name": "DCCP (Datagram Congestion Control Protocol)",
+    "why": "The taxonomy has a DCCP tag under transport, and it is related because CCID 3 and CCID 4 use TFRC. I chose not to tag it because the RFC is not about DCCP itself."
+   },
+   "matched_tags": [
+    "DCCP"
+   ],
+   "class": "unassigned",
+   "verdict": "unclear",
+   "reason": "The gap means the same DCCP as the existing tag, but the tagger chose not to use the tag for a reason that may be sound: the RFC defines the TFRC mechanism rather than DCCP itself. Its only DCCP connection is that it updates RFC 4342 (CCID 3), so whether it is about DCCP is left open.",
+   "run": 2
+  },
+  {
+   "rfc": "RFC5356",
+   "gap_index": 0,
+   "gap": {
+    "name": "Reliable Server Pooling (RSerPool)",
+    "why": "The taxonomy has an RSerPool tag only as a transport child (id 'RSerPool' under transport), and I tagged it by id. Per the instructions the id must appear in the taxonomy, and 'RSerPool' does appear. No gap in tag availability, but a server load-distribution policy topic has no dedicated tag."
+   },
+   "matched_tags": [
+    "RSerPool"
+   ],
+   "class": "duplicate-check",
+   "verdict": "keep",
+   "reason": "The reason names a further subject, server pool (load-distribution) policies, with no tag.",
    "run": 1
   },
   {
@@ -818,9 +1197,10 @@
    "matched_tags": [
     "RSerPool"
    ],
-   "verdict": "keep",
-   "reason": "The reason names a further subject, server pool (load-distribution) policies, with no tag.",
-   "run": 1
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Reliable Server Pooling (RSerPool)\" is just the carried RSerPool tag written out with its expansion. The pool-policy subject comes up only in the why, and the name itself doesn't propose it.",
+   "run": 3
   },
   {
    "rfc": "RFC5474",
@@ -832,6 +1212,7 @@
    "matched_tags": [
     "PSAMP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag PSAMP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -850,6 +1231,7 @@
    "matched_tags": [
     "PCN"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag PCN (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -868,6 +1250,7 @@
    "matched_tags": [
     "SDP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag SDP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -886,6 +1269,7 @@
    "matched_tags": [
     "language tags"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Repeats language tags; the matching it mentions is already in the tag description (Language tags and matching).",
    "run": 1,
@@ -904,6 +1288,7 @@
    "matched_tags": [
     "STUN"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag STUN (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -922,6 +1307,7 @@
    "matched_tags": [
     "ForCES"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ForCES (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -940,6 +1326,7 @@
    "matched_tags": [
     "ForCES"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ForCES (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -958,6 +1345,7 @@
    "matched_tags": [
     "ROHC"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ROHC (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -976,6 +1364,7 @@
    "matched_tags": [
     "IPFIX"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPFIX (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -983,6 +1372,21 @@
     "verdict": "duplicate",
     "reason": "Repeats the carried tag IPFIX as the acronym with its expansion; the gap names nothing beyond it."
    }
+  },
+  {
+   "rfc": "RFC6545",
+   "gap_index": 0,
+   "gap": {
+    "name": "IODEF (Incident Object Description Exchange Format)",
+    "why": "RID is an envelope and extension for IODEF documents, and IODEF-related RFCs would be browsed together, but the taxonomy has no IODEF tag."
+   },
+   "matched_tags": [
+    "IODEF"
+   ],
+   "class": "unassigned",
+   "verdict": "same",
+   "reason": "The gap names the existing IODEF tag word for word, with the same meaning. The tagger's own why says RID is an envelope and extension for IODEF documents, so the RFC does deal with IODEF. The rejection rested mainly on the mistaken belief that IODEF is not a taxonomy id.",
+   "run": 2
   },
   {
    "rfc": "RFC6712",
@@ -994,6 +1398,7 @@
    "matched_tags": [
     "CMP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag CMP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1012,6 +1417,7 @@
    "matched_tags": [
     "LISP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Repeats LISP; the mapping-distribution remark is conditional only on the LISP id being invalid.",
    "run": 1,
@@ -1030,6 +1436,7 @@
    "matched_tags": [
     "RPKI"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag RPKI (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1048,6 +1455,7 @@
    "matched_tags": [
     "ForCES"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ForCES (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1066,6 +1474,7 @@
    "matched_tags": [
     "ForCES"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ForCES (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1084,6 +1493,7 @@
    "matched_tags": [
     "RPL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag RPL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1102,6 +1512,7 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag TRILL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1120,6 +1531,7 @@
    "matched_tags": [
     "energy management"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag energy management (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1138,6 +1550,7 @@
    "matched_tags": [
     "STUN"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag STUN (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1156,6 +1569,7 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag TRILL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1174,6 +1588,7 @@
    "matched_tags": [
     "HIP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag HIP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1192,9 +1607,25 @@
    "matched_tags": [
     "PCN"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why notes PCN sits only under congestion control and not under QoS, which is placement input for curators.",
    "run": 1
+  },
+  {
+   "rfc": "RFC7417",
+   "gap_index": 0,
+   "gap": {
+    "name": "PCN (Pre-Congestion Notification)",
+    "why": "The taxonomy has a PCN tag only under congestion control. I used it above, but no id for PCN appears in the listed taxonomy under QoS. Confirm this matches the intended id."
+   },
+   "matched_tags": [
+    "PCN"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"PCN (Pre-Congestion Notification)\" is just the carried PCN tag plus its expansion, word for word the same as the tag's description, and the why's point about where the tag sits under QoS is a placement question, not a new subject.",
+   "run": 3
   },
   {
    "rfc": "RFC7440",
@@ -1206,6 +1637,7 @@
    "matched_tags": [
     "TFTP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag TFTP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1224,6 +1656,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names printing as a general topic with no tag, a broader subject than IPP.",
    "run": 1,
@@ -1231,6 +1664,21 @@
     "verdict": "duplicate",
     "reason": "Repeats the carried tag IPP as its acronym/expansion; the gap names nothing beyond it."
    }
+  },
+  {
+   "rfc": "RFC7472",
+   "gap_index": 0,
+   "gap": {
+    "name": "Internet Printing Protocol (IPP)",
+    "why": "The taxonomy has IPP under applications, with the id 'IPP'; no gap. However, printing as a general topic has no separate tag, which is fine since IPP covers it."
+   },
+   "matched_tags": [
+    "IPP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Internet Printing Protocol (IPP)\" is the carried tag IPP plus its spelled-out acronym and proposes nothing else; the general printing topic appears only in the why.",
+   "run": 3
   },
   {
    "rfc": "RFC7530",
@@ -1242,6 +1690,7 @@
    "matched_tags": [
     "NFS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag NFS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1260,12 +1709,47 @@
    "matched_tags": [
     "PAWS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag PAWS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
    "first_pass": {
     "verdict": "duplicate",
     "reason": "Repeats PAWS with a paraphrase of its expansion."
+   }
+  },
+  {
+   "rfc": "RFC7555",
+   "gap_index": 0,
+   "gap": {
+    "name": "LSP Ping / MPLS data plane failure detection (OAM)",
+    "why": "The taxonomy has no specific tag for MPLS LSP Ping, and the closest options are generic MPLS and OAM. Readers looking for LSP Ping documents would benefit from a dedicated tag."
+   },
+   "matched_tags": [
+    "OAM"
+   ],
+   "class": "unassigned",
+   "verdict": "unclear",
+   "reason": "The gap names LSP Ping / MPLS data-plane failure detection, a specific mechanism narrower than the generic OAM tag, which appears only in brackets, and the tagger deliberately rejected OAM in favour of MPLS.",
+   "run": 2
+  },
+  {
+   "rfc": "RFC7603",
+   "gap_index": 0,
+   "gap": {
+    "name": "Energy Management (EMAN)",
+    "why": "The taxonomy has an 'energy management' topic under network management with the id 'energy management', but I must use only ids from the taxonomy as written; the listed id is 'energy management' and is used here. No further gap, though smart grid and building automation standards are not represented."
+   },
+   "matched_tags": [
+    "energy management"
+   ],
+   "class": "duplicate-check",
+   "verdict": "keep",
+   "reason": "The why names smart grid and building automation standards as unrepresented, beyond energy management.",
+   "run": 1,
+   "first_pass": {
+    "verdict": "duplicate",
+    "reason": "Repeats 'energy management': the same subject with the EMAN working group's acronym."
    }
   },
   {
@@ -1278,12 +1762,28 @@
    "matched_tags": [
     "energy management"
    ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Energy Management (EMAN)\" is the carried tag 'energy management' plus its acronym, which is also the working group's name for the same subject. The smart grid and building automation standards come up only in the why, not in the name.",
+   "run": 3
+  },
+  {
+   "rfc": "RFC7612",
+   "gap_index": 0,
+   "gap": {
+    "name": "Internet Printing Protocol (IPP)",
+    "why": "The schema is derived from IPP attributes and published for the PWG IPP Everywhere project, but the taxonomy has no IPP or printing tag (LPD and IPP appear only as 'applications' children in the list, and I could not apply IPP as a valid id)."
+   },
+   "matched_tags": [
+    "IPP"
+   ],
+   "class": "duplicate-check",
    "verdict": "keep",
-   "reason": "The why names smart grid and building automation standards as unrepresented, beyond energy management.",
+   "reason": "The why says there is no printing tag and cites the PWG IPP Everywhere project, subjects beyond the IPP tag.",
    "run": 1,
    "first_pass": {
     "verdict": "duplicate",
-    "reason": "Repeats 'energy management': the same subject with the EMAN working group's acronym."
+    "reason": "Repeats IPP (carried) as its expansion."
    }
   },
   {
@@ -1296,13 +1796,10 @@
    "matched_tags": [
     "IPP"
    ],
-   "verdict": "keep",
-   "reason": "The why says there is no printing tag and cites the PWG IPP Everywhere project, subjects beyond the IPP tag.",
-   "run": 1,
-   "first_pass": {
-    "verdict": "duplicate",
-    "reason": "Repeats IPP (carried) as its expansion."
-   }
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Internet Printing Protocol (IPP)\" is just the carried tag IPP with its acronym expanded; the broader \"printing\" subject comes up only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC7643",
@@ -1314,6 +1811,7 @@
    "matched_tags": [
     "SCIM"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag SCIM (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1332,6 +1830,7 @@
    "matched_tags": [
     "ForCES"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ForCES (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1350,6 +1849,7 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag TRILL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1368,6 +1868,7 @@
    "matched_tags": [
     "RTSP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag RTSP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1386,6 +1887,7 @@
    "matched_tags": [
     "I2RS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag I2RS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1404,6 +1906,7 @@
    "matched_tags": [
     "NFS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag NFS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1422,6 +1925,7 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag TRILL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1440,9 +1944,25 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The reason points to a missing broader subject, printing in general.",
    "run": 1
+  },
+  {
+   "rfc": "RFC8010",
+   "gap_index": 0,
+   "gap": {
+    "name": "Internet Printing Protocol (IPP)",
+    "why": "The document is entirely about IPP, and the taxonomy has an IPP tag under applications, which I used; no gap beyond that. Printing as a general topic has no broader tag."
+   },
+   "matched_tags": [
+    "IPP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Internet Printing Protocol (IPP)\" is just the carried IPP tag with its acronym spelled out. The note about a broader printing topic appears only in the why, so the name itself proposes nothing new.",
+   "run": 3
   },
   {
    "rfc": "RFC8011",
@@ -1454,6 +1974,7 @@
    "matched_tags": [
     "IPP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1472,9 +1993,25 @@
    "matched_tags": [
     "ForCES"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why points to ForCES LFB models as a narrower subject with no sub-tag.",
    "run": 1
+  },
+  {
+   "rfc": "RFC8013",
+   "gap_index": 0,
+   "gap": {
+    "name": "ForCES (Forwarding and Control Element Separation)",
+    "why": "The taxonomy has a ForCES tag only as a child of routing and no sub-tag for ForCES LFB models. The ForCES tag was used here, but the id was not verified against the list as exact; it appears in the taxonomy as 'ForCES' under routing."
+   },
+   "matched_tags": [
+    "ForCES"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name is just the carried ForCES tag with its own expansion; the LFB-model sub-tag comes up only in the why, and the name doesn't propose it.",
+   "run": 3
   },
   {
    "rfc": "RFC8046",
@@ -1486,6 +2023,7 @@
    "matched_tags": [
     "HIP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag HIP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1504,6 +2042,7 @@
    "matched_tags": [
     "SAVI"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag SAVI (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1522,6 +2061,7 @@
    "matched_tags": [
     "LISP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag LISP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1540,6 +2080,7 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag TRILL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1558,9 +2099,25 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names TRILL directory assistance, ESADI and RBridge Channel as narrower subjects without finer-grained tags.",
    "run": 1
+  },
+  {
+   "rfc": "RFC8171",
+   "gap_index": 0,
+   "gap": {
+    "name": "TRILL (Transparent Interconnection of Lots of Links)",
+    "why": "The taxonomy has a TRILL tech entry at 'routing > TRILL' per the listing, but I used the id 'TRILL' as shown; if the intended id differs the document's primary subject is TRILL directory assistance, ESADI and RBridge Channel, which have no finer-grained tags."
+   },
+   "matched_tags": [
+    "TRILL"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name is just the carried tag TRILL followed by its expansion, Transparent Interconnection of Lots of Links. The narrower subjects (ESADI, RBridge Channel and directory assistance) appear only in the why, so they don't count.",
+   "run": 3
   },
   {
    "rfc": "RFC8183",
@@ -1572,6 +2129,7 @@
    "matched_tags": [
     "RPKI"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag RPKI (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1590,6 +2148,7 @@
    "matched_tags": [
     "ALTO"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Repeats ALTO; the cost-map/ECS remark is conditional only on the ALTO id being missing.",
    "run": 1,
@@ -1608,6 +2167,7 @@
    "matched_tags": [
     "I2RS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag I2RS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1626,6 +2186,7 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names IS-IS-specific MTU/link-state as lacking a tag, beyond TRILL.",
    "run": 1,
@@ -1633,6 +2194,21 @@
     "verdict": "duplicate",
     "reason": "Repeats TRILL: the acronym with its expansion."
    }
+  },
+  {
+   "rfc": "RFC8249",
+   "gap_index": 0,
+   "gap": {
+    "name": "TRILL (Transparent Interconnection of Lots of Links)",
+    "why": "The taxonomy has a TRILL tag only as a routing-subtree entry that I used with the id 'TRILL', but I could not confirm an exact id; the closest listed id is 'TRILL' under routing. Also no IS-IS-specific MTU/link-state tag exists beyond IS-IS."
+   },
+   "matched_tags": [
+    "TRILL"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"TRILL (Transparent Interconnection of Lots of Links)\" is just the carried TRILL tag together with its own expansion, and the IS-IS/MTU point appears only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC8316",
@@ -1644,9 +2220,25 @@
    "matched_tags": [
     "autonomic networking"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "Bracket lists ANIMA, Autonomic Service Agents and Autonomic Control Plane, components beyond the autonomic networking tag.",
    "run": 1
+  },
+  {
+   "rfc": "RFC8316",
+   "gap_index": 0,
+   "gap": {
+    "name": "Autonomic Networking (ANIMA, Autonomic Service Agents, Autonomic Control Plane)",
+    "why": "The taxonomy has autonomic networking as a topic under network management. The tag id appears to be 'autonomic networking' but the exact id should be confirmed against the taxonomy, which lists it as 'autonomic networking [topic]'. No other gap."
+   },
+   "matched_tags": [
+    "autonomic networking"
+   ],
+   "class": "duplicate-check",
+   "verdict": "keep",
+   "reason": "Besides ANIMA (just the working group's name), the brackets list Autonomic Service Agents and the Autonomic Control Plane, narrower parts of autonomic networking that the carried tag (whose only child is BRSKI) doesn't already name.",
+   "run": 3
   },
   {
    "rfc": "RFC8377",
@@ -1658,6 +2250,7 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag TRILL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1676,9 +2269,25 @@
    "matched_tags": [
     "CDDL"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why argues CDDL's placement only under CBOR is too narrow, since it is also a schema language for JSON.",
    "run": 1
+  },
+  {
+   "rfc": "RFC8610",
+   "gap_index": 0,
+   "gap": {
+    "name": "CDDL (Concise Data Definition Language)",
+    "why": "The taxonomy has CDDL only as a child of CBOR. I assumed it lives there; if it's not in the taxonomy as an id, it needs checking. The data-definition and schema-language aspect also matters for JSON users."
+   },
+   "matched_tags": [
+    "CDDL"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The gap's name just puts the carried CDDL tag next to its own expansion, which is also the tag's description. The JSON-schema point appears only in the why, so the name doesn't propose any subject beyond the tag.",
+   "run": 3
   },
   {
    "rfc": "RFC8621",
@@ -1690,6 +2299,7 @@
    "matched_tags": [
     "JMAP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag JMAP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1708,6 +2318,7 @@
    "matched_tags": [
     "ALTO"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ALTO (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1726,6 +2337,7 @@
    "matched_tags": [
     "ACME"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ACME (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1744,6 +2356,7 @@
    "matched_tags": [
     "AMT"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag AMT (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1762,6 +2375,7 @@
    "matched_tags": [
     "DOTS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag DOTS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1780,6 +2394,7 @@
    "matched_tags": [
     "BFCP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag BFCP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1798,6 +2413,7 @@
    "matched_tags": [
     "ALTO"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names Server-Sent Events as an untagged subject beyond ALTO.",
    "run": 1,
@@ -1805,6 +2421,21 @@
     "verdict": "duplicate",
     "reason": "Repeats ALTO: the acronym with its expansion (SSE is mentioned only in the why)."
    }
+  },
+  {
+   "rfc": "RFC8895",
+   "gap_index": 0,
+   "gap": {
+    "name": "ALTO (Application-Layer Traffic Optimization)",
+    "why": "The taxonomy has an ALTO tech tag listed under applications, and I used it. Nothing covers Server-Sent Events as a distinct subject, though that is the push mechanism the document specifies."
+   },
+   "matched_tags": [
+    "ALTO"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name repeats the carried ALTO tag with its acronym's expansion, and the SSE subject comes up only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC8964",
@@ -1816,9 +2447,25 @@
    "matched_tags": [
     "DetNet"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why suggests a narrower tag for DetNet data planes or PREOF.",
    "run": 1
+  },
+  {
+   "rfc": "RFC8964",
+   "gap_index": 0,
+   "gap": {
+    "name": "DetNet (Deterministic Networking)",
+    "why": "The taxonomy has DetNet as a tech under routing, but the data plane over MPLS is the document's central subject. I used the DetNet id, which exists, so this is a small gap. A narrower tag for DetNet data planes or PREOF (packet replication, elimination and ordering) would help readers."
+   },
+   "matched_tags": [
+    "DetNet"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"DetNet (Deterministic Networking)\" is just the carried DetNet tag written out with its expansion, and the narrower data-plane/PREOF subject comes up only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC8973",
@@ -1830,6 +2477,7 @@
    "matched_tags": [
     "DOTS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag DOTS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1848,6 +2496,7 @@
    "matched_tags": [
     "COSE"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag COSE (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1866,9 +2515,25 @@
    "matched_tags": [
     "DetNet"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The reason names a missing security subtopic, threat analysis of deterministic networks, beyond DetNet.",
    "run": 1
+  },
+  {
+   "rfc": "RFC9055",
+   "gap_index": 0,
+   "gap": {
+    "name": "DetNet (Deterministic Networking)",
+    "why": "The taxonomy has no DetNet tag outside routing; I used the id as listed, but the document's security-focused subject (threat analysis of deterministic networks) has no dedicated security-subtopic tag."
+   },
+   "matched_tags": [
+    "DetNet"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"DetNet (Deterministic Networking)\" is just the carried DetNet tag with its acronym expanded, and the security subtopic is raised only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC9066",
@@ -1880,6 +2545,7 @@
    "matched_tags": [
     "DOTS"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag DOTS (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1898,6 +2564,7 @@
    "matched_tags": [
     "SSH"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag SSH (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1916,6 +2583,7 @@
    "matched_tags": [
     "certificate transparency"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag certificate transparency (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1934,6 +2602,7 @@
    "matched_tags": [
     "IMAP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IMAP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1952,6 +2621,7 @@
    "matched_tags": [
     "BIER"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag BIER (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -1970,6 +2640,7 @@
    "matched_tags": [
     "LISP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Repeats LISP; the control plane/security remark is conditional only on the LISP tag being absent.",
    "run": 1,
@@ -1988,6 +2659,7 @@
    "matched_tags": [
     "remote attestation"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag remote attestation (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2006,8 +2678,39 @@
    "matched_tags": [
     "JMAP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "Keeps curator input: the reason argues the JMAP tag is scoped too narrowly (mail only) for a general blob extension.",
+   "run": 1
+  },
+  {
+   "rfc": "RFC9404",
+   "gap_index": 0,
+   "gap": {
+    "name": "JMAP (JSON Meta Application Protocol)",
+    "why": "The document is about a JMAP extension, but the taxonomy has no JMAP tag outside email. The only JMAP tag is the one under email, which is scoped to mail and related data. I used it for lack of a better fit, and it is only an approximate match for a general blob extension."
+   },
+   "matched_tags": [
+    "JMAP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name is just the carried JMAP tag with its acronym spelled out; the why's point that the tag shouldn't sit only under email is a placement argument, and the name itself doesn't propose any new subject.",
+   "run": 3
+  },
+  {
+   "rfc": "RFC9425",
+   "gap_index": 0,
+   "gap": {
+    "name": "JMAP (JSON Meta Application Protocol)",
+    "why": "The taxonomy has a JMAP tag only under email (JMAP: for mail and related data), but I wrote the id 'JMAP' without checking it exists. Looking again, the id is 'JMAP' under email, so it is valid, but it is scoped to mail and related data, whereas this RFC is a generic JMAP quota extension not specific to mail."
+   },
+   "matched_tags": [
+    "JMAP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "keep",
+   "reason": "The why argues the JMAP tag is described too narrowly (mail only) for a generic JMAP quota extension.",
    "run": 1
   },
   {
@@ -2020,8 +2723,24 @@
    "matched_tags": [
     "JMAP"
    ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name is just the carried tag JMAP with its expansion added, and it proposes no other subject; the point that the tag covers only mail comes up only in the why, so it doesn't count toward a keep.",
+   "run": 3
+  },
+  {
+   "rfc": "RFC9447",
+   "gap_index": 0,
+   "gap": {
+    "name": "ACME (Automated Certificate Management Environment)",
+    "why": "The taxonomy has an ACME tag under PKI, but this document's subject is an ACME challenge extension. Authority Token and TNAuthList profiles may warrant their own subtags."
+   },
+   "matched_tags": [
+    "ACME"
+   ],
+   "class": "duplicate-check",
    "verdict": "keep",
-   "reason": "The why argues the JMAP tag is described too narrowly (mail only) for a generic JMAP quota extension.",
+   "reason": "The reason names narrower subjects, the ACME Authority Token challenge and TNAuthList profiles.",
    "run": 1
   },
   {
@@ -2034,8 +2753,39 @@
    "matched_tags": [
     "ACME"
    ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"ACME (Automated Certificate Management Environment)\" is just the carried ACME tag written with its expansion; the Authority Token and TNAuthList subtags appear only in the why, not in the name.",
+   "run": 3
+  },
+  {
+   "rfc": "RFC9482",
+   "gap_index": 0,
+   "gap": {
+    "name": "CMP (Certificate Management Protocol)",
+    "why": "The document is about CMP transfer, but the taxonomy has no CMP tag under PKI. The CMP tag exists in the taxonomy under PKI, so this is a gap only in that the tag was not chosen here."
+   },
+   "matched_tags": [
+    "CMP"
+   ],
+   "class": "unassigned",
+   "verdict": "same",
+   "reason": "The gap names the Certificate Management Protocol, which is exactly the existing CMP tag (security > PKI > CMP), and the abstract shows the RFC is about carrying CMP over CoAP.",
+   "run": 2
+  },
+  {
+   "rfc": "RFC9529",
+   "gap_index": 0,
+   "gap": {
+    "name": "EDHOC (Ephemeral Diffie-Hellman Over COSE)",
+    "why": "The taxonomy has no EDHOC tag except under ACE/IoT, and I used an id not in the taxonomy; see note."
+   },
+   "matched_tags": [
+    "EDHOC"
+   ],
+   "class": "duplicate-check",
    "verdict": "keep",
-   "reason": "The reason names narrower subjects, the ACME Authority Token challenge and TNAuthList profiles.",
+   "reason": "The why objects that EDHOC exists only under IoT/ACE, which questions the tag's placement and is curator input.",
    "run": 1
   },
   {
@@ -2048,9 +2798,10 @@
    "matched_tags": [
     "EDHOC"
    ],
-   "verdict": "keep",
-   "reason": "The why objects that EDHOC exists only under IoT/ACE, which questions the tag's placement and is curator input.",
-   "run": 1
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name is the carried EDHOC tag followed by its expansion, so it proposes nothing new; the why's objection that the tag sits under IoT > ACE is about where the tag is placed, and the name doesn't propose a new subject.",
+   "run": 3
   },
   {
    "rfc": "RFC9551",
@@ -2062,6 +2813,7 @@
    "matched_tags": [
     "DetNet"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag DetNet (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2080,6 +2832,7 @@
    "matched_tags": [
     "ALTO"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Repeats ALTO; the why only hedges about placement without arguing it is wrong.",
    "run": 1,
@@ -2098,6 +2851,7 @@
    "matched_tags": [
     "ECN"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag ECN (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2116,6 +2870,7 @@
    "matched_tags": [
     "TRILL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag TRILL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2134,6 +2889,7 @@
    "matched_tags": [
     "EVPN"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag EVPN (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2152,6 +2908,7 @@
    "matched_tags": [
     "EVPN"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag EVPN (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2170,6 +2927,7 @@
    "matched_tags": [
     "CDDL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag CDDL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2188,6 +2946,7 @@
    "matched_tags": [
     "IPFIX"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag IPFIX (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2206,6 +2965,7 @@
    "matched_tags": [
     "remote attestation"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names CWT (not carried) as absent from the taxonomy, a different subject.",
    "run": 1,
@@ -2213,6 +2973,21 @@
     "verdict": "duplicate",
     "reason": "Repeats remote attestation under its working group name RATS."
    }
+  },
+  {
+   "rfc": "RFC9711",
+   "gap_index": 0,
+   "gap": {
+    "name": "Remote attestation (RATS)",
+    "why": "The document is about remote attestation procedures, evidence and attestation results. The taxonomy has a 'remote attestation' tag only under security, and I used it above; if it is not usable, no other tag fits. CWT/COSE tags are also absent from the taxonomy."
+   },
+   "matched_tags": [
+    "remote attestation"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name repeats the carried tag 'remote attestation', adding only RATS, the working group's acronym (Remote ATtestation procedureS) for exactly that subject.",
+   "run": 3
   },
   {
    "rfc": "RFC9726",
@@ -2224,6 +2999,7 @@
    "matched_tags": [
     "MUD"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag MUD (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2242,9 +3018,25 @@
    "matched_tags": [
     "LISP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why notes no narrower tag for LISP control-plane/LCAF encodings, a narrower subject.",
    "run": 1
+  },
+  {
+   "rfc": "RFC9735",
+   "gap_index": 0,
+   "gap": {
+    "name": "LISP (Locator/ID Separation Protocol)",
+    "why": "The taxonomy lists LISP under routing, but with the tag id `LISP` not in the tool's given constraint of tags I have verified... it is present as 'LISP' under routing, so this is the intended tag; no gap beyond that. A more specific tag for LISP control-plane/LCAF encodings does not exist."
+   },
+   "matched_tags": [
+    "LISP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"LISP (Locator/ID Separation Protocol)\" is just the carried LISP tag with its acronym spelled out, and it is word for word the tag's description; the LCAF/control-plane subject appears only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC9880",
@@ -2256,6 +3048,7 @@
    "matched_tags": [
     "SDF"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag SDF (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2274,9 +3067,25 @@
    "matched_tags": [
     "DLEP"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why argues the DLEP tag is described as link-quality exchange only and does not cover the protocol itself; curator input on the description.",
    "run": 1
+  },
+  {
+   "rfc": "RFC9893",
+   "gap_index": 0,
+   "gap": {
+    "name": "DLEP (Dynamic Link Exchange Protocol)",
+    "why": "The taxonomy has a DLEP tag only as a child of MANET, but the id I used above (\"DLEP\") is not in the taxonomy. DLEP appears only in the MANET subtree as a description for DLEP link-quality exchange, so there is no exact tag for the protocol itself."
+   },
+   "matched_tags": [
+    "DLEP"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name is the carried DLEP tag with its acronym spelled out (\"Dynamic Link Exchange Protocol\"), and the why's complaint about where the tag sits under MANET doesn't add anything new to the name.",
+   "run": 3
   },
   {
    "rfc": "RFC9894",
@@ -2288,6 +3097,7 @@
    "matched_tags": [
     "DLEP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag DLEP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2306,6 +3116,7 @@
    "matched_tags": [
     "DetNet"
    ],
+   "class": "duplicate-check",
    "verdict": "keep",
    "reason": "The why names wireless reliability as an untagged topic beyond DetNet.",
    "run": 1,
@@ -2313,6 +3124,21 @@
     "verdict": "duplicate",
     "reason": "Repeats DetNet: the expansion with its acronym (wireless reliability is mentioned only in the why)."
    }
+  },
+  {
+   "rfc": "RFC9912",
+   "gap_index": 0,
+   "gap": {
+    "name": "Deterministic Networking (DetNet)",
+    "why": "The taxonomy has DetNet as a tech under routing. The document is about DetNet extensions for wireless, reliability and availability, which is the tag chosen above, but no tag covers wireless reliability as a topic."
+   },
+   "matched_tags": [
+    "DetNet"
+   ],
+   "class": "duplicate-check",
+   "verdict": "duplicate",
+   "reason": "The name \"Deterministic Networking (DetNet)\" is just the carried DetNet tag written out with its expansion; the wireless-reliability subject comes up only in the why, not in the name.",
+   "run": 3
   },
   {
    "rfc": "RFC9914",
@@ -2324,6 +3150,7 @@
    "matched_tags": [
     "RPL"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag RPL (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2342,6 +3169,7 @@
    "matched_tags": [
     "OCSP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag OCSP (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2360,6 +3188,7 @@
    "matched_tags": [
     "LISP"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Repeats LISP; the mapping-systems remark is conditional only on the LISP id being wrong.",
    "run": 1,
@@ -2378,6 +3207,7 @@
    "matched_tags": [
     "SCIM"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag SCIM (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2396,6 +3226,7 @@
    "matched_tags": [
     "EVPN"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag EVPN (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
@@ -2414,6 +3245,7 @@
    "matched_tags": [
     "AMT"
    ],
+   "class": "duplicate-check",
    "verdict": "duplicate",
    "reason": "Gap repeats the carried tag AMT (name/expansion) and the why adds only doubt about the tag id or says there is no gap.",
    "run": 1,
