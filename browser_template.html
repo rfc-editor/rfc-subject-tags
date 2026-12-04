@@ -226,7 +226,9 @@ h1{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.018em;line-he
 
 main{padding:12px 0 12px}
 .panel[hidden]{display:none}
-.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
+/* two panes (Vocabulary, Suggestions): the list a little narrower than the selection, 5:6, but never under
+   510px, so the tree's deepest tag lines clip no more than they did at 1024 (below about 1190px the floor holds) */
+.split{display:grid;grid-template-columns:minmax(510px,5fr) minmax(0,6fr);gap:20px;align-items:stretch}
 /* Every card (both Vocabulary and both Suggestions columns included) is a flex column the height of the window below the site
    header. Everything above the body (lead note, notes, controls, legend, axis) is a fixed header; only the
    .cbody scrolls. */
