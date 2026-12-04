@@ -512,6 +512,23 @@ tr.rsn>td{padding-top:0;border-top:0}
 .track.live .band,.track.live .mk{fill:var(--accent)} .track.live .band{opacity:.22}
 .track.dormant .band,.track.dormant .mk{fill:var(--warn)} .track.dormant .band{opacity:.22}
 .track .mk.on{stroke:var(--ink);stroke-width:1.5px}
+/* period: two range inputs overlaid on one track; only their thumbs take the pointer, the fill marks the years between */
+.yrange{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:100%;font-size:12px;color:var(--ink-2)}
+.yrange .yr-lab{white-space:nowrap}
+.yrange output{font-family:var(--ff-mono);font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:9.5ch}
+.yr-track{position:relative;width:220px;height:22px;flex:0 1 220px;min-width:120px}
+.yr-track::before,.yr-fill{content:"";position:absolute;top:9px;height:4px;border-radius:2px}
+.yr-track::before{left:0;right:0;background:var(--bar-soft)}
+.yr-fill{background:var(--accent)}
+.yr-track input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.yr-track input:focus{outline:none}
+.yr-track input::-webkit-slider-runnable-track{background:none;border:0;height:22px}
+.yr-track input::-moz-range-track{background:none;border:0}
+.yr-track input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;cursor:pointer;width:14px;height:14px;margin-top:4px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);box-sizing:border-box}
+.yr-track input::-moz-range-thumb{pointer-events:auto;cursor:pointer;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);box-sizing:border-box}
+.yr-track input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:2px}
+.yr-track input:focus-visible::-moz-range-thumb{outline:2px solid var(--accent);outline-offset:2px}
+.yr-track input.top{z-index:1}
 .life em{font-family:var(--ff-mono);font-style:normal;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--ink-3);text-align:right;white-space:nowrap}
 .axis{position:sticky;top:0;z-index:1;background:var(--surface);display:grid;grid-template-columns:250px minmax(0,1fr) 72px;gap:12px;padding:6px 16px 8px;font-family:var(--ff-mono);font-size:10.5px;color:var(--ink-3);min-width:620px;box-sizing:border-box;border-bottom:1px solid var(--rule-2)}
 .axis .ticks{position:relative;height:1.3em}
@@ -656,6 +673,14 @@ footer code{font-size:12px}
             <button data-lifekind="all" aria-pressed="true">Both</button>
             <button data-lifekind="technology" aria-pressed="false">Technology</button>
             <button data-lifekind="topic" aria-pressed="false">Topic</button>
+          </div>
+          <div class="yrange" role="group" aria-labelledby="lifeYrLab">
+            <span class="yr-lab" id="lifeYrLab">Period</span>
+            <span class="yr-track"><span class="yr-fill" id="lifeYrFill"></span>
+              <input type="range" id="lifeFrom" step="1" aria-label="First year shown">
+              <input type="range" id="lifeTo" step="1" aria-label="Last year shown"></span>
+            <output id="lifeYrOut" for="lifeFrom lifeTo" aria-live="off"></output>
+            <button type="button" class="clearbtn" id="lifeYrReset" hidden>Full range</button>
           </div>
           <span class="count" id="lifeCount"></span>
         </div>
@@ -1346,20 +1371,23 @@ document.getElementById('panel-corpus').addEventListener('click',function(e){var
 
 /* lifespan */
 var Y0=D.yearMin,Y1=D.yearMax,lifeMode='all',lifeKind='all';
+/* the period shown, whole years lifeA to the end of lifeB; the full range of the data by default. Like the other
+   Lifespan controls it is not kept in the URL or storage: the page keeps no tab state there. */
+var lifeA=Y0,lifeB=Y1;
 /* dormant: no RFC in the ten years to the latest RFC year in the data (not the viewer's clock): last use before DORMANT_BEFORE */
 var DORMANT_YEARS=10,DORMANT_BEFORE=D.yearMax-DORMANT_YEARS;
 function lifeClass(t){return t.rate>0?'live':(t.last<DORMANT_BEFORE?'dormant':'');}
-/* Time axis: Y0 to the end of Y1. An RFC sits at the middle of its month of publication (regen.py: D.months, one
+/* Time axis: lifeA to the end of lifeB (the selected period, Y0 to Y1 at full range). An RFC sits at the middle of its month of publication (regen.py: D.months, one
    character per row, 0 when unknown), or of its year when the month is unknown. A tag carries the RFCs in member[]:
    its own and its descendants', as the counts and first/last years do. */
 var MSTR=D.months||'',SPAN=Y1+1-Y0,MNAME=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var rowPos={};ROWS.forEach(function(r,i){rowPos[r[0]]=i;});
 function rMonth(r){var c=MSTR.charAt(rowPos[r[0]]);return c?parseInt(c,16)||0:0;}
-function rFrac(r){var m=rMonth(r);return (r[1]-Y0+(m?(m-.5)/12:.5))/SPAN;}
+function rPos(r){var m=rMonth(r);return r[1]+(m?(m-.5)/12:.5);}   // in years: 1997.5 is mid-1997
 function rDate(r){var m=rMonth(r);return (m?MNAME[m]+' ':'')+r[1];}
-var lifeX={};   // tag id -> its RFCs, [[fraction, row], ...] by date
+var lifeX={};   // tag id -> its RFCs, [[position in years, row], ...] by date
 function lifeRfcs(t){
-  if(!lifeX[t.id])lifeX[t.id]=member[t.id].filter(function(r){return r[1];}).map(function(r){return [rFrac(r),r];}).sort(function(a,b){return a[0]-b[0]||a[1][0]-b[1][0];});
+  if(!lifeX[t.id])lifeX[t.id]=member[t.id].filter(function(r){return r[1];}).map(function(r){return [rPos(r),r];}).sort(function(a,b){return a[0]-b[0]||a[1][0]-b[1][0];});
   return lifeX[t.id];
 }
 /* Marks: the track is cut into bins LBIN pixels wide; the RFCs falling in one bin make one mark. A mark's height
@@ -1368,14 +1396,20 @@ function lifeRfcs(t){
 var LBIN=3,LH=16,lifeW=0,lifeRows=[];
 function markH(c){return LH*(.4+.6*Math.min(1,Math.log(c)/Math.log(16)));}
 function lifeTrackWidth(){return Math.max(60,document.getElementById('lifeTicks').clientWidth);}   // the axis shares the tracks' column
+/* only the RFCs inside the period, placed across it; the band runs on to the edge on a side where the tag has RFCs
+   outside the period, so a narrowed view shows the tag carrying on */
 function lifeRow(t,W){
-  var L=lifeRfcs(t),nb=Math.max(1,Math.floor(W/LBIN)),bw=W/nb,bins=[],cur=null;
+  var A=lifeRfcs(t),L=[],pre=false,post=false;
+  A.forEach(function(e){if(e[0]<lifeA)pre=true;else if(e[0]>=lifeB+1)post=true;else L.push([(e[0]-lifeA)/SPAN,e[1]]);});
+  var nb=Math.max(1,Math.floor(W/LBIN)),bw=W/nb,bins=[],cur=null;
   L.forEach(function(e){var b=Math.min(nb-1,Math.floor(e[0]*nb));if(!cur||cur.b!==b){cur={b:b,rows:[]};bins.push(cur);}cur.rows.push(e[1]);});
   var mw=Math.max(2,bw-.75),x0=L.length?L[0][0]*W:0,x1=L.length?L[L.length-1][0]*W:0;
-  var s='<rect class="band" x="'+Math.max(0,Math.min(x0,W-mw)-mw/2).toFixed(1)+'" y="0" width="'+Math.max(mw,x1-x0+mw).toFixed(1)+'" height="'+LH+'"/>';
+  var bx0=pre?0:Math.max(0,Math.min(x0,W-mw)-mw/2),bx1=post?W:Math.max(bx0+mw,Math.min(W,x1+mw/2));
+  var s='<rect class="band" x="'+bx0.toFixed(1)+'" y="0" width="'+(bx1-bx0).toFixed(1)+'" height="'+LH+'"/>';
   bins.forEach(function(g,k){var h=markH(g.rows.length);g.x=g.b*bw+bw/2;
     s+='<rect class="mk" data-b="'+k+'" x="'+(g.b*bw).toFixed(1)+'" y="'+(LH-h).toFixed(1)+'" width="'+mw.toFixed(1)+'" height="'+h.toFixed(1)+'"/>';});
-  return {t:t,bins:bins,svg:'<svg viewBox="0 0 '+W+' '+LH+'" preserveAspectRatio="none" aria-hidden="true">'+s+'</svg>',n:L.length};
+  return {t:t,bins:bins,svg:'<svg viewBox="0 0 '+W+' '+LH+'" preserveAspectRatio="none" aria-hidden="true">'+s+'</svg>',n:L.length,
+    from:L.length?L[0][1][1]:0,to:L.length?L[L.length-1][1][1]:0};
 }
 function drawLife(){
   lifeClose();
@@ -1383,19 +1417,23 @@ function drawLife(){
   var list=TAGS.filter(function(t){return t.first;}).filter(function(t){
     return (lifeMode==='all'||lifeClass(t)===lifeMode)&&(lifeKind==='all'||t.kind===lifeKind);})
     .sort(function(a,b){return (b.last-a.last)||(b.total-a.total);});
-  document.getElementById('lifeCount').textContent=list.length+' of '+TAGS.length+' tags';
   var W=lifeW=lifeTrackWidth();
-  /* first and last year at the ends, decades between, every other decade when narrow; none closer than LGAP pixels to another */
-  var LGAP=36,step=W/SPAN*10<LGAP+6?20:10,px=function(y){return (y-Y0)/SPAN*W;},ticks=[];
-  for(var o=0;o<step;o+=10){var tk=[];   // with every other decade, whichever set fits more between the ends
-    for(var y=Math.ceil((Y0-o)/step)*step+o;y<=Y1;y+=step)if(px(y)-LGAP/2>=LGAP&&px(y)+LGAP/2<=W-LGAP)tk.push(y);
+  /* the period's first and last year at the ends; between them the smallest of 1, 2, 5 or 10 years that leaves LSEP
+     pixels between ticks, else decades if they fit, else every other decade (so the full range keeps its decades);
+     none closer than LGAP pixels to another */
+  var LGAP=36,LSEP=90,step=W/SPAN*10<LGAP+6?20:10,px=function(y){return (y-lifeA)/SPAN*W;},ticks=[];
+  [1,2,5].some(function(s){if(W/SPAN*s>=LSEP){step=s;return true;}return false;});
+  for(var o=0;o<step;o+=(step===20?10:step)){var tk=[];   // with every other decade, whichever set fits more between the ends
+    for(var y=Math.ceil((lifeA-o)/step)*step+o;y<lifeB;y+=step)if(y>lifeA&&px(y)-LGAP/2>=LGAP&&px(y)+LGAP/2<=W-LGAP)tk.push(y);
     if(tk.length>ticks.length)ticks=tk;}
-  document.getElementById('lifeTicks').innerHTML='<span class="t0">'+Y0+'</span>'+ticks.map(function(y){return '<span style="left:'+(px(y)/W*100).toFixed(2)+'%">'+y+'</span>';}).join('')+
-    '<span class="t1">'+Y1+'</span>';
-  lifeRows=list.map(function(t){return lifeRow(t,W);});
+  document.getElementById('lifeTicks').innerHTML='<span class="t0">'+lifeA+'</span>'+ticks.map(function(y){return '<span style="left:'+(px(y)/W*100).toFixed(2)+'%">'+y+'</span>';}).join('')+
+    (lifeB>lifeA?'<span class="t1">'+lifeB+'</span>':'');
+  /* a tag with no RFC in the period is left out, as a tag with no RFC at all always is */
+  lifeRows=list.map(function(t){return lifeRow(t,W);}).filter(function(o){return o.n>0;});
+  document.getElementById('lifeCount').textContent=lifeRows.length+' of '+TAGS.length+' tags';
   document.getElementById('lifeList').innerHTML=lifeRows.map(function(o,i){var t=o.t;
     return '<li><span class="tid">'+pill(t)+'</span>'+
-      '<span class="track '+lifeClass(t)+'" tabindex="0" role="group" data-i="'+i+'" aria-label="'+esc(t.id)+': '+o.n+' RFC'+(o.n===1?'':'s')+', '+t.first+' to '+t.last+'">'+o.svg+'</span>'+
+      '<span class="track '+lifeClass(t)+'" tabindex="0" role="group" data-i="'+i+'" aria-label="'+esc(t.id)+': '+o.n+' RFC'+(o.n===1?'':'s')+(lifeFull()?', '+t.first+' to '+t.last:' in '+lifeRange()+', '+o.from+' to '+o.to+' (all RFCs: '+t.first+' to '+t.last+')')+'">'+o.svg+'</span>'+
       '<em>'+t.first+'&ndash;'+t.last+'</em></li>';}).join('');
 }
 document.querySelectorAll('[data-life]').forEach(function(b){b.addEventListener('click',function(){
@@ -1404,6 +1442,31 @@ document.querySelectorAll('[data-life]').forEach(function(b){b.addEventListener(
 document.querySelectorAll('[data-lifekind]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('[data-lifekind]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
   lifeKind=b.dataset.lifekind;drawLife();});});
+/* the period: two range inputs share one track; neither handle passes the other, and the view redraws as they move */
+var lifeFrom=document.getElementById('lifeFrom'),lifeTo=document.getElementById('lifeTo'),lifeRaf=0;
+function lifeFull(){return lifeA===Y0&&lifeB===Y1;}
+function lifeRange(){return lifeA===lifeB?String(lifeA):lifeA+'\u2013'+lifeB;}
+[lifeFrom,lifeTo].forEach(function(i){i.min=Y0;i.max=Y1;});
+function lifeSync(){
+  lifeFrom.value=lifeA;lifeTo.value=lifeB;SPAN=lifeB+1-lifeA;
+  lifeFrom.setAttribute('aria-valuetext','from '+lifeA);lifeTo.setAttribute('aria-valuetext','to '+lifeB);
+  var f=function(y){return Y1>Y0?(y-Y0)/(Y1-Y0):0;},fill=document.getElementById('lifeYrFill');
+  /* the thumbs are 14px wide and travel 7px in from each end */
+  fill.style.left='calc('+(f(lifeA)*100).toFixed(3)+'% + '+(7-14*f(lifeA)).toFixed(2)+'px)';
+  fill.style.right='calc('+((1-f(lifeB))*100).toFixed(3)+'% + '+(7-14*(1-f(lifeB))).toFixed(2)+'px)';
+  lifeFrom.classList.toggle('top',lifeA>Y0+(Y1-Y0)/2);   // both at the far end: the first-year handle must still be reachable
+  document.getElementById('lifeYrOut').textContent=lifeRange();
+  document.getElementById('yearMin').textContent=lifeA;document.getElementById('yearMax').textContent=lifeB;
+  document.getElementById('lifeYrReset').hidden=lifeFull();
+}
+function lifeSet(a,b){
+  lifeA=a;lifeB=b;lifeSync();
+  if(!lifeRaf)lifeRaf=requestAnimationFrame(function(){lifeRaf=0;drawLife();});
+}
+lifeFrom.addEventListener('input',function(){var a=Math.min(+lifeFrom.value,lifeB);lifeFrom.value=a;lifeSet(a,lifeB);});
+lifeTo.addEventListener('input',function(){var b=Math.max(+lifeTo.value,lifeA);lifeTo.value=b;lifeSet(lifeA,b);});
+document.getElementById('lifeYrReset').addEventListener('click',function(){lifeSet(Y0,Y1);lifeFrom.focus();});
+lifeSync();
 var lifeRz=null;
 window.addEventListener('resize',function(){clearTimeout(lifeRz);lifeRz=setTimeout(function(){
   if(!document.getElementById('panel-life').hidden&&lifeTrackWidth()!==lifeW)drawLife();},150);});
