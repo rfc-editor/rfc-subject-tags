@@ -1585,7 +1585,7 @@ document.getElementById('panel-log').addEventListener('click',function(e){
   var b=e.target.closest('[data-goto]');if(b)jumpTo([b.dataset.goto],false);});
 /* suggestions: the model's gaps (regen.py, from rfc-tags.json). The index lists every suggested name with its RFC
    count, like the Vocabulary List view; the Selection pane shows one suggestion's block: its RFCs and reasons. */
-var SUGG=D.suggestions||[],suggOpen={},SUGG_FEW=5,suggSel=-1,suggQ='',suggCol='n',suggDir=-1,suggDrawn=false;
+var SUGG=D.suggestions||[],suggSel=-1,suggQ='',suggCol='n',suggDir=-1,suggDrawn=false;
 function plural(n,w){return n.toLocaleString()+' '+w+(n===1?'':'s');}
 var SINFO=SUGG.map(function(s,i){
   var rf={},mk=false;s[1].forEach(function(e){rf[e[0]]=1;if(e[3])mk=true;});
@@ -1649,12 +1649,12 @@ function drawSuggList(){
 function drawSuggDetail(){
   var el=document.getElementById('suggBody'),i=suggSel;
   if(i<0||!SUGG[i]){el.innerHTML='<p class="detail-empty">No suggestion selected.</p>';return;}
-  var s=SUGG[i],names=s[0],E=s[1],n=SINFO[i].n,all=suggOpen[i]||E.length<=SUGG_FEW+1,list=all?E:E.slice(0,SUGG_FEW);
+  var s=SUGG[i],names=s[0],E=s[1],n=SINFO[i].n;
   /* the existing tags the suggestion may be, from its entries' marks */
   var mk={};E.forEach(function(e){if(e[3])e[3][0].forEach(function(t){mk[t]=1;});});
   var marks=Object.keys(mk).length?'<span class="lab"><span class="smark">may be existing tag</span></span><span class="tagchips">'+
     Object.keys(mk).map(function(t){return pill(TAGS[t],{button:true,attr:'data-goto="'+esc(TAGS[t].id)+'"'});}).join('')+'</span>':'';
-  var rows=list.map(function(e){
+  var rows=E.map(function(e){
     var r=byNum[e[0]],m=e[3],mt=m?m[0].map(function(t){return pill(TAGS[t],{button:true,attr:'data-goto="'+esc(TAGS[t].id)+'"'});}).join(''):'';
     var mark=!m?'':'<li><span class="smark">may be existing tag</span>The name may mean the existing tag <span class="tagchips">'+mt+'</span>, which this RFC does not carry.'+
       (m[1]?'<span class="rhand"><b>Tidy step:</b> '+esc(m[1])+'</span>':'')+'</li>';
@@ -1668,8 +1668,7 @@ function drawSuggDetail(){
     ((marks||names.length>1)?'<div class="axes">'+marks+
       (names.length>1?'<span class="lab">also named</span><span class="tagchips">'+names.slice(1).map(function(x){return '<span class="pill">'+esc(x)+'</span>';}).join('')+'</span>':'')+
     '</div>':'')+
-    '<div class="rfcs"><table><thead><tr><th>RFC</th><th class="ycol">Year</th><th>Title</th><th>Current tags</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    (all?'':'<button class="more" data-suggall="'+i+'">Show all '+E.length+'</button>')+'</div></section>';
+    '<div class="rfcs"><table><thead><tr><th>RFC</th><th class="ycol">Year</th><th>Title</th><th>Current tags</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
 }
 function drawSugg(){if(!suggDrawn){suggDrawn=true;drawSuggList();}drawSuggDetail();}
 function suggToggle(i){
@@ -1687,7 +1686,6 @@ suggHeadEl.addEventListener('click',function(e){
 });
 document.getElementById('suggBody').addEventListener('click',function(e){
   if(e.target.closest('[data-sclear]')){suggToggle(suggSel);return;}
-  var m=e.target.closest('[data-suggall]');if(m){suggOpen[m.dataset.suggall]=1;drawSuggDetail();return;}
   var a=e.target.closest('[data-rfcgo]');if(a){e.preventDefault();openRfc(a.dataset.rfcgo);return;}
   var b=e.target.closest('[data-goto]');if(b)jumpTo([b.dataset.goto],false);});
 document.querySelectorAll('.rsnToggle').forEach(function(cb){cb.checked=RSN;cb.addEventListener('change',function(){
