@@ -227,10 +227,10 @@ h1{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.018em;line-he
 main{padding:12px 0 12px}
 .panel[hidden]{display:none}
 .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
-/* Every card (both Vocabulary columns included) is a flex column the height of the window below the site
+/* Every card (both Vocabulary and both Suggestions columns included) is a flex column the height of the window below the site
    header. Everything above the body (lead note, notes, controls, legend, axis) is a fixed header; only the
    .cbody scrolls. */
-.panel>.card,#panel-vocab .split>.card{height:calc(100vh - var(--chrome-h,110px) - var(--footer-h,40px) - 24px);display:flex;flex-direction:column;overflow:hidden}
+.panel>.card,#panel-vocab .split>.card,#panel-sugg .split>.card{height:calc(100vh - var(--chrome-h,110px) - var(--footer-h,40px) - 24px);display:flex;flex-direction:column;overflow:hidden}
 .card>*{flex:none}
 .card>.cbody{flex:1 1 auto;min-height:0;overflow-y:auto}
 /* Every card: the heading runs in at the start of the first note (.lead), with the fold icon floated top
@@ -261,6 +261,14 @@ button.rev:hover{text-decoration:underline;text-underline-offset:2px;box-shadow:
 tr.flash td{background:var(--accent-soft)!important;transition:background .6s}
 .why{font-size:12px;color:var(--ink-2);font-family:var(--ff-serif)}.why li{margin:2px 0}.why ul{margin:0;padding-left:16px}
 /* a suggestion that may be an existing tag the RFC does not carry */
+/* the Suggestions index: a suggested name is plain text, not a tag pill; its mark sits after it */
+.sname{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:500;color:var(--ink)}
+.tname .smark{flex:none;margin:0 0 0 8px}
+#suggBody .logrev h3{display:flex;align-items:center;gap:8px}
+/* the counts share the search box's line, wrapping within themselves in a narrow column; on a phone, a line of their own */
+#panel-sugg .controls{flex-wrap:nowrap}
+#suggCount{flex:0 1 auto;min-width:0;text-align:right}
+@media (max-width:600px){#panel-sugg .controls{flex-wrap:wrap}#suggCount{flex-basis:100%}}
 .smark{display:inline-block;font-family:var(--ff-ui);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:9px;margin-right:6px;white-space:nowrap;vertical-align:1px;background:var(--warn-soft);color:var(--warn)}
 .rsnlist .tagchips{display:inline-flex;vertical-align:middle;margin:0 2px}
 /* a review note for an existing tag suggested but not assigned: the parts of the note on their own lines */
@@ -282,8 +290,8 @@ tr.flash td{background:var(--accent-soft)!important;transition:background .6s}
    and controls (at 375px they fill it). Here the card grows instead of clipping: it is at least the window
    high, as on desktop, and the list (.cbody) always keeps min(60vh, 480px), so the page scrolls to it. */
 @media (max-width:980px){
-  #panel-vocab .split>.card{height:auto;min-height:calc(100vh - var(--chrome-h,110px) - var(--footer-h,40px) - 24px)}
-  #panel-vocab .split>.card>.cbody{flex:1 1 0;min-height:min(60vh,480px)}
+  #panel-vocab .split>.card,#panel-sugg .split>.card{height:auto;min-height:calc(100vh - var(--chrome-h,110px) - var(--footer-h,40px) - 24px)}
+  #panel-vocab .split>.card>.cbody,#panel-sugg .split>.card>.cbody{flex:1 1 0;min-height:min(60vh,480px)}
 }
 .card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
 .lead>h2{display:inline;font-family:var(--ff-ui);margin-right:.5em;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
@@ -767,18 +775,35 @@ footer code{font-size:12px}
     </section>
 
     <section class="panel" id="panel-sugg" role="tabpanel" aria-labelledby="tab-sugg" hidden>
-      <div class="card">
-        <div class="card-note lead"><h2>Tags the tagger suggested</h2> <span class="note-text">Subjects the model found
-          an RFC to be about but no tag to fit, named as the model named them, with its reason, most RFCs first. Names
-          that differ only in case or spacing count as one suggestion. The list is of suggested tags that do not exist:
-          a suggestion that the tagger&rsquo;s tidy step found to be an existing tag the RFC was not given is on the
-          Review tab instead, under Existing tag suggested, and one whose name only repeats a tag the RFC carries is
-          not listed. A suggestion that may be an existing tag the RFC does not carry is marked
-          <span class="smark">may be existing tag</span>, with that tag.
-          A suggestion is the model&rsquo;s alone: a tag joins the taxonomy only when a person adds it to
-          <code>taxonomy.yaml</code>, and existing RFCs gain it only through a recorded review.</span></div>
-        <div class="controls"><span class="count" id="suggCount"></span></div>
-        <div class="cbody"><div id="suggBody"></div><button class="more" id="suggMore" hidden></button></div>
+      <div class="split">
+        <div class="card">
+          <div class="card-note lead"><h2>Tags the tagger suggested</h2> <span class="note-text">Subjects the model found
+            an RFC to be about but no tag to fit. Names that differ only in case or spacing count as one
+            suggestion.</span></div>
+          <div class="controls">
+            <input type="search" id="suggSearch" placeholder="Search names and reasons &mdash; ipp, tsch&hellip;" aria-label="Search suggested names and the model&rsquo;s reasons">
+            <span class="count" id="suggCount"></span>
+          </div>
+          <div class="cbody">
+            <div class="listhead" id="suggHead">
+              <button data-scol="name">Suggested tag</button>
+              <button data-scol="n">RFC Count</button>
+            </div>
+            <ol class="taglist" id="suggList"></ol>
+          </div>
+        </div>
+
+        <div class="card" id="suggDetail">
+          <div class="card-note lead"><h2>Selection</h2> <span class="note-text">The selected suggestion, named as the
+            model named it, and the RFCs it was suggested for, with their current tags and the model&rsquo;s reason. The list is of suggested tags that do not exist:
+            a suggestion that the tagger&rsquo;s tidy step found to be an existing tag the RFC was not given is on the
+            Review tab instead, under Existing tag suggested, and one whose name only repeats a tag the RFC carries is
+            not listed. A suggestion that may be an existing tag the RFC does not carry is marked
+            <span class="smark">may be existing tag</span>, with that tag.
+            A suggestion is the model&rsquo;s alone: a tag joins the taxonomy only when a person adds it to
+            <code>taxonomy.yaml</code>, and existing RFCs gain it only through a recorded review.</span></div>
+          <div id="suggBody" class="cbody"><p class="detail-empty">No suggestion selected.</p></div>
+        </div>
       </div>
     </section>
 
@@ -1558,43 +1583,111 @@ function drawLog(){
 document.getElementById('panel-log').addEventListener('click',function(e){
   var a=e.target.closest('[data-rfcgo]');if(a){e.preventDefault();openRfc(a.dataset.rfcgo);return;}
   var b=e.target.closest('[data-goto]');if(b)jumpTo([b.dataset.goto],false);});
-/* suggestions: the model's gaps, one block per suggested tag (regen.py, from rfc-tags.json) */
-var SUGG=D.suggestions||[],suggShown=100,suggOpen={},SUGG_FEW=5;
+/* suggestions: the model's gaps (regen.py, from rfc-tags.json). The index lists every suggested name with its RFC
+   count, like the Vocabulary List view; the Selection pane shows one suggestion's block: its RFCs and reasons. */
+var SUGG=D.suggestions||[],suggOpen={},SUGG_FEW=5,suggSel=-1,suggQ='',suggCol='n',suggDir=-1,suggDrawn=false;
 function plural(n,w){return n.toLocaleString()+' '+w+(n===1?'':'s');}
-function drawSugg(){
-  var nr={};SUGG.forEach(function(s){s[1].forEach(function(e){nr[e[0]]=1;});});
-  document.getElementById('suggCount').textContent=plural(SUGG.length,'suggested tag')+' · '+plural(D.suggestionsRaw||0,'suggestion')+' · '+plural(Object.keys(nr).length,'RFC');
-  var el=document.getElementById('suggBody'),mb=document.getElementById('suggMore');
-  if(!SUGG.length){el.innerHTML='<p class="detail-empty">The tagger has suggested no tags.</p>';mb.hidden=true;return;}
-  var cap=Math.min(suggShown,SUGG.length);
-  el.innerHTML=SUGG.slice(0,cap).map(function(s,i){
-    var names=s[0],E=s[1],rf={};E.forEach(function(e){rf[e[0]]=1;});
-    var n=Object.keys(rf).length,all=suggOpen[i]||E.length<=SUGG_FEW+1,list=all?E:E.slice(0,SUGG_FEW);
-    /* the existing tags the suggestion may be, from its entries' marks */
-    var mk={};E.forEach(function(e){if(e[3])e[3][0].forEach(function(t){mk[t]=1;});});
-    var marks=Object.keys(mk).length?'<span class="lab"><span class="smark">may be existing tag</span></span><span class="tagchips">'+
-      Object.keys(mk).map(function(t){return pill(TAGS[t],{button:true,attr:'data-goto="'+esc(TAGS[t].id)+'"'});}).join('')+'</span>':'';
-    var rows=list.map(function(e){
-      var r=byNum[e[0]],m=e[3],mt=m?m[0].map(function(t){return pill(TAGS[t],{button:true,attr:'data-goto="'+esc(TAGS[t].id)+'"'});}).join(''):'';
-      var mark=!m?'':'<li><span class="smark">may be existing tag</span>The name may mean the existing tag <span class="tagchips">'+mt+'</span>, which this RFC does not carry.'+
-        (m[1]?'<span class="rhand"><b>Tidy step:</b> '+esc(m[1])+'</span>':'')+'</li>';
-      var why='<ul class="rsnlist">'+(e[1]?'<li><span class="rrole">named</span>'+esc(names[e[1]])+'</li>':'')+'<li><span class="rrole">why</span>'+esc(e[2])+'</li>'+mark+'</ul>';
-      return '<tr><td class="num"><a href="#" class="rfclink" data-rfcgo="'+e[0]+'" title="Open RFC '+e[0]+' on the All RFCs tab">'+e[0]+'</a></td><td class="yr">'+(r?r[1]:'')+'</td>'+
-        '<td class="ttl">'+esc(r?r[2]:'')+'</td><td>'+(r?rfcTags(r):'')+'</td></tr>'+
-        '<tr class="rsn"><td></td><td class="ycol"></td><td colspan="2">'+why+'</td></tr>';
-    }).join('');
-    return '<section class="logrev"><div class="meta">suggested for '+plural(n,'RFC')+'</div><h3>'+esc(names[0])+'</h3>'+
-      ((marks||names.length>1)?'<div class="axes">'+marks+
-        (names.length>1?'<span class="lab">also named</span><span class="tagchips">'+names.slice(1).map(function(x){return '<span class="pill">'+esc(x)+'</span>';}).join('')+'</span>':'')+
-      '</div>':'')+
-      '<div class="rfcs"><table><thead><tr><th>RFC</th><th class="ycol">Year</th><th>Title</th><th>Current tags</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-      (all?'':'<button class="more" data-suggall="'+i+'">Show all '+E.length+'</button>')+'</div></section>';
-  }).join('');
-  mb.hidden=cap>=SUGG.length;if(!mb.hidden)mb.textContent='Show more of '+SUGG.length.toLocaleString();
+var SINFO=SUGG.map(function(s,i){
+  var rf={},mk=false;s[1].forEach(function(e){rf[e[0]]=1;if(e[3])mk=true;});
+  return {i:i,name:s[0][0],n:Object.keys(rf).length,rfcs:rf,mark:mk};
+});
+var SMAX=SINFO.reduce(function(m,x){return Math.max(m,x.n);},1);
+/* search: each word of the query must start a word of a spelling of the name, or failing that a word of the
+   model's reasons (Vocabulary's scoreTag, with the reasons standing in for the description). Names that match
+   come first, then names matched only through a reason, which show the reason's word. */
+function suggIx(x){
+  var s=SUGG[x.i],seen={},rw=[];
+  s[1].forEach(function(e){subs(e[2]).forEach(function(w){if(!seen[w]){seen[w]=1;rw.push(w);}});});
+  return {names:s[0].map(function(nm){return {id:nm.toLowerCase(),idSubs:subs(nm),descWords:[]};}),why:{id:'',idSubs:[],descWords:rw}};
 }
-document.getElementById('suggMore').addEventListener('click',function(){suggShown+=100;drawSugg();});
-document.getElementById('panel-sugg').addEventListener('click',function(e){
-  var m=e.target.closest('[data-suggall]');if(m){suggOpen[m.dataset.suggall]=1;drawSugg();return;}
+function suggMatch(x,qs){
+  if(!x._six)x._six=suggIx(x);
+  var ix=x._six,inName=true,hit=null;
+  for(var k=0;k<qs.length;k++){
+    var best=0;   // a match in another spelling shows in the row's "also named" line
+    for(var j=0;j<ix.names.length&&!best;j++)best=scoreTag(ix.names[j],qs[k]).score;
+    if(best)continue;
+    var w=scoreTag(ix.why,qs[k]);if(!w.score)return null;
+    inName=false;hit='reason: '+w.why;
+  }
+  return {inName:inName,hit:hit};
+}
+function suggCmp(a,b){
+  var nm=byName({id:a.name},{id:b.name});
+  return suggCol==='name'?suggDir*nm:(suggDir*(a.n-b.n)||nm);
+}
+var suggListEl=document.getElementById('suggList'),suggHeadEl=document.getElementById('suggHead');
+function drawSuggList(){
+  var qs=subs(suggQ),list=SINFO.slice(),hits={};
+  if(String(suggQ).trim()){
+    var nm=[],rs=[];
+    list.forEach(function(x){var m=qs.length?suggMatch(x,qs):null;if(!m)return;hits[x.i]=m.hit;(m.inName?nm:rs).push(x);});
+    nm.sort(suggCmp);rs.sort(suggCmp);list=nm.concat(rs);   // names that match first, then reasons that do
+  }else list.sort(suggCmp);
+  suggHeadEl.querySelectorAll('[data-scol]').forEach(function(b){
+    var on=b.dataset.scol===suggCol;
+    if(on)b.setAttribute('aria-sort',suggDir>0?'ascending':'descending');else b.removeAttribute('aria-sort');
+    b.title='Sort by '+b.textContent+(on?' (click to reverse)':'');
+  });
+  var rf={},ns=0;list.forEach(function(x){ns+=SUGG[x.i][1].length;for(var r in x.rfcs)rf[r]=1;});
+  /* each count unbroken, so a wrapped line breaks only after a dot */
+  document.getElementById('suggCount').textContent=[(list.length===SINFO.length?'':list.length.toLocaleString()+' of ')+
+    plural(SINFO.length,'suggested tag'),plural(list.length===SINFO.length?(D.suggestionsRaw||ns):ns,'suggestion'),plural(Object.keys(rf).length,'RFC')]
+    .map(function(p){return p.replace(/ /g,'\u00a0');}).join('\u00a0· ');
+  suggHeadEl.hidden=!list.length;
+  suggListEl.innerHTML=list.length?list.map(function(x){
+    var names=SUGG[x.i][0],h=hits[x.i];
+    var second=(names.length>1?'also named '+names.slice(1).map(esc).join(', '):'')+(h?' <em class="hit">'+esc(h)+'</em>':'');
+    return '<li><button class="trow" aria-pressed="'+(x.i===suggSel)+'" data-sugg="'+x.i+'">'+
+      '<span><span class="tline"><span class="tname"><span class="sname" title="'+esc(x.name)+'">'+esc(x.name)+'</span>'+
+        (x.mark?'<span class="smark" title="On at least one of its RFCs, this suggestion may be an existing tag the RFC does not carry">may be existing tag</span>':'')+'</span></span>'+
+        (second?'<span class="tdesc">'+second+'</span>':'')+'</span>'+
+      '<span class="metric"><b>'+x.n+'</b><span class="bar"><span class="fill-count" style="width:'+pct(x.n,SMAX)+'%"></span></span></span>'+
+      '</button></li>';
+  }).join(''):'<li><p class="detail-empty">'+(SINFO.length?'No suggested tag matches.':'The tagger has suggested no tags.')+'</p></li>';
+}
+function drawSuggDetail(){
+  var el=document.getElementById('suggBody'),i=suggSel;
+  if(i<0||!SUGG[i]){el.innerHTML='<p class="detail-empty">No suggestion selected.</p>';return;}
+  var s=SUGG[i],names=s[0],E=s[1],n=SINFO[i].n,all=suggOpen[i]||E.length<=SUGG_FEW+1,list=all?E:E.slice(0,SUGG_FEW);
+  /* the existing tags the suggestion may be, from its entries' marks */
+  var mk={};E.forEach(function(e){if(e[3])e[3][0].forEach(function(t){mk[t]=1;});});
+  var marks=Object.keys(mk).length?'<span class="lab"><span class="smark">may be existing tag</span></span><span class="tagchips">'+
+    Object.keys(mk).map(function(t){return pill(TAGS[t],{button:true,attr:'data-goto="'+esc(TAGS[t].id)+'"'});}).join('')+'</span>':'';
+  var rows=list.map(function(e){
+    var r=byNum[e[0]],m=e[3],mt=m?m[0].map(function(t){return pill(TAGS[t],{button:true,attr:'data-goto="'+esc(TAGS[t].id)+'"'});}).join(''):'';
+    var mark=!m?'':'<li><span class="smark">may be existing tag</span>The name may mean the existing tag <span class="tagchips">'+mt+'</span>, which this RFC does not carry.'+
+      (m[1]?'<span class="rhand"><b>Tidy step:</b> '+esc(m[1])+'</span>':'')+'</li>';
+    var why='<ul class="rsnlist">'+(e[1]?'<li><span class="rrole">named</span>'+esc(names[e[1]])+'</li>':'')+'<li><span class="rrole">why</span>'+esc(e[2])+'</li>'+mark+'</ul>';
+    return '<tr><td class="num"><a href="#" class="rfclink" data-rfcgo="'+e[0]+'" title="Open RFC '+e[0]+' on the All RFCs tab">'+e[0]+'</a></td><td class="yr">'+(r?r[1]:'')+'</td>'+
+      '<td class="ttl">'+esc(r?r[2]:'')+'</td><td>'+(r?rfcTags(r):'')+'</td></tr>'+
+      '<tr class="rsn"><td></td><td class="ycol"></td><td colspan="2">'+why+'</td></tr>';
+  }).join('');
+  el.innerHTML='<section class="logrev"><div class="meta">suggested for '+plural(n,'RFC')+'</div><h3>'+esc(names[0])+
+      '<button type="button" class="xbtn" data-sclear aria-label="Remove '+esc(names[0])+' from the selection" title="Remove from the selection">&times;</button></h3>'+
+    ((marks||names.length>1)?'<div class="axes">'+marks+
+      (names.length>1?'<span class="lab">also named</span><span class="tagchips">'+names.slice(1).map(function(x){return '<span class="pill">'+esc(x)+'</span>';}).join('')+'</span>':'')+
+    '</div>':'')+
+    '<div class="rfcs"><table><thead><tr><th>RFC</th><th class="ycol">Year</th><th>Title</th><th>Current tags</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    (all?'':'<button class="more" data-suggall="'+i+'">Show all '+E.length+'</button>')+'</div></section>';
+}
+function drawSugg(){if(!suggDrawn){suggDrawn=true;drawSuggList();}drawSuggDetail();}
+function suggToggle(i){
+  suggSel=(suggSel===i)?-1:i;
+  suggListEl.querySelectorAll('.trow').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.sugg===suggSel));});
+  drawSuggDetail();document.getElementById('suggBody').scrollTop=0;
+}
+suggListEl.addEventListener('click',function(e){var b=e.target.closest('.trow');if(b)suggToggle(+b.dataset.sugg);});
+document.getElementById('suggSearch').addEventListener('input',function(e){suggQ=e.target.value;drawSuggList();});
+suggHeadEl.addEventListener('click',function(e){
+  var b=e.target.closest('[data-scol]');if(!b)return;
+  var c=b.dataset.scol;
+  if(c===suggCol)suggDir=-suggDir;else{suggCol=c;suggDir=(c==='name'?1:-1);}
+  drawSuggList();
+});
+document.getElementById('suggBody').addEventListener('click',function(e){
+  if(e.target.closest('[data-sclear]')){suggToggle(suggSel);return;}
+  var m=e.target.closest('[data-suggall]');if(m){suggOpen[m.dataset.suggall]=1;drawSuggDetail();return;}
   var a=e.target.closest('[data-rfcgo]');if(a){e.preventDefault();openRfc(a.dataset.rfcgo);return;}
   var b=e.target.closest('[data-goto]');if(b)jumpTo([b.dataset.goto],false);});
 document.querySelectorAll('.rsnToggle').forEach(function(cb){cb.checked=RSN;cb.addEventListener('change',function(){
