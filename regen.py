@@ -114,14 +114,60 @@ for k,v in RT.items():
         h=({'why':ov.get('reason'),'by':str(ov.get('by','')),'date':str(ov.get('date',''))} if t in (ov.get('remove') or []) else {'why':'no longer in the taxonomy','by':'','date':''})
         out.append([tag_index.get(t,t),'x',w.get('why',''),w.get('quote',''),w.get('section',''),hand_of(h)])
     if out or v.get('tagged'): reasoning[k[3:]]=out   # present but empty: tagged, but no tag the model chose is in the taxonomy
+# month of publication, for the Lifespan marks: one character per row, in row order; 1-9, a-c for January to December, 0 unknown
+months=''.join('0123456789abc'[MON.get(byid[k]['month'],0)] for k in sorted(RT, key=lambda x:int(x[3:])))
 pair_c=collections.Counter()
 for v in RT.values():
     ids=sorted(tag_index[t] for t in v['tags'])
     for i in range(len(ids)):
         for j in range(i+1,len(ids)): pair_c[(ids[i],ids[j])]+=1
 pairs=[[a,b,c] for (a,b),c in pair_c.items() if c>=2]; pairs.sort(key=lambda p:-p[2])
+# the change log: every recorded review (reviews/<id>/: review.yaml, results.json, decision.yaml; see code.md, Reviews),
+# newest first. Only what the files record. Per proposed change: [rfc, year, title, before, after, why, removed [[tag, why]],
+# added [[tag, role, why, quote, section]], notes, applied], where applied is 1 when the RFC is in an "applied" decision
+# event not undone by a later "reverted" one. A tag is an index into tags, or its id when no longer in the taxonomy.
+import pathlib
+def _ti(t): return tag_index.get(t,t)
+def _s(x): return None if x is None else str(x)
+reviews=[]
+for d in sorted((x for x in pathlib.Path('reviews').glob('*') if (x/'review.yaml').exists()), key=lambda x:x.name, reverse=True):
+    rv=yaml.safe_load(open(d/'review.yaml')) or {}
+    out=json.load(open(d/'results.json')) if (d/'results.json').exists() else None
+    ev=(yaml.safe_load(open(d/'decision.yaml')) or {}).get('events',[]) if (d/'decision.yaml').exists() else []
+    applied=set()
+    for e in ev:
+        if e.get('action')=='applied': applied|=set(e.get('rfcs') or [])
+        elif e.get('action')=='reverted': applied-=set(e.get('rfcs') or [])
+    rs=(out or {}).get('rfcs',{})
+    ch=sorted((k for k,v in rs.items() if v.get('verdict')=='change'), key=lambda k:int(k[3:]))
+    reviews.append({'id':rv.get('id',d.name),'title':rv.get('title',''),'opened':_s(rv.get('opened')),'by':rv.get('by'),
+        'method':rv.get('method','model'),'feedback':(rv.get('feedback') or '').strip(),
+        'scope':{k:[_ti(t) for t in v] if k=='tags' else [str(x) for x in v] for k,v in (rv.get('scope') or {}).items() if v},
+        'run':None if out is None else {'date':_s(out.get('date')),'model':out.get('model'),'effort':out.get('effort'),'index_rfcs':out.get('index_rfcs')},
+        'looked':len(rs),'kept':sum(1 for v in rs.values() if v.get('verdict')=='keep'),'failed':len((out or {}).get('failed') or []),
+        'status':ev[-1]['action'] if ev else 'open',
+        'events':[{'action':e.get('action'),'date':_s(e.get('date')),'by':e.get('by'),'rfcs':len(e.get('rfcs') or []),
+                   'excluded':[int(k[3:]) for k in e.get('excluded') or []],'note':e.get('note')} for e in ev],
+        'changes':[[int(k[3:]),rs[k].get('year'),rs[k].get('title',''),[_ti(t) for t in rs[k].get('before',[])],[_ti(t) for t in rs[k].get('after',[])],
+                    rs[k].get('why',''),[[_ti(x['id']),x.get('why','')] for x in rs[k].get('remove',[])],
+                    [[_ti(x['id']),x.get('role',''),x.get('why',''),x.get('quote',''),x.get('section','')] for x in rs[k].get('add',[])],
+                    rs[k].get('notes',[]),1 if k in applied else 0] for k in ch]})
+# the model's suggested tags: every `gaps` entry in rfc-tags.json ({name, why}: a subject the model found no tag for),
+# grouped by engine.id_key of the name. Per suggested tag: [names, existing, entries], where names are the spellings
+# as written, most used first; existing is the index of the taxonomy tag with the same id_key, else -1; entries are
+# [rfc, name index, why], newest first. Title, year and current tags come from rows. Most RFCs first, then by key.
+sg=collections.defaultdict(list); sg_raw=0
+for k,v in RT.items():
+    for g in v.get('gaps') or []:
+        sg_raw+=1; sg[engine.id_key(g['name'])].append((int(k[3:]),g['name'],g.get('why','')))
+suggestions=[]
+for key,es in sorted(sg.items(), key=lambda i:(-len({e[0] for e in i[1]}),i[0])):
+    nc=collections.Counter(e[1] for e in es); names=sorted(nc, key=lambda n:(-nc[n],n))
+    suggestions.append([names, tag_index.get(tax.by_key.get(key),-1),
+                        [[n,names.index(nm),why] for n,nm,why in sorted(es, key=lambda e:(-e[0],e[1],e[2]))]])
 data={'version':f'taxonomy.yaml, {len(tax.by_id)} tags in {len(ROOTS)} roots, build of {today:%-d %B %Y}','tags':tags_data,'rows':rows,'pairs':pairs,
-      'window':[W0, today.year],'reviewNote':'A document with an entry in assignments.yaml has been reviewed by a person.','windowYears':window_years,'yearMin':min(years_all),'yearMax':max(years_all)}
+      'window':[W0, today.year],'reviewNote':'A document with an entry in assignments.yaml has been reviewed by a person.','windowYears':window_years,'yearMin':min(years_all),'yearMax':max(years_all),'months':months,'reviews':reviews,
+      'suggestions':suggestions,'suggestionsRaw':sg_raw}
 html=open('browser_template.html').read()
 html=html.replace('__DATA__', json.dumps(data, separators=(',',':')).replace('</','<\\/'))
 html=html.replace('__REASONING__', json.dumps(reasoning, separators=(',',':'), ensure_ascii=False).replace('</','<\\/'))

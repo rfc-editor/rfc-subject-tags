@@ -211,13 +211,18 @@ h1{font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.018em;line-he
 
 /* tabs */
 .chrome{position:sticky;top:0;z-index:20}
+/* Conventional tabs: the bar ends in a baseline rule; unselected tabs are recessed cards on that rule;
+   the selected tab takes the page ground colour, an accent top edge and no bottom edge, so it reads as
+   joined to the panel below. Only :root colour tokens, so both themes follow. */
 .tabbar{background:var(--surface);border-bottom:1px solid var(--rule)}
-.tabbar .wrap{display:flex;gap:2px;overflow-x:auto}
-.tab{background:none;border:0;padding:6px 14px;cursor:pointer;font-size:13.5px;white-space:nowrap;
-  font-weight:500;color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--accent-ink);border-bottom-color:var(--accent);font-weight:600}
-.tab small{display:inline;margin-left:6px;font-family:var(--ff-mono);font-size:10px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.tabbar .wrap{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;overflow-y:hidden;padding-top:8px;scrollbar-width:thin}
+.tab{flex:none;background:var(--surface-2);border:1px solid var(--rule-2);border-bottom:0;border-radius:6px 6px 0 0;
+  padding:6px 14px 7px;margin-bottom:-1px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;
+  color:var(--ink-3);box-shadow:inset 0 -1px 0 var(--rule)}
+.tab:hover{color:var(--ink);background:var(--ground);border-color:var(--rule)}
+.tab[aria-selected="true"]{position:relative;color:var(--ink);font-weight:600;background:var(--ground);
+  border-color:var(--rule);box-shadow:inset 0 3px 0 var(--accent);padding-bottom:8px;cursor:default}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:6px 6px 0 0}
 
 main{padding:12px 0 12px}
 .panel[hidden]{display:none}
@@ -294,14 +299,13 @@ input[type="search"]::placeholder{color:var(--ink-3)}
 .chk input{accent-color:var(--accent)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:9px 16px;font-size:11.5px;color:var(--ink-3);border-bottom:1px solid var(--rule-2);background:var(--surface-2)}
 .legend i{display:inline-block;width:22px;height:7px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.sw-count{background:var(--bar)} .sw-rate{background:var(--accent)}
 .legend .tag.k-tech{font-size:11.5px}.legend .tag.k-topic{font-size:11px}
 .legend>span>.tag,.legend>span>.implab{margin-right:4px}.legend>span>.implab{margin-left:0}
 
 /* tag list */
 .taglist{list-style:none;margin:0;padding:0}
 /* List view: column headings that sort; they stay put while the list scrolls */
-.listhead{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 88px 88px;gap:10px;padding:0 16px;
+.listhead{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px;padding:0 16px;
   background:var(--surface-2);border-bottom:1px solid var(--rule)}
 .listhead button{background:none;border:0;padding:7px 0;text-align:left;cursor:pointer;font-size:10.5px;font-weight:600;
   letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
@@ -310,7 +314,7 @@ input[type="search"]::placeholder{color:var(--ink-3)}
 .listhead button[aria-sort="ascending"]::after{content:" \2191"}
 .listhead button[aria-sort="descending"]::after{content:" \2193"}
 .taglist li{border-bottom:1px solid var(--rule-2)}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) 88px 88px;gap:10px;width:100%;
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px;width:100%;
   text-align:left;background:none;border:0;padding:8px 16px;cursor:pointer;align-items:center}
 .trow:hover{background:var(--surface-2)}
 .trow[aria-pressed="true"]{background:var(--accent-soft)}
@@ -345,15 +349,14 @@ li.root .tdesc{white-space:normal}
 .bar{height:6px;border-radius:2px;background:var(--bar-soft);overflow:hidden;position:relative}
 .bar span{display:block;height:100%;border-radius:2px}
 .bar .fill-count{background:var(--bar)} .bar .fill-rate{background:var(--accent)}
-.rate-0 b{color:var(--ink-3)}
 .hit{font-style:normal;font-family:var(--ff-ui);font-size:11px;color:var(--accent-ink);background:var(--accent-soft);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px}
-/* Narrow (phone) Vocabulary rows. Three columns leave the tag cell ~150px at 375, so pills shrink to a letter
+/* Narrow (phone) Vocabulary rows. Columns beside the tag cell leave it narrow at 375, so pills shrink to a letter
    and descriptions run to six lines. Here each row stacks: the tag line (caret, pill, kind, implied pills)
-   and the description take the full width, and the two measures sit on a line below, in the same columns
-   as their headings so they still read down the list and sort from the headings. A pill keeps its full
+   and the description take the full width, and the RFC count sits on a line below, in the same column
+   as its heading so it still reads down the list and sorts from the heading. A pill keeps its full
    width (implied pills and "tags below" wrap under it); only a name wider than the whole row ellipsizes. */
 @media (max-width:600px){
-  .listhead,.trow{grid-template-columns:minmax(0,1fr) 112px 112px}
+  .listhead,.trow{grid-template-columns:minmax(0,1fr) 112px}
   .trow{row-gap:5px}
   .trow>span:first-child{grid-column:1/-1}
   .trow>.metric:nth-child(2){grid-column:2}
@@ -381,6 +384,21 @@ li.root .tdesc{white-space:normal}
 .pill{font-family:var(--ff-mono);font-size:11.5px;padding:3px 8px;border-radius:99px;border:1px solid var(--rule);color:var(--ink-2);background:var(--ground)}
 .pill.on-accent{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
 .pill.on-topic{border-color:var(--topic);color:var(--topic-ink);background:var(--topic-soft);font-family:var(--ff-ui);font-weight:600}
+/* change log: one block per review, styled as the RFC card; its changes in the shared table and reasoning list */
+.logrev{padding:16px;border-bottom:1px solid var(--rule)}
+.logrev .meta{font-family:var(--ff-mono);font-size:12px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.logrev h3{font-size:19px;font-weight:600;letter-spacing:-.012em;margin:4px 0 0;line-height:1.25}
+.logrev .fb{font-family:var(--ff-serif);font-size:15px;color:var(--ink-2);margin:10px 0 0;max-width:75ch}
+.logrev .axes{margin-top:10px}
+.logrev .lab{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.logrev .dec{margin:0;padding-left:16px;font-size:13px;color:var(--ink-2)}
+.logrev .rfcs{margin:12px -16px -16px}
+.logrev .arrow{color:var(--ink-3);margin:0 4px;font-family:var(--ff-mono)}
+.logrev .chg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+@media (max-width:600px){.logrev .yr,.logrev .ycol{display:none}
+  .logrev table{table-layout:fixed}.logrev th:first-child{width:52px}.logrev th:last-child{width:52%}.logrev .ttl{overflow-wrap:anywhere}}
+.tag.gone{text-decoration:line-through;opacity:.7}
+.tag.new{box-shadow:0 0 0 2px var(--accent)}
 .pill.on-tech{border-color:var(--tech);color:var(--tech-ink);background:var(--tech-soft);font-weight:700}
 .subhead{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding:12px 16px 6px}
 .partners{list-style:none;margin:0;padding:0 16px 10px}
@@ -430,9 +448,11 @@ tr.rsn>td{padding-top:0;border-top:0}
 .pairlist li{border-bottom:1px solid var(--rule-2)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) 150px 52px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:9px 16px;cursor:pointer}
 .prow:hover{background:var(--surface-2)}
-.pnames{font-size:12.5px;min-width:0}
-.pnames .pl{display:flex;align-items:center;min-width:0;white-space:nowrap;padding:1px 2px}
-.pnames .pl+.pl{margin-top:3px}
+@media (max-width:600px){.prow{grid-template-columns:minmax(0,1fr) 64px 40px;gap:10px}}
+/* the two tags of a pair on one line, "A · B"; when the row is too narrow the second wraps under the first */
+.pnames{font-size:12.5px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;row-gap:3px}
+.pnames .pl{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;padding:1px 2px}
+.pnames .pl+.pl::before{content:"\00b7";color:var(--ink-3);margin:0 7px 0 5px}
 .pnames .pl .tag{min-width:0}
 .pnames .kin{font-family:var(--ff-ui);font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-left:6px}
 .prow em{font-family:var(--ff-mono);font-style:normal;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;color:var(--accent-ink)}
@@ -455,24 +475,47 @@ tr.rsn>td{padding-top:0;border-top:0}
 .dirbar.weakdir span{background:var(--bar)}
 .strip{display:flex;height:9px;border-radius:2px;overflow:hidden;margin-top:9px;border:1px solid var(--rule-2)}
 .strip i{display:block;height:100%}
-.strip .only{background:var(--bar-soft)} .strip .both{background:var(--accent)}
+.strip .only{background:var(--bar-soft)} .strip .both{background:var(--warn)}   /* two-way (shared) in rust, like the redundant verdict; one-way bars above stay blue, like nested */
 .strip-key{font-family:var(--ff-mono);font-size:10.5px;color:var(--ink-3);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
 .empty-note{font-family:var(--ff-serif);font-size:15px;color:var(--ink-2);padding:2px 16px 16px;margin:0;max-width:66ch}
 .verdict{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
 .verdict.red{background:var(--warn-soft);color:var(--warn)}
 .verdict.nar{background:var(--accent-soft);color:var(--accent-ink)}
 
-/* lifespan */
-.lifewrap{overflow-x:auto}
+/* lifespan: one SVG per row; a faint band from first to last RFC, and a mark per bin of RFCs, taller the more it holds */
+.lifewrap{overflow:auto}
 .life{list-style:none;margin:0;padding:0;min-width:620px}
 .life li{display:grid;grid-template-columns:250px minmax(0,1fr) 72px;gap:12px;align-items:center;padding:4px 16px;border-bottom:1px solid var(--rule-2)}
 .life .tid{font-size:12.5px;white-space:nowrap;overflow:hidden;padding:1px 2px}
-.track{position:relative;height:14px;background:var(--bar-soft);border-radius:3px}
-.span{position:absolute;top:0;height:100%;border-radius:3px;background:var(--bar);min-width:2px}
-.span.live{background:var(--accent)} .span.dormant{background:var(--warn);opacity:.8}
+.track{position:relative;display:block;height:16px;background:var(--bar-soft);border-radius:3px;cursor:default}
+.track:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track svg{display:block;width:100%;height:100%;overflow:visible}
+.track .band{fill:var(--bar);opacity:.35}
+.track .mk{fill:var(--bar)}
+.track.live .band,.track.live .mk{fill:var(--accent)} .track.live .band{opacity:.22}
+.track.dormant .band,.track.dormant .mk{fill:var(--warn)} .track.dormant .band{opacity:.22}
+.track .mk.on{stroke:var(--ink);stroke-width:1.5px}
 .life em{font-family:var(--ff-mono);font-style:normal;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--ink-3);text-align:right;white-space:nowrap}
-.axis{display:grid;grid-template-columns:250px minmax(0,1fr) 72px;gap:12px;padding:6px 16px 8px;font-family:var(--ff-mono);font-size:10.5px;color:var(--ink-3);min-width:620px}
-.axis .ticks{display:flex;justify-content:space-between}
+.axis{position:sticky;top:0;z-index:1;background:var(--surface);display:grid;grid-template-columns:250px minmax(0,1fr) 72px;gap:12px;padding:6px 16px 8px;font-family:var(--ff-mono);font-size:10.5px;color:var(--ink-3);min-width:620px;box-sizing:border-box;border-bottom:1px solid var(--rule-2)}
+.axis .ticks{position:relative;height:1.3em}
+.axis .ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.axis .ticks .t0{left:0;transform:none}.axis .ticks .t1{right:0;transform:none}
+/* phone: a narrower name column and no years column (the track's label carries the years), so the track fits without scrolling sideways */
+@media (max-width:600px){
+  .life,.axis{min-width:0}
+  .life li,.axis{grid-template-columns:112px minmax(0,1fr);gap:8px;padding-left:10px;padding-right:10px}
+  .life em,.axis>span:last-child{display:none}
+}
+/* the RFCs in one mark: interactive (scrolls, links), so not pointer-events:none like the tag hover card */
+.lifetip{position:fixed;z-index:90;width:min(440px,calc(100vw - 16px));max-height:min(60vh,460px);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--surface);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow),0 4px 16px rgba(0,0,0,.12);padding:10px 12px;font-size:12.5px;box-sizing:border-box}
+.lifetip .lt-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule-2)}
+.lifetip .lt-head b{color:var(--ink);font-weight:600}
+.lifetip .lt-rfc{margin:0 0 10px}.lifetip .lt-rfc:last-child{margin-bottom:0}
+.lifetip .lt-t{margin:0;line-height:1.35}
+.lifetip .lt-t .yr{font-family:var(--ff-mono);font-size:11px;color:var(--ink-3);margin:0 4px}
+.lifetip .lt-via{margin:2px 0 0;font-size:11.5px;color:var(--ink-3)}
+.lifetip .rsnlist{margin:4px 0 0}
 footer{border-top:1px solid var(--rule);background:var(--surface);margin-top:0}
 footer .wrap{padding:8px 24px 12px;font-size:13px;color:var(--ink-3);font-family:var(--ff-serif);max-width:78ch;margin-left:auto;margin-right:auto}
 footer code{font-size:12px}
@@ -492,30 +535,27 @@ footer code{font-size:12px}
 </header>
 
 <nav class="tabbar"><div class="wrap" role="tablist">
-  <button class="tab" role="tab" aria-selected="true" data-panel="vocab">Vocabulary<small>size vs reach</small></button>
-  <button class="tab" role="tab" aria-selected="false" data-panel="corpus">All RFCs<small>look one up</small></button>
-  <button class="tab" role="tab" aria-selected="false" data-panel="cooc">Co&#8209;occurrence<small>merge candidates</small></button>
-  <button class="tab" role="tab" aria-selected="false" data-panel="life">Lifespan<small>alive or finished</small></button>
-  <button class="tab" role="tab" aria-selected="false" data-panel="overlap">Overlap<small>merge or nest?</small></button>
-  <button class="tab" role="tab" aria-selected="false" data-panel="review">Review<small>assignments to look at</small></button>
+  <button class="tab" role="tab" id="tab-vocab" aria-controls="panel-vocab" aria-selected="true" data-panel="vocab">Vocabulary</button>
+  <button class="tab" role="tab" id="tab-corpus" aria-controls="panel-corpus" aria-selected="false" data-panel="corpus">All RFCs</button>
+  <button class="tab" role="tab" id="tab-life" aria-controls="panel-life" aria-selected="false" data-panel="life">Lifespan</button>
+  <button class="tab" role="tab" id="tab-cooc" aria-controls="panel-cooc" aria-selected="false" data-panel="cooc">Co&#8209;occurrence</button>
+  <button class="tab" role="tab" id="tab-overlap" aria-controls="panel-overlap" aria-selected="false" data-panel="overlap">Overlap</button>
+  <button class="tab" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" data-panel="review">Review</button>
+  <button class="tab" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" data-panel="log">Change log</button>
+  <button class="tab" role="tab" id="tab-sugg" aria-controls="panel-sugg" aria-selected="false" data-panel="sugg">Suggestions</button>
 </div></nav>
 </div>
 
 <main>
   <div class="wrap">
 
-    <section class="panel" id="panel-vocab">
+    <section class="panel" id="panel-vocab" role="tabpanel" aria-labelledby="tab-vocab">
       <div class="split">
         <div class="card">
-          <div class="card-note lead"><h2>The hierarchy</h2> <span class="note-text">Every tag, as a tree or one list.
-            Click a tag to see it and its RFCs under <b>Selection</b>; click more to combine them.
-            <b>Corpus</b> is how many RFCs carry a tag; <b>Per year</b> is how many notifications a
-            subscriber would have had each year since January 2021. When the two disagree, the
-            disagreement is the finding. A tag implies its whole path, so a parent&rsquo;s count includes
-            its children; an RFC about a subject in general carries the root alone.
-            <span class="tag k-topic">Topics</span> are subjects and aspects, and every root is one;
-            <span class="tag k-tech">technologies</span> are named protocols, systems and formats. Click a
-            column heading to sort, again to reverse.</span></div>
+          <div class="card-note lead"><h2>The hierarchy</h2> <span class="note-text"><span class="tag k-topic">Topics</span> are subjects and aspects, and every root is one;
+            <span class="tag k-tech">technologies</span> are named protocols, systems and formats. A tag implies
+            its whole path, so a parent&rsquo;s count includes its children; an RFC about a subject in general
+            carries the root alone.</span></div>
           <div class="controls">
             <input type="search" id="tagSearch" placeholder="Search a tag name or description &mdash; dns, congestion, yang&hellip;" aria-label="Search tags and descriptions">
             <div class="seg kindseg" role="group" aria-label="Kind of tag">
@@ -536,25 +576,21 @@ footer code{font-size:12px}
             <span class="tag k-tech">technology</span>
             <span class="tag k-topic">topic</span>
             <span class="tag k-topic imp">implied</span>
-            <span><i class="sw-count"></i>corpus count</span>
-            <span><i class="sw-rate"></i>notifications per year</span>
           </div>
           <div class="cbody">
             <div class="listhead" id="listHead" hidden>
               <button data-col="name">Tag</button>
-              <button data-col="total">Corpus</button>
-              <button data-col="rate">Per year</button>
+              <button data-col="total">RFC Count</button>
             </div>
             <ol class="taglist" id="tagList"></ol>
           </div>
         </div>
 
         <div class="card" id="detail">
-          <div class="card-note lead"><h2>Selection</h2> <span class="note-text">The tags you pick and the RFCs
-            that carry them, lowest number first. Click any other tag here to add it. With several tags,
+          <div class="card-note lead"><h2>Selection</h2> <span class="note-text">The selected tags and the RFCs
+            that carry them, lowest number first. With several tags,
             <b>Any</b> lists RFCs carrying at least one and <b>All</b> only those carrying every one.
-            <i>Direct</i> counts only RFCs given the tag itself, not a tag under it. An RFC number opens
-            that RFC on the All RFCs tab.</span></div>
+            <i>Direct</i> counts only RFCs given the tag itself, not a tag under it.</span></div>
           <div class="controls">
             <button type="button" class="clearbtn" id="selClear" hidden>Clear selection</button>
             <div class="seg" role="group" aria-label="Combine selected tags">
@@ -562,18 +598,17 @@ footer code{font-size:12px}
               <button data-mode="and" aria-pressed="false">All (AND)</button>
             </div>
           </div>
-          <div id="detailBody" class="cbody"><p class="detail-empty">Pick a tag in the hierarchy.</p></div>
+          <div id="detailBody" class="cbody"><p class="detail-empty">No tag selected.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="panel" id="panel-cooc" hidden>
+    <section class="panel" id="panel-cooc" role="tabpanel" aria-labelledby="tab-cooc" hidden>
       <div class="card">
         <div class="card-note lead"><h2>Tags that travel together</h2> <span class="note-text">Every pair of tags directly assigned to the same RFC. A pair near
           the top that also sounds like one idea is a merge candidate; a tag that appears only
           inside pairs never stands on its own. Pairs where one tag is the other's ancestor are
-          marked <b>kin</b>: the tree already states that relationship. Raise the threshold to
-          cut the tail.</span></div>
+          marked <b>kin</b>: the tree already states that relationship.</span></div>
         <div class="controls">
           <label class="slider">at least <input type="range" id="coThresh" min="5" max="200" value="20">
             <output id="coOut">20</output> shared RFCs</label>
@@ -584,10 +619,12 @@ footer code{font-size:12px}
       </div>
     </section>
 
-    <section class="panel" id="panel-life" hidden>
+    <section class="panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life" hidden>
       <div class="card">
-        <div class="card-note lead"><h2>When each tag was in use</h2> <span class="note-text">First to last RFC carrying the tag, across 1968&ndash;2026, newest
-          last use first. <b style="color:var(--accent)">Blue</b> means the tag has been used
+        <div class="card-note lead"><h2>When each tag was in use</h2> <span class="note-text">Each RFC carrying the tag, itself or through a narrower tag, is marked at its month of
+          publication across <span id="yearMin"></span>&ndash;<span id="yearMax"></span>, over a faint band from the
+          first to the last. RFCs published close together share one mark, taller the more it holds, so a busy
+          stretch stands out from a lone RFC. Newest last use first. <b style="color:var(--accent)">Blue</b> means the tag has been used
           since 2021 and would still notify someone; <b style="color:var(--warn)">rust</b> means
           nothing has carried it in over a decade; grey is in between. A vocabulary for
           subscription should be mostly blue, and the rust rows are the ones to weigh: a
@@ -605,12 +642,11 @@ footer code{font-size:12px}
           </div>
           <span class="count" id="lifeCount"></span>
         </div>
-        <div class="axis"><span></span><span class="ticks" id="lifeTicks"></span><span></span></div>
-        <div class="lifewrap cbody"><ol class="life" id="lifeList"></ol></div>
+        <div class="lifewrap cbody"><div class="axis" aria-hidden="true"><span></span><span class="ticks" id="lifeTicks"></span><span></span></div><ol class="life" id="lifeList"></ol></div>
       </div>
     </section>
 
-    <section class="panel" id="panel-overlap" hidden>
+    <section class="panel" id="panel-overlap" role="tabpanel" aria-labelledby="tab-overlap" hidden>
       <div class="card">
         <div class="card-note lead"><h2>Tags assigned to the same RFCs</h2> <span class="note-text">Two different measures, because they mean different things.
           <b>Two-way overlap</b> (Jaccard, shared &divide; combined) high in both directions
@@ -650,10 +686,10 @@ footer code{font-size:12px}
     </section>
 
 
-    <section class="panel" id="panel-review" hidden>
+    <section class="panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
       <div class="card">
         <div class="card-note lead"><h2>Assignments to look at</h2> <span class="note-text">RFCs whose tags a person should check, newest first. The <b>Why</b> column gives
-          the tagger&rsquo;s reason and the buttons filter by it. Turn on <b>Reasoning</b> to see, under
+          the tagger&rsquo;s reason. <b>Reasoning</b> gives, under
           each RFC, why each tag was set, with the passage quoted as evidence. A document that is not listed is not thereby right, only unremarkable.
           Corrections are made by a recorded review (<code>reviews/</code>; code.md, Reviews), which keeps the instructions, every RFC looked at and every change; a correction to one RFC alone may go in <code>assignments.yaml</code>, which marks it reviewed.</span></div>
         <div class="controls">
@@ -680,11 +716,9 @@ footer code{font-size:12px}
         </div>
       </div>
     </section>
-    <section class="panel" id="panel-corpus" hidden>
+    <section class="panel" id="panel-corpus" role="tabpanel" aria-labelledby="tab-corpus" hidden>
       <div class="card">
-        <div class="card-note lead"><h2>Every published RFC and its tags</h2> <span class="note-text">All 9,835, newest first. Type a number to jump straight to one
-          &mdash; <b>8446</b>, <b>rfc 1149</b> &mdash; or type words to search titles. Tags are
-          clickable: any of them takes you to that tag in the hierarchy. A single RFC also shows
+        <div class="card-note lead"><h2>Every published RFC and its tags</h2> <span class="note-text">All <span id="rfcTotal"></span>, newest first. A single RFC also shows
           its served coordinates: the <span class="tag k-tech">technology</span> tags it carries and
           the <span class="tag k-topic">topics</span> they imply.</span></div>
         <div class="controls">
@@ -712,6 +746,30 @@ footer code{font-size:12px}
       </div>
     </section>
 
+    <section class="panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+      <div class="card">
+        <div class="card-note lead"><h2>Recorded reviews</h2> <span class="note-text">Every recorded review of the
+          model&rsquo;s tags, newest first: the feedback that prompted it, the class of documents it covered, what a
+          person decided, and each RFC it proposed to change, with its tags before and after and the reason. A review
+          by rule applies a fixed rule and asks no model. A correction to a single RFC in <code>assignments.yaml</code>
+          is not a review and is not listed here.</span></div>
+        <div class="controls"><span class="count" id="logCount"></span></div>
+        <div class="cbody" id="logBody"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-sugg" role="tabpanel" aria-labelledby="tab-sugg" hidden>
+      <div class="card">
+        <div class="card-note lead"><h2>Tags the tagger suggested</h2> <span class="note-text">Subjects the model found
+          an RFC to be about but no tag to fit, named as the model named them, with its reason, most RFCs first. Names
+          that differ only in case or spacing count as one suggestion; a name that is already a tag is marked as such.
+          A suggestion is the model&rsquo;s alone: a tag joins the taxonomy only when a person adds it to
+          <code>taxonomy.yaml</code>, and existing RFCs gain it only through a recorded review.</span></div>
+        <div class="controls"><span class="count" id="suggCount"></span></div>
+        <div class="cbody"><div id="suggBody"></div><button class="more" id="suggMore" hidden></button></div>
+      </div>
+    </section>
+
   </div>
 </main>
 
@@ -728,7 +786,6 @@ var byId={}, idx={};
 TAGS.forEach(function(t,i){byId[t.id]=t; idx[t.id]=i;});
 var ROOTS=TAGS.filter(function(t){return t.d===0;});
 var maxCorpus=Math.max.apply(null,TAGS.map(function(t){return t.total;}));
-var maxRate=Math.max.apply(null,TAGS.map(function(t){return t.rate;}));
 function kcls(t){return t.kind==='topic'?'k-topic':'k-tech';}
 /* One renderer for every tag on the page. A pill carries data-tag so the hover card can find it.
    o.button: clickable; o.cls: extra classes; o.attr: extra attributes; o.short: never the full path;
@@ -775,11 +832,13 @@ document.getElementById('stats').innerHTML=[
 var tabs=[].slice.call(document.querySelectorAll('.tab'));
 tabs.forEach(function(b){b.addEventListener('click',function(){
   tabs.forEach(function(o){o.setAttribute('aria-selected',String(o===b));});
-  ['vocab','cooc','life','corpus','overlap','review'].forEach(function(p){document.getElementById('panel-'+p).hidden=(p!==b.dataset.panel);});
+  ['vocab','cooc','life','corpus','overlap','review','log','sugg'].forEach(function(p){document.getElementById('panel-'+p).hidden=(p!==b.dataset.panel);});
   if(b.dataset.panel==='life')drawLife();
   if(b.dataset.panel==='corpus')drawCorpus();
   if(b.dataset.panel==='overlap')drawOverlap();
   if(b.dataset.panel==='cooc')drawPairs();
+  if(b.dataset.panel==='log')drawLog();
+  if(b.dataset.panel==='sugg')drawSugg();
 });});
 
 /* tag list */
@@ -861,8 +920,6 @@ function drawTags(){
         '<span class="tdesc" title="'+esc(t.desc)+'">'+second+'</span></span>'+
         '<span class="metric"><b>'+t.total.toLocaleString()+'</b>'+
           '<span class="bar"><span class="fill-count" style="width:'+pct(t.total,maxCorpus)+'%"></span></span></span>'+
-        '<span class="metric'+(t.rate?'':' rate-0')+'"><b>'+t.rate.toFixed(1)+'</b>'+
-          '<span class="bar"><span class="fill-rate" style="width:'+pct(t.rate,maxRate)+'%"></span></span></span>'+
       '</button></li>';
   }).join('');
 }
@@ -886,7 +943,6 @@ function listCmp(a,b){
   if(sortCol==='name')return sortDir*byName(a,b);
   var d=sortDir*(a[sortCol]-b[sortCol]);
   if(d)return d;
-  if(sortCol==='rate'&&a.total!==b.total)return sortDir*(a.total-b.total);
   return byName(a,b);
 }
 var headEl=document.getElementById('listHead');
@@ -945,7 +1001,7 @@ function crumb(t){
 function drawDetail(){
   var el=document.getElementById('detailBody');
   document.getElementById('selClear').hidden=!sel.length;
-  if(!sel.length){el.innerHTML='<p class="detail-empty">Pick a tag in the hierarchy.</p>';return;}
+  if(!sel.length){el.innerHTML='<p class="detail-empty">No tag selected.</p>';return;}
   var rows=selectedRows();
   var head=sel.map(function(id){
     var t=byId[id];
@@ -1019,7 +1075,7 @@ function drawPairs(){
       '<span class="pnames"><span class="pl">'+pill(a)+(kin?'<span class="kin">kin</span>':'')+'</span><span class="pl">'+pill(b)+'</span></span>'+
       '<span class="bar"><span class="fill-rate" style="width:'+Math.round(p[2]/mx*100)+'%"></span></span>'+
       '<em>'+p[2]+'</em></button></li>';}).join('')
-    :'<li><p class="detail-empty">No pair shares that many RFCs. Lower the threshold.</p></li>';
+    :'<li><p class="detail-empty">No pair shares that many RFCs.</p></li>';
 }
 thr.addEventListener('input',drawPairs);coHide.addEventListener('change',drawPairs);
 coEl.addEventListener('click',function(e){var b=e.target.closest('.prow');if(!b)return;jumpTo([b.dataset.a,b.dataset.b],true);});
@@ -1069,10 +1125,10 @@ function drawOverlap(){
   document.getElementById('ovRedHead').innerHTML='Possibly redundant &middot; two-way overlap at or above '+J.toFixed(2)+' &middot; '+red.length+' pair'+(red.length===1?'':'s')+(red.length?ovSortNote('red'):'');
   var top=rows.length?rows.reduce(function(a,b){return b.j>a.j?b:a;}):null;
   document.getElementById('ovRed').innerHTML=red.length?red.map(function(r){return ovRow(r,'redundant');}).join('')
-    :'<li><p class="empty-note">No pair reaches this threshold'+(top?', so nothing is flagged as redundant. The highest two-way overlap anywhere in the vocabulary is '+top.j.toFixed(2)+', between '+name(top.A)+' and '+name(top.B)+'. Lower the threshold to see what sits below it.':'.')+'</p></li>';
+    :'<li><p class="empty-note">No pair reaches this threshold'+(top?', so nothing is flagged as redundant. The highest two-way overlap anywhere in the vocabulary is '+top.j.toFixed(2)+', between '+name(top.A)+' and '+name(top.B)+'.':'.')+'</p></li>';
   document.getElementById('ovNarHead').innerHTML='Possibly broader/narrower &middot; one-way overlap at or above '+C.toFixed(2)+' &middot; '+nar.length+' pair'+(nar.length===1?'':'s')+(nar.length?ovSortNote('nar'):'');
   document.getElementById('ovNar').innerHTML=nar.length?nar.map(function(r){return ovRow(r,'nested');}).join('')
-    :'<li><p class="empty-note">No pair reaches this threshold, so no broader/narrower relationship is flagged. Lower the threshold to see what sits below it.</p></li>';
+    :'<li><p class="empty-note">No pair reaches this threshold, so no broader/narrower relationship is flagged.</p></li>';
 }
 ['ovJ','ovC','ovMin'].forEach(function(id){document.getElementById(id).addEventListener('input',drawOverlap);});
 document.querySelectorAll('[data-ovsort]').forEach(function(b){b.addEventListener('click',function(){
@@ -1127,8 +1183,8 @@ function rfcTags(r,o){
   return '<span class="tagchips">'+html+'</span>';
 }
 /* Reasoning: the setter's account of each tag, parsed from its own data block the first time it is shown */
-var RSN=false,WHYD=null;
-try{RSN=localStorage.getItem('rfctags.reasoning')==='1';}catch(e){}
+var RSN=true,WHYD=null;   // on unless the visitor turned it off
+try{RSN=localStorage.getItem('rfctags.reasoning')!=='0';}catch(e){}
 function whyOf(num){
   if(!WHYD){try{WHYD=JSON.parse(document.getElementById('why-data').textContent);}catch(e){WHYD={};}}
   return WHYD[String(num)];
@@ -1138,7 +1194,9 @@ function reasonList(num){
   var L=whyOf(num);
   if(!L)return '<ul class="rsnlist"><li>No reasoning recorded: the model has not tagged this RFC.</li></ul>';
   if(!L.length)return '<ul class="rsnlist"><li>No reasoning recorded: the model tagged this RFC, but chose no tag that is in the taxonomy.</li></ul>';
-  return '<ul class="rsnlist">'+L.map(function(e){
+  return '<ul class="rsnlist">'+L.map(reasonItem).join('')+'</ul>';
+}
+function reasonItem(e){
     var t=typeof e[0]==='number'?TAGS[e[0]]:null,h=e[5];
     var name=t?pill(t,{button:true,attr:'data-goto="'+esc(t.id)+'"',cls:(e[1]==='s'?'sec':'')}):'<span class="tag">'+esc(e[0])+'</span>';
     return '<li'+(e[1]==='x'?' class="rx"':'')+'><span class="rtag">'+name+'</span><span class="rrole">'+ROLE[e[1]]+'</span>'+
@@ -1146,7 +1204,6 @@ function reasonList(num){
       (e[3]?'<q>'+esc(e[3])+(e[4]?'<span class="rsec">&sect; '+esc(e[4])+'</span>':'')+'</q>':'')+
       (h?'<span class="rhand"><b>'+(e[1]==='x'?'Removed':e[1]==='h'?'Assigned':'Confirmed')+(h[1]?' by '+esc(h[1]):'')+(h[2]?', '+esc(h[2]):'')+':</b> '+esc(h[0])+'</span>':'')+
       '</li>';
-  }).join('')+'</ul>';
 }
 function reasonRow(r,cols){return RSN?'<tr class="rsn"><td></td><td colspan="'+(cols-1)+'">'+reasonList(r[0])+'</td></tr>':'';}
 /* why an RFC has no tags, from its review notes (tagger.py build()) */
@@ -1241,17 +1298,56 @@ document.getElementById('panel-corpus').addEventListener('click',function(e){var
 
 /* lifespan */
 var Y0=D.yearMin,Y1=D.yearMax,lifeMode='all',lifeKind='all';
-function lifeClass(t){return t.rate>0?'live':(t.last<2016?'dormant':'');}
+/* dormant: no RFC in the ten years to the latest RFC year in the data (not the viewer's clock): last use before DORMANT_BEFORE */
+var DORMANT_YEARS=10,DORMANT_BEFORE=D.yearMax-DORMANT_YEARS;
+function lifeClass(t){return t.rate>0?'live':(t.last<DORMANT_BEFORE?'dormant':'');}
+/* Time axis: Y0 to the end of Y1. An RFC sits at the middle of its month of publication (regen.py: D.months, one
+   character per row, 0 when unknown), or of its year when the month is unknown. A tag carries the RFCs in member[]:
+   its own and its descendants', as the counts and first/last years do. */
+var MSTR=D.months||'',SPAN=Y1+1-Y0,MNAME=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var rowPos={};ROWS.forEach(function(r,i){rowPos[r[0]]=i;});
+function rMonth(r){var c=MSTR.charAt(rowPos[r[0]]);return c?parseInt(c,16)||0:0;}
+function rFrac(r){var m=rMonth(r);return (r[1]-Y0+(m?(m-.5)/12:.5))/SPAN;}
+function rDate(r){var m=rMonth(r);return (m?MNAME[m]+' ':'')+r[1];}
+var lifeX={};   // tag id -> its RFCs, [[fraction, row], ...] by date
+function lifeRfcs(t){
+  if(!lifeX[t.id])lifeX[t.id]=member[t.id].filter(function(r){return r[1];}).map(function(r){return [rFrac(r),r];}).sort(function(a,b){return a[0]-b[0]||a[1][0]-b[1][0];});
+  return lifeX[t.id];
+}
+/* Marks: the track is cut into bins LBIN pixels wide; the RFCs falling in one bin make one mark. A mark's height
+   grows with the log of its count, from 40% of the track for one RFC to full height at 16 or more, the same scale
+   on every row, so a lone RFC is a short visible mark and a dense stretch a run of tall ones. */
+var LBIN=3,LH=16,lifeW=0,lifeRows=[];
+function markH(c){return LH*(.4+.6*Math.min(1,Math.log(c)/Math.log(16)));}
+function lifeTrackWidth(){return Math.max(60,document.getElementById('lifeTicks').clientWidth);}   // the axis shares the tracks' column
+function lifeRow(t,W){
+  var L=lifeRfcs(t),nb=Math.max(1,Math.floor(W/LBIN)),bw=W/nb,bins=[],cur=null;
+  L.forEach(function(e){var b=Math.min(nb-1,Math.floor(e[0]*nb));if(!cur||cur.b!==b){cur={b:b,rows:[]};bins.push(cur);}cur.rows.push(e[1]);});
+  var mw=Math.max(2,bw-.75),x0=L.length?L[0][0]*W:0,x1=L.length?L[L.length-1][0]*W:0;
+  var s='<rect class="band" x="'+Math.max(0,Math.min(x0,W-mw)-mw/2).toFixed(1)+'" y="0" width="'+Math.max(mw,x1-x0+mw).toFixed(1)+'" height="'+LH+'"/>';
+  bins.forEach(function(g,k){var h=markH(g.rows.length);g.x=g.b*bw+bw/2;
+    s+='<rect class="mk" data-b="'+k+'" x="'+(g.b*bw).toFixed(1)+'" y="'+(LH-h).toFixed(1)+'" width="'+mw.toFixed(1)+'" height="'+h.toFixed(1)+'"/>';});
+  return {t:t,bins:bins,svg:'<svg viewBox="0 0 '+W+' '+LH+'" preserveAspectRatio="none" aria-hidden="true">'+s+'</svg>',n:L.length};
+}
 function drawLife(){
-  document.getElementById('lifeTicks').innerHTML=[Y0,1980,1990,2000,2010,2020,Y1].map(function(y){return '<span>'+y+'</span>';}).join('');
+  lifeClose();
+  if(document.getElementById('panel-life').hidden)return;   // drawn when its tab opens: the marks depend on the track's width
   var list=TAGS.filter(function(t){return t.first;}).filter(function(t){
     return (lifeMode==='all'||lifeClass(t)===lifeMode)&&(lifeKind==='all'||t.kind===lifeKind);})
     .sort(function(a,b){return (b.last-a.last)||(b.total-a.total);});
   document.getElementById('lifeCount').textContent=list.length+' of '+TAGS.length+' tags';
-  document.getElementById('lifeList').innerHTML=list.map(function(t){
-    var l=(t.first-Y0)/(Y1-Y0)*100,w=Math.max(1.2,(t.last-t.first)/(Y1-Y0)*100);
+  var W=lifeW=lifeTrackWidth();
+  /* first and last year at the ends, decades between, every other decade when narrow; none closer than LGAP pixels to another */
+  var LGAP=36,step=W/SPAN*10<LGAP+6?20:10,px=function(y){return (y-Y0)/SPAN*W;},ticks=[];
+  for(var o=0;o<step;o+=10){var tk=[];   // with every other decade, whichever set fits more between the ends
+    for(var y=Math.ceil((Y0-o)/step)*step+o;y<=Y1;y+=step)if(px(y)-LGAP/2>=LGAP&&px(y)+LGAP/2<=W-LGAP)tk.push(y);
+    if(tk.length>ticks.length)ticks=tk;}
+  document.getElementById('lifeTicks').innerHTML='<span class="t0">'+Y0+'</span>'+ticks.map(function(y){return '<span style="left:'+(px(y)/W*100).toFixed(2)+'%">'+y+'</span>';}).join('')+
+    '<span class="t1">'+Y1+'</span>';
+  lifeRows=list.map(function(t){return lifeRow(t,W);});
+  document.getElementById('lifeList').innerHTML=lifeRows.map(function(o,i){var t=o.t;
     return '<li><span class="tid">'+pill(t)+'</span>'+
-      '<span class="track"><span class="span '+lifeClass(t)+'" style="left:'+l+'%;width:'+w+'%"></span></span>'+
+      '<span class="track '+lifeClass(t)+'" tabindex="0" role="group" data-i="'+i+'" aria-label="'+esc(t.id)+': '+o.n+' RFC'+(o.n===1?'':'s')+', '+t.first+' to '+t.last+'">'+o.svg+'</span>'+
       '<em>'+t.first+'&ndash;'+t.last+'</em></li>';}).join('');
 }
 document.querySelectorAll('[data-life]').forEach(function(b){b.addEventListener('click',function(){
@@ -1260,6 +1356,102 @@ document.querySelectorAll('[data-life]').forEach(function(b){b.addEventListener(
 document.querySelectorAll('[data-lifekind]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('[data-lifekind]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
   lifeKind=b.dataset.lifekind;drawLife();});});
+var lifeRz=null;
+window.addEventListener('resize',function(){clearTimeout(lifeRz);lifeRz=setTimeout(function(){
+  if(!document.getElementById('panel-life').hidden&&lifeTrackWidth()!==lifeW)drawLife();},150);});
+
+/* the RFCs in one mark: number (to the All RFCs tab), date, title, and the reasoning for the tag, or for the
+   narrower tag through which the RFC carries it. Every RFC in the mark is listed; the card scrolls. */
+var ltip=document.createElement('div');ltip.className='lifetip';ltip.id='lifetip';ltip.setAttribute('role','dialog');ltip.setAttribute('aria-label','RFCs in this mark');ltip.hidden=true;
+document.body.appendChild(ltip);
+var lt=null,ltTimer=null;   // lt: {track, i, k}
+function lifeItem(t,r){
+  var ti=idx[t.id],direct=r[3].indexOf(ti)>=0,via=direct?[ti]:r[3].filter(function(i){return TAGS[i].path.indexOf(t.path+' / ')===0;});
+  var L=whyOf(r[0]),E=(L||[]).filter(function(e){return e[1]!=='x'&&via.indexOf(e[0])>=0;});
+  return '<div class="lt-rfc"><p class="lt-t"><a href="#" class="rfclink" data-rfcgo="'+r[0]+'" title="Open RFC '+r[0]+' on the All RFCs tab">RFC '+r[0]+'</a>'+
+    '<span class="yr">'+rDate(r)+'</span>'+esc(r[2])+'</p>'+
+    (direct?'':'<p class="lt-via">Carries it through '+via.map(function(i){return pill(TAGS[i],{short:true});}).join(' ')+'</p>')+
+    '<ul class="rsnlist">'+(E.length?E.map(reasonItem).join(''):'<li>'+(L?'No reasoning recorded for this tag.':'No reasoning recorded: the model has not tagged this RFC.')+'</li>')+'</ul></div>';
+}
+function lifeOpen(track,k){
+  clearTimeout(ltTimer);
+  var o=lifeRows[+track.dataset.i];if(!o||!o.bins[k])return;
+  if(lt&&lt.track===track&&lt.k===k&&!ltip.hidden)return;
+  if(lt){var p=lt.track.querySelector('.mk.on');if(p)p.classList.remove('on');lt.track.removeAttribute('aria-describedby');}
+  var g=o.bins[k],rows=g.rows,a=rDate(rows[0]),b=rDate(rows[rows.length-1]);
+  ltip.innerHTML='<p class="lt-head">'+pill(o.t,{short:true})+'<b>'+rows.length+' RFC'+(rows.length===1?'':'s')+'</b>'+(a===b?a:a+' &ndash; '+b)+'</p>'+
+    rows.map(function(r){return lifeItem(o.t,r);}).join('');
+  var mk=track.querySelector('.mk[data-b="'+k+'"]');if(mk)mk.classList.add('on');
+  lt={track:track,i:+track.dataset.i,k:k};track.setAttribute('aria-describedby','lifetip');
+  ltip.hidden=false;ltip.scrollTop=0;lifePlace();
+}
+/* below the mark, or above it when there is more room there; within the viewport, scrolling inside when taller */
+function lifePlace(){
+  var track=lt.track,g=lifeRows[lt.i].bins[lt.k];
+  var r=track.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
+  var cx=r.left+g.x/lifeW*r.width,below=vh-r.bottom-14,above=r.top-14;
+  ltip.style.maxHeight='';var w=ltip.offsetWidth,h=ltip.offsetHeight,up=h>below&&above>below;
+  var room=Math.max(80,up?above:below);if(h>room){ltip.style.maxHeight=room+'px';h=room;}
+  ltip.style.left=Math.max(8,Math.min(cx-w/2,vw-w-8))+'px';
+  ltip.style.top=Math.max(8,up?r.top-6-h:r.bottom+6)+'px';
+}
+function lifeClose(){
+  clearTimeout(ltTimer);if(!lt){ltip.hidden=true;return;}
+  var p=lt.track.querySelector('.mk.on');if(p)p.classList.remove('on');lt.track.removeAttribute('aria-describedby');
+  lt=null;ltip.hidden=true;
+}
+function lifeLater(){clearTimeout(ltTimer);ltTimer=setTimeout(lifeClose,250);}
+/* the mark nearest the pointer, within a few pixels: marks are narrow, so the whole track height and a little
+   either side of each mark count */
+function lifeNear(track,clientX){
+  var o=lifeRows[+track.dataset.i];if(!o)return -1;
+  var r=track.getBoundingClientRect(),x=(clientX-r.left)/r.width*lifeW,best=-1,bd=Math.max(5,LBIN*1.5);
+  o.bins.forEach(function(g,k){var d=Math.abs(g.x-x);if(d<=bd){bd=d;best=k;}});
+  return best;
+}
+var lifeList=document.getElementById('lifeList');
+lifeList.addEventListener('mousemove',function(e){
+  var tr=e.target.closest('.track');if(!tr){if(lt)lifeLater();return;}
+  var k=lifeNear(tr,e.clientX);if(k>=0)lifeOpen(tr,k);else if(lt)lifeLater();
+});
+lifeList.addEventListener('mouseleave',function(){if(lt)lifeLater();});
+lifeList.addEventListener('click',function(e){   // tap: open the nearest mark
+  var tr=e.target.closest('.track');if(!tr)return;
+  var k=lifeNear(tr,e.clientX);if(k>=0){e.stopPropagation();lifeOpen(tr,k);}
+});
+lifeList.addEventListener('focusin',function(e){
+  var tr=e.target.closest('.track');if(!tr||(lt&&lt.track===tr))return;
+  var o=lifeRows[+tr.dataset.i];if(o&&o.bins.length)lifeOpen(tr,o.bins.length-1);   // the latest mark first
+});
+lifeList.addEventListener('focusout',function(e){
+  if(lt&&e.target===lt.track&&!(e.relatedTarget&&ltip.contains(e.relatedTarget)))lifeClose();
+});
+lifeList.addEventListener('keydown',function(e){
+  var tr=e.target.closest('.track');if(!tr)return;var o=lifeRows[+tr.dataset.i],n=o?o.bins.length:0;if(!n)return;
+  var k=lt&&lt.track===tr?lt.k:n-1,nk=k;
+  if(e.key==='ArrowLeft')nk=Math.max(0,k-1);else if(e.key==='ArrowRight')nk=Math.min(n-1,k+1);
+  else if(e.key==='Home')nk=0;else if(e.key==='End')nk=n-1;
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!lt||lt.track!==tr)lifeOpen(tr,k);var a=ltip.querySelector('a,button');if(a)a.focus();return;}
+  else if(e.key==='Escape'){if(lt){e.stopPropagation();lifeClose();}return;}
+  else return;
+  e.preventDefault();lifeOpen(tr,nk);
+});
+ltip.addEventListener('mouseenter',function(){clearTimeout(ltTimer);});
+ltip.addEventListener('mouseleave',function(){lifeLater();});
+ltip.addEventListener('keydown',function(e){if(e.key==='Escape'&&lt){e.stopPropagation();var tr=lt.track;lifeClose();tr.focus({preventScroll:true});lifeClose();}});
+ltip.addEventListener('focusout',function(e){
+  if(lt&&!(e.relatedTarget&&(ltip.contains(e.relatedTarget)||e.relatedTarget===lt.track)))lifeClose();
+});
+ltip.addEventListener('click',function(e){
+  e.stopPropagation();
+  var a=e.target.closest('[data-rfcgo]');if(a){e.preventDefault();lifeClose();hideTip();openRfc(a.dataset.rfcgo);return;}
+  var g=e.target.closest('[data-goto]');if(g){lifeClose();hideTip();jumpTo([g.dataset.goto],false);}
+});
+document.addEventListener('click',function(e){if(lt&&!ltip.contains(e.target))lifeClose();});
+document.addEventListener('scroll',function(e){   // a focused track keeps its card (focus itself may scroll it into view)
+  if(!lt||(e.target.nodeType===1&&ltip.contains(e.target)))return;
+  var a=document.activeElement;if(a===lt.track||ltip.contains(a))lifePlace();else lifeClose();},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lt)lifeClose();});
 
 /* hover card: the tag's whole path, root first, with each level's kind */
 var tip=document.createElement('div');tip.className='tagtip';tip.id='tagtip';tip.setAttribute('role','tooltip');tip.hidden=true;
@@ -1293,16 +1485,101 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip();})
 var fp=document.getElementById('fullPath');fp.checked=FULL;
 fp.addEventListener('change',function(){
   FULL=fp.checked;try{localStorage.setItem('rfctags.fullPath',FULL?'1':'0');}catch(e){}
-  hideTip();drawTags();drawDetail();drawPairs();drawCorpus();drawOverlap();drawReview();drawLife();
+  hideTip();drawTags();drawDetail();drawPairs();drawCorpus();drawOverlap();drawReview();drawLife();drawLog();drawSugg();
 });
 
+/* change log: the recorded reviews (regen.py, from reviews/) */
+var LOG=D.reviews||[];
+function logTag(x,o){   // x: tag index, or the id of a tag no longer in the taxonomy
+  o=o||{};var t=typeof x==='number'?TAGS[x]:null;
+  return t?pill(t,{button:true,attr:'data-goto="'+esc(t.id)+'"',cls:o.cls||''}):'<span class="tag'+(o.cls?' '+o.cls:'')+'" title="no longer in the taxonomy">'+esc(x)+'</span>';
+}
+function logDate(s){if(!s)return '';var d=new Date(s+'T00:00:00');return isNaN(d)?esc(s):d.getDate()+' '+d.toLocaleString('en-GB',{month:'long'})+' '+d.getFullYear();}
+function drawLog(){
+  var nch=LOG.reduce(function(a,v){return a+v.changes.filter(function(c){return c[9];}).length;},0);
+  document.getElementById('logCount').textContent=LOG.length+' review'+(LOG.length===1?'':'s')+' · '+nch+' RFC'+(nch===1?'':'s')+' changed';
+  var el=document.getElementById('logBody');
+  if(!LOG.length){el.innerHTML='<p class="detail-empty">No review has been recorded.</p>';return;}
+  el.innerHTML=LOG.map(function(v){
+    var applied=v.changes.filter(function(c){return c[9];}).length,last=v.events[v.events.length-1];
+    var how=v.method==='rule'?'review by rule':(v.run&&v.run.model?'model review · '+esc(v.run.model)+(v.run.effort?' ('+esc(v.run.effort)+' effort)':''):'model review');
+    var status=v.status==='open'?'not yet decided':esc(v.status)+(last&&last.date?' '+logDate(last.date):'')+(last&&last.by?' by '+esc(last.by):'');
+    var scope=Object.keys(v.scope).map(function(k){
+      return k==='tags'?'RFCs carrying '+v.scope[k].map(function(x){return logTag(x);}).join(' or '):(k==='rfcs'?'RFCs ':'RFCs covered by reviews ')+v.scope[k].map(esc).join(', ');}).join('; ');
+    var rows=v.changes.map(function(c){
+      var rm={},ad={};c[6].forEach(function(x){rm[x[0]]=1;});c[7].forEach(function(x){ad[x[0]]=1;});
+      var before=c[3].map(function(x){return logTag(x,{cls:rm[x]?'gone':''});}).join('')||'<span class="ev">(none)</span>';
+      var after=c[4].map(function(x){return logTag(x,{cls:ad[x]?'new':''});}).join('')||'<span class="ev">(none)</span>';
+      var why='<ul class="rsnlist"><li>'+esc(c[5])+'</li>'+
+        c[6].map(function(x){return '<li class="rx"><span class="rtag">'+logTag(x[0])+'</span><span class="rrole">removed</span>'+esc(x[1])+'</li>';}).join('')+
+        c[7].map(function(x){return '<li><span class="rtag">'+logTag(x[0],{cls:x[1]==='secondary'?'sec':''})+'</span><span class="rrole">added'+(x[1]?', '+esc(x[1]):'')+'</span>'+esc(x[2])+
+          (x[3]?'<q>'+esc(x[3])+(x[4]?'<span class="rsec">&sect; '+esc(x[4])+'</span>':'')+'</q>':'')+'</li>';}).join('')+
+        c[8].map(function(n){return '<li><span class="rrole">note</span>'+esc(n)+'</li>';}).join('')+'</ul>';
+      return '<tr><td class="num"><a href="#" class="rfclink" data-rfcgo="'+c[0]+'" title="Open RFC '+c[0]+' on the All RFCs tab">'+c[0]+'</a></td><td class="yr">'+(c[1]||'')+'</td>'+
+        '<td class="ttl">'+esc(c[2])+(c[9]?'':' <span class="pill">not applied</span>')+'</td>'+
+        '<td><span class="chg">'+before+'<span class="arrow" aria-label="becomes">&rarr;</span>'+after+'</span></td></tr>'+
+        '<tr class="rsn"><td></td><td class="ycol"></td><td colspan="2">'+why+'</td></tr>';
+    }).join('');
+    return '<section class="logrev"><div class="meta">'+logDate(v.opened)+' &middot; '+how+'</div><h3>'+esc(v.title)+'</h3>'+
+      '<div class="pills"><span class="pill on-accent">'+status+'</span>'+
+        '<span class="pill">'+v.looked+' RFCs looked at</span><span class="pill">'+v.changes.length+' changes proposed</span>'+
+        '<span class="pill">'+applied+' RFCs changed</span><span class="pill">'+v.kept+' kept</span>'+
+        (v.failed?'<span class="pill">'+v.failed+' failed</span>':'')+'</div>'+
+      v.feedback.split(/\n\s*\n/).map(function(p){return '<p class="fb">'+esc(p.replace(/\s*\n\s*/g,' '))+'</p>';}).join('')+
+      '<div class="axes"><span class="lab">scope</span><span class="tagchips">'+(scope||'&mdash;')+'</span>'+
+        '<span class="lab">decision</span><ul class="dec">'+(v.events.length?v.events.map(function(e){
+          return '<li>'+logDate(e.date)+' <b>'+esc(e.action)+'</b>'+(e.by?' by '+esc(e.by):'')+(e.rfcs?', '+e.rfcs+' RFC'+(e.rfcs===1?'':'s'):'')+
+            (e.excluded.length?' (not applied: '+e.excluded.map(function(n){return 'RFC '+n;}).join(', ')+')':'')+(e.note?'. '+esc(e.note):'')+'</li>';}).join(''):'<li>Not yet decided.</li>')+'</ul></div>'+
+      (rows?'<div class="rfcs"><table><thead><tr><th>RFC</th><th class="ycol">Year</th><th>Title</th><th>Tags before &rarr; after</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'')+
+      '</section>';
+  }).join('');
+}
+document.getElementById('panel-log').addEventListener('click',function(e){
+  var a=e.target.closest('[data-rfcgo]');if(a){e.preventDefault();openRfc(a.dataset.rfcgo);return;}
+  var b=e.target.closest('[data-goto]');if(b)jumpTo([b.dataset.goto],false);});
+/* suggestions: the model's gaps, one block per suggested tag (regen.py, from rfc-tags.json) */
+var SUGG=D.suggestions||[],suggShown=100,suggOpen={},SUGG_FEW=5;
+function plural(n,w){return n.toLocaleString()+' '+w+(n===1?'':'s');}
+function drawSugg(){
+  var nr={};SUGG.forEach(function(s){s[2].forEach(function(e){nr[e[0]]=1;});});
+  document.getElementById('suggCount').textContent=plural(SUGG.length,'suggested tag')+' · '+plural(D.suggestionsRaw||0,'suggestion')+' · '+plural(Object.keys(nr).length,'RFC');
+  var el=document.getElementById('suggBody'),mb=document.getElementById('suggMore');
+  if(!SUGG.length){el.innerHTML='<p class="detail-empty">The tagger has suggested no tags.</p>';mb.hidden=true;return;}
+  var cap=Math.min(suggShown,SUGG.length);
+  el.innerHTML=SUGG.slice(0,cap).map(function(s,i){
+    var names=s[0],ex=s[1]>=0?TAGS[s[1]]:null,rf={};s[2].forEach(function(e){rf[e[0]]=1;});
+    var n=Object.keys(rf).length,all=suggOpen[i]||s[2].length<=SUGG_FEW+1,list=all?s[2]:s[2].slice(0,SUGG_FEW);
+    var rows=list.map(function(e){
+      var r=byNum[e[0]];
+      var why='<ul class="rsnlist">'+(e[1]?'<li><span class="rrole">named</span>'+esc(names[e[1]])+'</li>':'')+'<li><span class="rrole">why</span>'+esc(e[2])+'</li></ul>';
+      return '<tr><td class="num"><a href="#" class="rfclink" data-rfcgo="'+e[0]+'" title="Open RFC '+e[0]+' on the All RFCs tab">'+e[0]+'</a></td><td class="yr">'+(r?r[1]:'')+'</td>'+
+        '<td class="ttl">'+esc(r?r[2]:'')+'</td><td>'+(r?rfcTags(r):'')+'</td></tr>'+
+        '<tr class="rsn"><td></td><td class="ycol"></td><td colspan="2">'+why+'</td></tr>';
+    }).join('');
+    return '<section class="logrev"><div class="meta">suggested for '+plural(n,'RFC')+'</div><h3>'+esc(names[0])+'</h3>'+
+      ((ex||names.length>1)?'<div class="axes">'+
+        (ex?'<span class="lab">already a tag</span><span class="tagchips">'+pill(ex,{button:true,attr:'data-goto="'+esc(ex.id)+'"'})+'</span>':'')+
+        (names.length>1?'<span class="lab">also named</span><span class="tagchips">'+names.slice(1).map(function(x){return '<span class="pill">'+esc(x)+'</span>';}).join('')+'</span>':'')+
+      '</div>':'')+
+      '<div class="rfcs"><table><thead><tr><th>RFC</th><th class="ycol">Year</th><th>Title</th><th>Current tags</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      (all?'':'<button class="more" data-suggall="'+i+'">Show all '+s[2].length+'</button>')+'</div></section>';
+  }).join('');
+  mb.hidden=cap>=SUGG.length;if(!mb.hidden)mb.textContent='Show more of '+SUGG.length.toLocaleString();
+}
+document.getElementById('suggMore').addEventListener('click',function(){suggShown+=100;drawSugg();});
+document.getElementById('panel-sugg').addEventListener('click',function(e){
+  var m=e.target.closest('[data-suggall]');if(m){suggOpen[m.dataset.suggall]=1;drawSugg();return;}
+  var a=e.target.closest('[data-rfcgo]');if(a){e.preventDefault();openRfc(a.dataset.rfcgo);return;}
+  var b=e.target.closest('[data-goto]');if(b)jumpTo([b.dataset.goto],false);});
 document.querySelectorAll('.rsnToggle').forEach(function(cb){cb.checked=RSN;cb.addEventListener('change',function(){
   RSN=cb.checked;try{localStorage.setItem('rfctags.reasoning',RSN?'1':'0');}catch(e){}
   document.querySelectorAll('.rsnToggle').forEach(function(o){o.checked=RSN;});
   hideTip();drawCorpus();drawReview();
 });});
 document.getElementById('maxRfc').textContent=ROWS[ROWS.length-1][0];
-drawTags();drawDetail();drawPairs();drawCorpus();drawOverlap();drawReview();
+document.getElementById('rfcTotal').textContent=ROWS.length.toLocaleString();
+document.getElementById('yearMin').textContent=D.yearMin;document.getElementById('yearMax').textContent=D.yearMax;
+drawTags();drawDetail();drawPairs();drawCorpus();drawOverlap();drawReview();drawLog();
 document.querySelectorAll('.card>.lead').forEach(function(hd){var card=hd.parentNode;var b=document.createElement('button');b.className='fold';b.type='button';b.title='Hide the controls above the list';b.setAttribute('aria-expanded','true');
   b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   b.addEventListener('click',function(){var c=card.classList.toggle('collapsed');b.title=c?'Show the controls above the list':'Hide the controls above the list';b.setAttribute('aria-expanded',String(!c));});hd.insertBefore(b,hd.firstChild);});
