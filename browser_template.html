@@ -762,7 +762,7 @@ footer code{font-size:12px}
       <div class="card">
         <div class="card-note lead"><h2>Tags the tagger suggested</h2> <span class="note-text">Subjects the model found
           an RFC to be about but no tag to fit, named as the model named them, with its reason, most RFCs first. Names
-          that differ only in case or spacing count as one suggestion; a name that is already a tag is marked as such.
+          that differ only in case or spacing count as one suggestion; a name that names an existing tag (the whole name, or either part of a name such as &ldquo;Name (ACRONYM)&rdquo;) links to that tag.
           A suggestion is the model&rsquo;s alone: a tag joins the taxonomy only when a person adds it to
           <code>taxonomy.yaml</code>, and existing RFCs gain it only through a recorded review.</span></div>
         <div class="controls"><span class="count" id="suggCount"></span></div>
@@ -1558,7 +1558,7 @@ function drawSugg(){
     }).join('');
     return '<section class="logrev"><div class="meta">suggested for '+plural(n,'RFC')+'</div><h3>'+esc(names[0])+'</h3>'+
       ((ex||names.length>1)?'<div class="axes">'+
-        (ex?'<span class="lab">already a tag</span><span class="tagchips">'+pill(ex,{button:true,attr:'data-goto="'+esc(ex.id)+'"'})+'</span>':'')+
+        (ex?'<span class="lab">names existing tag</span><span class="tagchips">'+pill(ex,{button:true,attr:'data-goto="'+esc(ex.id)+'"'})+'</span>':'')+
         (names.length>1?'<span class="lab">also named</span><span class="tagchips">'+names.slice(1).map(function(x){return '<span class="pill">'+esc(x)+'</span>';}).join('')+'</span>':'')+
       '</div>':'')+
       '<div class="rfcs"><table><thead><tr><th>RFC</th><th class="ycol">Year</th><th>Title</th><th>Current tags</th></tr></thead><tbody>'+rows+'</tbody></table>'+

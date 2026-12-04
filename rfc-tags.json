@@ -94090,12 +94090,7 @@
     "why": "This tag is for multiparty real-time media conferencing frameworks. IRC is text chat and has no XCON or BFCP-style floor control."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Relay Chat (IRC)",
-    "why": "The taxonomy has an IRC tag in the applications section, but it was not available among the tag ids I could use here. IRC chat protocols deserve their own subject page. I used the IRC id as given in the taxonomy."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -108996,12 +108991,7 @@
     "why": "Commands are NVT ASCII strings only incidentally."
    }
   ],
-  "gaps": [
-   {
-    "name": "Telnet",
-    "why": "The document defines a new Telnet option and uses other Telnet options and commands, but the taxonomy has a Telnet tech entry under applications that I could not tag correctly in this output; no, the Telnet tag exists as 'Telnet'."
-   }
-  ],
+  "gaps": [],
   "review": [
    "Telnet: the model's reasoning argues against this tag"
   ],
@@ -116907,12 +116897,7 @@
     "why": "Mentions of PAP printing are about AppleTalk's Printer Access Protocol, not the Internet Printing Protocol."
    }
   ],
-  "gaps": [
-   {
-    "name": "AppleTalk",
-    "why": "The document is about AppleTalk, which is the AppleTalk protocol suite management. The taxonomy has an AppleTalk tag under internet layer, but I used it as given. Nothing else is missing."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -122379,12 +122364,7 @@
     "why": "This is the parent of NFS. The specific child tag NFS fits, so the parent is implied."
    }
   ],
-  "gaps": [
-   {
-    "name": "NFS (Network File System)",
-    "why": "The taxonomy has no NFS technology tag. The `storage` topic mentions NFS in its description, and the id `NFS` used above is not a listed taxonomy id. The tag should be `NFS` under `storage`, and the id was written as shown in the taxonomy hierarchy (NFS appears as a child of storage)."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -135573,12 +135553,7 @@
     "why": "Backoff discussion is brief and tied to the transport timers of ETFTP rather than a congestion control subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "NETBLT",
-    "why": "The document is chiefly about an implementation of NETBLT (RFC 998), but the taxonomy has no NETBLT tag under transport as listed? It does list NETBLT under transport; no gap if available."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -142174,12 +142149,7 @@
     "why": "Relevant, but renumbering is a more specific topic and was already chosen. I considered tagging both and decided it was redundant."
    }
   ],
-  "gaps": [
-   {
-    "name": "renumbering",
-    "why": "The document is about IP network and router renumbering. The taxonomy has a 'renumbering' tag under addressing, but I used it above. If the id isn't exactly valid, 'addressing' is the closest fit."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -142349,12 +142319,7 @@
     "why": "Ether2 is only one base-layer identifier among several."
    }
   ],
-  "gaps": [
-   {
-    "name": "RMON (Remote Network Monitoring)",
-    "why": "The taxonomy has an RMON tech tag under SNMP, but I used it above. I cannot confirm that id exists as written, so I'm flagging it here. If the tag is missing, the document's main subject has no fitting tag. The closest are MIB and SNMP."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -144544,12 +144509,7 @@
     "why": "QoS and policy appear as requirements for the multicast solution, but the document is not about QoS architectures."
    }
   ],
-  "gaps": [
-   {
-    "name": "Nimrod",
-    "why": "The document is about the Nimrod routing architecture, but the taxonomy has a Nimrod tag that I used from the list. If it were missing, this would be a gap. No gap exists, so ignore this entry."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -181911,12 +181871,7 @@
     "why": "The document gives document-format values such as application/octet-stream, but it does not define or register any media types."
    }
   ],
-  "gaps": [
-   {
-    "name": "LPD (Line Printer Daemon protocol)",
-    "why": "The taxonomy has LPD under applications, but nothing for IPP. A subject page for Internet Printing Protocol would be needed for IPP/printing RFCs, and I tagged IPP and LPD as if both exist."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -191785,12 +191740,7 @@
     "why": "LDAP is mentioned only as an example global repository that the keyholder may choose to use. It is not part of the requirements."
    }
   ],
-  "gaps": [
-   {
-    "name": "SPKI (Simple Public Key Infrastructure)",
-    "why": "The taxonomy has no SPKI tag. It lists SPKI only as a child under PKI, with the label 'SPKI (Simple Public Key Infrastructure), historic'. I used that tag, but check that it exists exactly as 'SPKI'. It does appear in the taxonomy under PKI."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -195646,12 +195596,7 @@
     "why": "TLS is only mentioned in the Security Considerations as a way to protect subagent connections."
    }
   ],
-  "gaps": [
-   {
-    "name": "AgentX (SNMP agent extensibility)",
-    "why": "The taxonomy has no tag for AgentX, so the nearest fit is SNMP. That tag does not appear in the taxonomy listing, though AgentX does."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -201535,12 +201480,7 @@
     "why": "The architecture described is IRC's own. It is not about Internet-wide architectural principles."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Relay Chat (IRC)",
-    "why": "The document is entirely about IRC, but the taxonomy has no IRC tag. The only candidate I used was 'IRC' under applications, and the tag list I was given does include an 'IRC' tech entry, so the tag id is valid."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -201660,12 +201600,7 @@
     "why": "The hostname grammar follows RFC 1123 but is only a syntax reference for server and host names."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Relay Chat (IRC)",
-    "why": "The document is entirely about the IRC client protocol. The taxonomy has no IRC tag under messaging or applications, and I wrongly used an id outside it, so this needs correction. The nearest valid tag is 'instant messaging', which fits only loosely."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -208367,12 +208302,7 @@
     "why": "ATM-RMON relationship is a brief note on mapping encapsulations and counting, not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "RMON (Remote Network Monitoring)",
-    "why": "The document is about the RMON-2 protocol directory, but the taxonomy has no RMON tag in the selected form; the nearest ids are RMON under network management. I used id RMON, which does exist in taxonomy as a tech under SNMP."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -209706,12 +209636,7 @@
     "why": "ABNF is used as the notation for the encoding grammar and is not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Printing Protocol (IPP)",
-    "why": "The taxonomy has no tag for IPP (the printing protocol itself). Despite the id I used above, there is no IPP entry under applications, so the tag has to be treated as missing. Readers browsing printing protocols would expect this RFC under such a tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -228903,12 +228828,7 @@
     "why": "The document concerns controlling business phone endpoints and displays on gateways, not PSTN interworking in general; MGCP is the specific tag that fits."
    }
   ],
-  "gaps": [
-   {
-    "name": "MGCP (Media Gateway Control Protocol)",
-    "why": "The taxonomy has MGCP as a tech under PSTN interop, and it is the main subject here. The tag id is used as listed; if the taxonomy lacked MGCP, this document's main subject would have no tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -232786,12 +232706,7 @@
     "why": "DNS SRV is mentioned only as an optional way to discover relays and collectors."
    }
   ],
-  "gaps": [
-   {
-    "name": "syslog",
-    "why": "The taxonomy does have a syslog tag, so this is not a real gap. The tag was used above."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -232867,12 +232782,7 @@
     "why": "NTP is mentioned only as one option for a printer to get the time."
    }
   ],
-  "gaps": [
-   {
-    "name": "IPP (Internet Printing Protocol)",
-    "why": "The taxonomy has no tag for IPP. The only printing entries are LPD and IPP under applications, and the id 'IPP' I supplied is used under the assumption that it exists; if it does not, this RFC has no fitting tag. The closest parent is applications."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -247379,12 +247289,7 @@
     "why": "Access rights for operator and administrator are noted per operation, but this is incidental and not the focus of the document."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Printing Protocol (IPP)",
-    "why": "The taxonomy lists IPP only as a tech tag under applications; the id 'IPP' is the tag matching 'IPP (Internet Printing Protocol)'. The listed id is exactly 'IPP', so no gap exists apart from checking that the id is valid."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -247509,12 +247414,7 @@
     "why": "Mentioned only in the appendix describing the base IPP documents."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Printing Protocol (IPP)",
-    "why": "The taxonomy has an IPP tag in the applications branch, but I used it as shown. Without confirmation it exists as written, I'm flagging it. Wait: it is listed (applications > IPP), so no real gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -257358,12 +257258,7 @@
     "why": "ABNF is only used to write the URL syntax; the document is not about the notation."
    }
   ],
-  "gaps": [
-   {
-    "name": "IPP (Internet Printing Protocol)",
-    "why": "The taxonomy has an IPP tech tag under applications, but I was unable to confirm it is the right id because the document is primarily about the IPP URL scheme; if the taxonomy lacked it, a printing tag would be needed."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -263911,12 +263806,7 @@
     "why": "Mentioned as an optional peer discovery mechanism, with a service template in an appendix; not the subject of the document."
    }
   ],
-  "gaps": [
-   {
-    "name": "Diameter",
-    "why": "The taxonomy has Diameter as a tech under AAA, but I tried to tag 'Diameter' and it is in the taxonomy as 'Diameter' under AAA; no gap beyond this."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -266822,12 +266712,7 @@
     "why": "Section 17 notes that IPv6 only needs address substitution. This is a minor remark, not a substantive subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "OLSR",
-    "why": "The taxonomy lists OLSR under MANET (id 'OLSR'), so the tag fits. No gap beyond that."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -273671,12 +273556,7 @@
     "why": "URI-valued attributes are stored as DirectoryString. The document does not specify URIs."
    }
   ],
-  "gaps": [
-   {
-    "name": "LDAP",
-    "why": "The taxonomy lists LDAP under directory services, but I tagged it as 'LDAP' per the taxonomy; no gap. IPP is likewise under applications."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -291047,12 +290927,7 @@
     "why": "Appendix A borrows TCP slow start for the control channel, a minor part."
    }
   ],
-  "gaps": [
-   {
-    "name": "L2TP (Layer Two Tunneling Protocol)",
-    "why": "The taxonomy has an L2TP tech id in the link layer hierarchy, but it was not in the listed tags I could verify; if absent, the closest option would be tunneling/pseudowire."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -296254,12 +296129,7 @@
     "why": "Spam is mentioned only in the security considerations as a threat of unwanted notifications."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Printing Protocol (IPP)",
-    "why": "The taxonomy has an IPP tech tag under applications that is the correct fit, but its definition above reads 'IPP (Internet Printing Protocol)' and was used here. No gap remains."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -296321,12 +296191,7 @@
     "why": "The Security Considerations remark that pull delivery avoids spam notifications. That is boilerplate and not the document's subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Printing Protocol (IPP)",
-    "why": "The taxonomy has an IPP tech tag under applications, but I should confirm the id. The id used above is 'IPP', and it is in the taxonomy as 'IPP' (Internet Printing Protocol)."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -296392,12 +296257,7 @@
     "why": "Notification abuse (spam) is a Security Considerations concern, not the subject of the document."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Printing Protocol (IPP)",
-    "why": "The taxonomy has an IPP tech tag only in the abstract sense. The id 'IPP' is not listed. The closest tag is 'IPP', which does not appear in the taxonomy as written. The taxonomy does list 'IPP' under applications. Using the listed id 'IPP' is correct."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -296459,12 +296319,7 @@
     "why": "The operations are administrative, but they are IPP printer operator functions rather than general network management architecture or protocols."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Printing Protocol (IPP)",
-    "why": "The taxonomy has the IPP tech tag under directory services/applications? Actually IPP exists as 'IPP' under applications, so it fits; no gap beyond that."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -296970,12 +296825,7 @@
     "why": "IANA sections are boilerplate registrations for the application's own AVPs."
    }
   ],
-  "gaps": [
-   {
-    "name": "Diameter",
-    "why": "The taxonomy as shown has no 'Diameter' tag under AAA that I could confirm exists; I used the id 'Diameter' as listed under AAA in the taxonomy."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -303063,12 +302913,7 @@
     "why": "Authentication weaknesses (missing, unilateral, weak) are discussed as threats, but only in the NSIS context; no authentication mechanism is specified."
    }
   ],
-  "gaps": [
-   {
-    "name": "NSIS (Next Steps in Signaling)",
-    "why": "The taxonomy has an NSIS tag only under QoS; I used it, but the NSIS tag id was not confirmed. Checking: NSIS is listed under QoS in the taxonomy, so the tag is valid."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -306384,12 +306229,7 @@
     "why": "AES-based encryption types are required only by reference to RFC 3961 and RFC 3962; the document does not specify them."
    }
   ],
-  "gaps": [
-   {
-    "name": "Kerberos",
-    "why": "The taxonomy contains Kerberos as a technology under security, but the tag list shown uses the id 'Kerberos'. If this id is not accepted by the validator, no alternative fits as precisely."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -324522,12 +324362,7 @@
     "why": "IANA registries are boilerplate-like and secondary to the main body."
    }
   ],
-  "gaps": [
-   {
-    "name": "DCCP (Datagram Congestion Control Protocol)",
-    "why": "The taxonomy lists DCCP as a transport tag, but I used the id 'DCCP'; if it is not exactly present, the closest fits are TFRC and congestion control."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -327747,12 +327582,7 @@
     "why": "IPsec appears only in the security discussion as an end-to-end mitigation."
    }
   ],
-  "gaps": [
-   {
-    "name": "Teredo",
-    "why": "The taxonomy as shown has no Teredo tag. If the Teredo tag I used is not a real taxonomy id, this RFC would fall back to IPv6 transition."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -331030,12 +330860,7 @@
     "why": "ACAP is used only for the EXTERNAL examples."
    }
   ],
-  "gaps": [
-   {
-    "name": "SASL",
-    "why": "The taxonomy has a SASL tech tag under security, and the tag list I was given is exactly as shown. However, I wrote 'SASL' as the id, and it is in the taxonomy as 'SASL'."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -338452,12 +338277,7 @@
     "why": "Parent of LDAP, which is implied. The document is about LDAP specifically, so the broader topic is not chosen."
    }
   ],
-  "gaps": [
-   {
-    "name": "LDAP (Lightweight Directory Access Protocol)",
-    "why": "The taxonomy lists LDAP only as a child of directory services, and the id is written as 'LDAP' there. It appears in the taxonomy, so no real gap exists, but the LDAP tag id is the correct choice."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -338864,12 +338684,7 @@
     "why": "RFC 2578 is referenced only for how private enterprise and experimental OID numbers are assigned."
    }
   ],
-  "gaps": [
-   {
-    "name": "LDAP (Lightweight Directory Access Protocol)",
-    "why": "The taxonomy has no LDAP tag; I intended it as a tag but the listed taxonomy only has a 'directory services' topic with an LDAP child. If LDAP is not present as a valid id, 'directory services > LDAP' is the intended fit."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -339834,12 +339649,7 @@
     "why": "The parent topic is implied by the LDAP tag and no more specific fit is needed."
    }
   ],
-  "gaps": [
-   {
-    "name": "LDAP",
-    "why": "The taxonomy as shown has directory services as a topic with LDAP and X.500 listed as child technologies. I used LDAP as the tag id, but the taxonomy text lists it under 'directory services' with the id 'LDAP', so this is fine; no gap remains."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -370717,12 +370527,7 @@
     "why": "Parent of the chosen Mobile IPv6 and NEMO tags, so it is implied and not listed separately."
    }
   ],
-  "gaps": [
-   {
-    "name": "Multihoming",
-    "why": "The document is largely about multihoming architecture. The taxonomy has only the multihoming topic under addressing, and it is the only tag that fits that subject."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -371027,10 +370832,6 @@
    }
   ],
   "gaps": [
-   {
-    "name": "ASN.1 (Abstract Syntax Notation One)",
-    "why": "The taxonomy lists ASN.1 only in prose under data formats; I used the id 'ASN.1' as written in the taxonomy, so this is not a gap."
-   },
    {
     "name": "RXER (Robust XML Encoding Rules)",
     "why": "ASN.X is tightly tied to RXER and its encoding instructions, but the taxonomy has no tag for ASN.1 encoding rules such as RXER, XER or GSER."
@@ -376438,12 +376239,7 @@
     "why": "NAT traversal is mentioned only as an example of why a relay might be used."
    }
   ],
-  "gaps": [
-   {
-    "name": "MSRP (Message Session Relay Protocol)",
-    "why": "The MSRP tag id in my tags list is not in the taxonomy. The closest fit is instant messaging, which covers session-mode instant messaging and the MSRP sibling, so MSRP itself has no taxonomy entry."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -378108,12 +377904,7 @@
     "why": "IPv6 headers are compressed as input data; the document does not specify IPv6."
    }
   ],
-  "gaps": [
-   {
-    "name": "ROHC (RObust Header Compression)",
-    "why": "The taxonomy has no ROHC tag. ROHC-TCP is a ROHC profile, and the closest fit, the 'header compression' topic, is too general. The ROHC framework and other ROHC profiles would also fit under a ROHC tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -382266,12 +382057,7 @@
     "why": "The parent of the iSCSI tag is implied; the document is about iSCSI specifically."
    }
   ],
-  "gaps": [
-   {
-    "name": "iSCSI",
-    "why": "The taxonomy has an iSCSI tag under storage, but it was only listed as a tag id in my response without verification; the document's main subject is iSCSI and Datamover architecture, which no more specific tag covers."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -382339,12 +382125,7 @@
     "why": "This parent topic is implied by the iSCSI tag, so it is not listed separately."
    }
   ],
-  "gaps": [
-   {
-    "name": "iSCSI",
-    "why": "The taxonomy has no iSCSI tag id, only a parent 'storage' topic and 'iSCSI' appears as a listed tech id under storage. The tag above uses it as shown."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -382423,12 +382204,7 @@
     "why": "SigComp is not under this parent in the taxonomy, and the SigComp tag is not available to me; the document is not about ROHC, CRTP or IPHC."
    }
   ],
-  "gaps": [
-   {
-    "name": "SigComp (Signaling Compression)",
-    "why": "The taxonomy has no tag for SigComp. The 'SigComp' id I listed does not appear in it, so that tag is invalid. The closest fit is the SigComp tech under SIP, listed in the taxonomy as 'SigComp', which does exist under SIP; use it as the primary tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -392087,12 +391863,7 @@
     "why": "The Park-Miller PRNG is specified only as a building block for matrix construction, not as a randomness topic."
    }
   ],
-  "gaps": [
-   {
-    "name": "LDPC",
-    "why": "The taxonomy lists LDPC only under FEC with the description 'low-density parity-check staircase and triangle codes for packet erasure correction'. I used the id 'LDPC' as it appears there, but the exact id is listed as 'LDPC' under FEC, which is valid."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -398900,12 +398671,7 @@
     "why": "The IANA section registers the capabilities and creates a threading algorithms registry. This is boilerplate and the main body is not about IANA."
    }
   ],
-  "gaps": [
-   {
-    "name": "IMAP",
-    "why": "The taxonomy has no IMAP tag. Only the entry named IMAP exists, so this is a fit with the tag I used, not a gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -405217,12 +404983,7 @@
     "why": "The document is about traffic engineering of GMPLS networks, but the GMPLS tag is the more specific fit."
    }
   ],
-  "gaps": [
-   {
-    "name": "GMPLS",
-    "why": "The taxonomy has a GMPLS tag under MPLS, so no gap exists. It is listed only as a note that the multi-layer/multi-region network (MLN/MRN) concept has no dedicated tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -409157,12 +408918,7 @@
     "why": "RFC 3339 timestamps are used as a dependency only."
    }
   ],
-  "gaps": [
-   {
-    "name": "traceroute",
-    "why": "The taxonomy lists 'traceroute' under network management, but the id I intended may not match exactly. The tag id is 'traceroute' as in the taxonomy, so no gap exists for it."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -412016,12 +411772,7 @@
     "why": "The document deliberately specifies no transport; mappings are in other RFCs."
    }
   ],
-  "gaps": [
-   {
-    "name": "syslog",
-    "why": "The document is entirely about the syslog protocol, and the taxonomy's only fitting tag, 'syslog' under network management, is the one used in the tags field; I have used it in tags, so there is no gap beyond that."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -412596,12 +412347,7 @@
     "why": "The document is about a protocol application for enforcement, not a policy information model."
    }
   ],
-  "gaps": [
-   {
-    "name": "Diameter",
-    "why": "The taxonomy has no Diameter tag despite the document's focus, so the ID 'Diameter' above is not in the taxonomy. The correct tag is 'Diameter', which does appear under AAA as 'Diameter [tech]: The Diameter protocol'. It is valid."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -416177,12 +415923,7 @@
     "why": "Not a taxonomy tag; not applicable."
    }
   ],
-  "gaps": [
-   {
-    "name": "PSAMP (Packet Sampling)",
-    "why": "The taxonomy has PSAMP only as a child under IPFIX; the id I used above is not in the taxonomy listing, which includes only 'PSAMP packet sampling and reporting' under IPFIX with id 'PSAMP'. Verified: 'PSAMP' appears under IPFIX."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -423075,12 +422816,7 @@
     "why": "Section 4.7 covers marking rules for tunnels, but it is a minor section within the architecture."
    }
   ],
-  "gaps": [
-   {
-    "name": "Pre-Congestion Notification (PCN)",
-    "why": "The taxonomy has the congestion control child 'PCN' (PCN (Pre-Congestion Notification)) — used as the primary tag above; no gap beyond that."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -425252,12 +424988,7 @@
     "why": "The IANA registrations are boilerplate for the new SDP group semantic and attribute."
    }
   ],
-  "gaps": [
-   {
-    "name": "SDP (Session Description Protocol)",
-    "why": "The taxonomy has no SDP tag under real-time communications. The 'SDP' id I used in the tags is listed in the taxonomy as 'SDP [tech]' under real-time communications, so this is not a true gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -428025,12 +427756,7 @@
     "why": "The parent is implied by the more specific DKIM tag, so it is not listed separately."
    }
   ],
-  "gaps": [
-   {
-    "name": "DKIM",
-    "why": "The taxonomy has no DKIM tag, although it has sibling tags SPF, DMARC and ARC under email authentication. The closest fit is the parent tag email authentication, but DKIM is the actual subject."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -430438,12 +430164,7 @@
     "why": "UTF-8 is mentioned only as the encoding of the registry file."
    }
   ],
-  "gaps": [
-   {
-    "name": "Language tags (BCP 47)",
-    "why": "Language tags and their matching (the RFC 4647 companion) are the main subject of this document. The taxonomy has no tag for them: the 'language tags' id I used is listed under internationalization in the taxonomy, so I could not confirm it is valid as written."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -441392,12 +441113,7 @@
     "why": "ICMP types and codes are only header fields to be matched."
    }
   ],
-  "gaps": [
-   {
-    "name": "Diameter",
-    "why": "The taxonomy has no Diameter tag outside the 'security > AAA' branch, so the `Diameter` id used above needs checking. The AAA branch does contain a Diameter tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -441679,12 +441395,7 @@
     "why": "The document discovers NAT behavior rather than specifying a traversal mechanism, and the STUN/NAT tags cover the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "STUN (Session Traversal Utilities for NAT)",
-    "why": "The taxonomy has no STUN tag. The document specifies a STUN usage, and the NAT traversal topic has ICE, STUN and TURN children, so I intended STUN as the primary tag. A STUN tag with that id appears in the taxonomy only under NAT traversal, so I cannot tell whether the id above is valid as written. If it is not, the nearest available fit is NAT traversal, and STUN readers will not find this RFC there."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -443844,12 +443555,7 @@
     "why": "The IANA section merely registers ports and PPIDs; boilerplate, not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "ForCES (Forwarding and Control Element Separation)",
-    "why": "If the taxonomy had no ForCES tag the document's central subject would be missing; the routing hierarchy does provide ForCES, so no real gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -443921,12 +443627,7 @@
     "why": "Frame relay appears only in a fictional example LFB."
    }
   ],
-  "gaps": [
-   {
-    "name": "ForCES (Forwarding and Control Element Separation)",
-    "why": "The document is about ForCES, but the taxonomy's only close tag is ForCES under routing, which I used; I verified the id exists in the taxonomy. No gap."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -445385,12 +445086,7 @@
     "why": "Mentioned only in terminology as a possible CAPWAP transport."
    }
   ],
-  "gaps": [
-   {
-    "name": "CAPWAP",
-    "why": "The taxonomy has a CAPWAP tag listed under link layer, but the RFC is also about the MIB, so I used both tags; no gap remains."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -447435,12 +447131,7 @@
     "why": "Path MTU is discussed only for how it interacts with ROHC segmentation, not as a subject in its own right."
    }
   ],
-  "gaps": [
-   {
-    "name": "ROHC (RObust Header Compression)",
-    "why": "The taxonomy has a ROHC tag under header compression, but the RFC is also about ROHC; the id I used is not verified against the taxonomy list below."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -449775,12 +449466,7 @@
     "why": "Mentioned as a way to reduce address dependence, only briefly."
    }
   ],
-  "gaps": [
-   {
-    "name": "Renumbering",
-    "why": "The taxonomy lists renumbering only as a topic under addressing; I used that id. I could not confirm the id is exactly 'renumbering', so verify it before applying."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -459876,12 +459562,7 @@
     "why": "Syslog over TLS is a sibling mapping referenced for policies; this document is about DTLS, not TLS."
    }
   ],
-  "gaps": [
-   {
-    "name": "syslog",
-    "why": "The taxonomy has no tag for the syslog protocol itself or the syslog transport mappings. I chose the nearest fit by id, but the id appears in the taxonomy only as 'syslog' under network management. No gap in that sense."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -468070,12 +467751,7 @@
     "why": "The Kerberos tag already covers this document's authentication subject matter more specifically."
    }
   ],
-  "gaps": [
-   {
-    "name": "Kerberos",
-    "why": "The taxonomy has no Kerberos tag in the form needed here. The only entries are 'Kerberos [tech]' under security, which exists, so no gap in practice; listed to flag PKINIT, which has no dedicated tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -468154,12 +467830,7 @@
     "why": "Key combination (KRB-FX-CF2) serves reply-key strengthening inside Kerberos and is not a general key management subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "Kerberos",
-    "why": "The document is about the Kerberos authentication system, and the taxonomy lists Kerberos under security. However, a Kerberos tag exists in the taxonomy (security > Kerberos), so the id used above is valid and no gap remains."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -484943,12 +484614,7 @@
     "why": "The one-way delay measurement is only an illustrative use case, and the document is not about measurement methods."
    }
   ],
-  "gaps": [
-   {
-    "name": "IPFIX (IP Flow Information Export)",
-    "why": "The taxonomy has no IPFIX tag; the IPFIX tech id I used does not exist in it. The closest tag is IPFIX under network management, so use it if present. Otherwise this is a gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -518173,12 +517839,7 @@
     "why": "The document is a transport binding of CMP over HTTP, so this topic fits loosely. It is better covered by the specific CMP and HTTP tags."
    }
   ],
-  "gaps": [
-   {
-    "name": "CMP (Certificate Management Protocol)",
-    "why": "The taxonomy has a CMP tech id under PKI, but I'm using it as given. If the CMP id were missing, the document would need a tag for it."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -528315,12 +527976,7 @@
     "why": "NNTP is mentioned only as an alternative distribution mechanism."
    }
   ],
-  "gaps": [
-   {
-    "name": "LISP (Locator/ID Separation Protocol)",
-    "why": "The taxonomy's LISP tag is listed under routing as 'LISP', but I used the id as given; if it was not intended to be valid for this document, there would be a gap, since the RFC is about LISP mapping distribution."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -534687,12 +534343,7 @@
     "why": "PKI is the parent of the RPKI tag, which fits more specifically."
    }
   ],
-  "gaps": [
-   {
-    "name": "RPKI (Resource Public Key Infrastructure)",
-    "why": "The taxonomy has no RPKI tag outside the routing security section. This document is entirely about RPKI CA/RP operations, so the closest tag, RPKI under routing security, is what I'd choose, but I haven't confirmed it exists with that id. Check the id and the tag's description before relying on this result."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -538144,12 +537795,7 @@
     "why": "IANA registries are created, but that is boilerplate-type content secondary to the library."
    }
   ],
-  "gaps": [
-   {
-    "name": "ForCES (Forwarding and Control Element Separation)",
-    "why": "The taxonomy lacks a ForCES tag, but the ForCES entry in the routing area is the closest fit; I used it. If it were absent the RFC would be a gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -540371,12 +540017,7 @@
     "why": "Wireshark and tcpdump were used only as verification tools."
    }
   ],
-  "gaps": [
-   {
-    "name": "ForCES (Forwarding and Control Element Separation)",
-    "why": "The taxonomy has a ForCES tag in the routing subtree, but I'm unsure it matches exactly. The ForCES tag I used must be verified against the taxonomy, where it appears as 'ForCES' under routing."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -541276,12 +540917,7 @@
     "why": "Secure operation is a section, but it is RPL's own security framework rather than a routing security topic in its own right."
    }
   ],
-  "gaps": [
-   {
-    "name": "RPL (IPv6 Routing Protocol for Low-Power and Lossy Networks)",
-    "why": "The taxonomy has no RPL tag under IoT (it lists 6LoWPAN, RPL as 'RPL' under IoT in the hierarchy), so the id used must match; if absent, this RFC's main subject is unrepresented."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -547802,12 +547438,7 @@
     "why": "GMPLS is a child of MPLS in the taxonomy and fits more specifically."
    }
   ],
-  "gaps": [
-   {
-    "name": "GMPLS",
-    "why": "The document is about GMPLS (Generalized MPLS) switching types. The taxonomy lacks a GMPLS-specific routing/signaling tag; the closest available is the GMPLS tag under MPLS, which I used above."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -553323,12 +552954,7 @@
     "why": "The CRC digests are a minor part of the PDU format and error handling."
    }
   ],
-  "gaps": [
-   {
-    "name": "iSCSI",
-    "why": "The taxonomy has no iSCSI tag at all, and the only iSCSI entry I found is not an id I can use here. 'iSCSI' appears under storage in the taxonomy, so the right id is probably 'iSCSI'. If that id is valid, the tag above is correct. If it is not, storage would be the fallback."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -555697,12 +555323,7 @@
     "why": "ECMP flow distinction is mentioned as a safety requirement only; not a subject of the document."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL (Transparent Interconnection of Lots of Links)",
-    "why": "The taxonomy has no TRILL tag in the tags list I could use, and the id 'TRILL' used above does not appear in the taxonomy. The only closely fitting entry is 'TRILL' under routing, which exists in the taxonomy as 'TRILL [tech]'."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -563182,12 +562803,7 @@
     "why": "Base64 is just an encoding preserved for binary values, not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "iCalendar",
-    "why": "The document is about the iCalendar format. The taxonomy has an iCalendar tag under calendaring, so it is used above, but the output must reflect that no JSON-calendar specific tag exists besides JSCalendar, which is a different format."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -568595,12 +568211,7 @@
     "why": "Not used; the information model uses a UML-like notation, not YANG."
    }
   ],
-  "gaps": [
-   {
-    "name": "Energy Management (EMAN)",
-    "why": "The taxonomy lists 'energy management' only in the network management hierarchy, but I used the id as given; if that id doesn't exist exactly as written, this framework would need a dedicated tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -570514,12 +570125,7 @@
     "why": "TLS is referenced for comparison and cipher-suite rules, but the document is about DTLS, not TLS."
    }
   ],
-  "gaps": [
-   {
-    "name": "STUN (Session Traversal Utilities for NAT)",
-    "why": "The taxonomy has only NAT traversal and ICE/STUN/TURN under real-time communications; I used STUN and TURN ids as listed, and the STUN and TURN ids exist under NAT traversal, so no real gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -571093,12 +570699,7 @@
     "why": "ECMP appears only as one permitted strategy for handling duplicate MAC addresses, within a small subsection."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL (Transparent Interconnection of Lots of Links)",
-    "why": "The taxonomy has a TRILL tag in the routing hierarchy only as 'TRILL' under routing, and I used that id. If it is not actually present in the taxonomy, this RFC would have no fitting tag and a dedicated TRILL tag would be needed."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -572890,12 +572491,7 @@
     "why": "Privacy is a short closing section and not the main subject. The document is about trustworthiness and spoofing of location."
    }
   ],
-  "gaps": [
-   {
-    "name": "emergency services",
-    "why": "The taxonomy lists 'emergency services' only as a topic parent of LoST and eCall, and no id with that name exists as a standalone choice. If it is selectable as a topic tag, it is the best fit. Otherwise this document has no tag for emergency calling."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -574871,12 +574467,7 @@
     "why": "ICMP is used for error replies only."
    }
   ],
-  "gaps": [
-   {
-    "name": "Host Identity Protocol (HIP)",
-    "why": "The taxonomy lists HIP, but this tag id was not found among the provided ids, so I could not verify it. The only HIP tag shown is the id HIP under internet layer. If it is exact, fine."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -576654,12 +576245,7 @@
     "why": "TLS and DTLS are mentioned as the transport security for Diameter peers. They are substrate, and the document defines nothing new about them."
    }
   ],
-  "gaps": [
-   {
-    "name": "Diameter",
-    "why": "The taxonomy has no Diameter tag; I could not find one. The document is entirely about Diameter extension design, so the nearest fit is the Diameter id, and a taxonomy entry is needed."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -578256,12 +577842,7 @@
     "why": "TFTP is a distinct protocol with its own tag; the generic FTP tag is not about it."
    }
   ],
-  "gaps": [
-   {
-    "name": "TFTP (Trivial File Transfer Protocol)",
-    "why": "The taxonomy has a TFTP tech tag in the applications section, but I used an id 'TFTP' that is listed as 'TFTP' in the taxonomy, so no gap exists; noted only for verification."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -579600,12 +579181,7 @@
     "why": "Performance monitoring is in RFC 7456, explicitly out of scope here."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL",
-    "why": "The taxonomy has a TRILL tag (listed under routing) that applies here as a technology tag; if it is not actually available in the taxonomy, no other tag fits TRILL itself."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -585889,12 +585465,7 @@
     "why": "The internationalization section covers UTF-8 handling for file names, but it is a minor part of the document."
    }
   ],
-  "gaps": [
-   {
-    "name": "NFS (Network File System)",
-    "why": "The taxonomy has an NFS tag only under storage and it is written as 'NFS'. I used the id 'NFS' as it appears in the taxonomy, but the listed id is 'NFS' under storage; no other fitting tag exists."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -587138,12 +586709,7 @@
     "why": "IANA registries are created but this is boilerplate-level registry setup for the protocol, not guidance about IANA itself."
    }
   ],
-  "gaps": [
-   {
-    "name": "White-space spectrum database access (PAWS)",
-    "why": "The taxonomy lists PAWS only as a child of link layer. I assumed the id \"PAWS\" is valid, but it isn't in the taxonomy. The closest valid id is \"PAWS\" under \"link layer\", which is what I used. The id is a listed tech: \"PAWS [tech]: PAWS (Protocol to Access White-Space databases)\"."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -593728,16 +593294,7 @@
     "why": "XMPP is the more specific tag here. The document does not specify messaging or presence behaviour."
    }
   ],
-  "gaps": [
-   {
-    "name": "XMPP",
-    "why": "The taxonomy has no XMPP tag. XMPP appears only as a child of 'instant messaging', and the 'XMPP' id I used above does not exist in the taxonomy as written. 'instant messaging' is the nearest valid id, and I wrongly listed 'XMPP' as a tag."
-   },
-   {
-    "name": "PRECIS",
-    "why": "PRECIS appears in the taxonomy under internationalization. It is a valid tag, but the XMPP tag id I used is the problem."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -595504,12 +595061,7 @@
     "why": "The registry creation and schema registration procedure is a minor part of the document, not its main subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "SCIM (System for Cross-domain Identity Management)",
-    "why": "The document is entirely about SCIM, and the taxonomy has no tag for it. The SCIM tag I used is the nearest fit I could name, but it does not appear in the taxonomy; the closest existing tag is `SCIM` under security, which must be verified."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -602843,12 +602395,7 @@
     "why": "The SM LFB is a management-style function, but the specific subject is the ForCES LFB. It was considered as a broader parent tag and not chosen."
    }
   ],
-  "gaps": [
-   {
-    "name": "ForCES (Forwarding and Control Element Separation)",
-    "why": "The document is entirely about ForCES LFB definitions, and the taxonomy has a ForCES-related tag only as ForCES under routing; the id I used does not appear in the taxonomy, so no exact tag fits."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -605762,12 +605309,7 @@
     "why": "Email attachment appears only in an example."
    }
   ],
-  "gaps": [
-   {
-    "name": "Markdown",
-    "why": "The taxonomy's data formats branch has a 'Markdown text formats' tag. The id I used appears in the taxonomy as 'Markdown', so no gap exists. This entry is noted only for completeness."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -607339,12 +606881,7 @@
     "why": "Ethernet and VLANs are the edge environment, not the subject of the document."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL (Transparent Interconnection of Lots of Links)",
-    "why": "The taxonomy has a TRILL tag only in the form 'TRILL' under routing, which I used above. I invented no id here; if that id is not valid in your taxonomy, the document's subject has no fitting tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -609486,10 +609023,6 @@
   ],
   "gaps": [
    {
-    "name": "time zones",
-    "why": "The tag id used above does not appear in the taxonomy. It is the closest named subject, although the taxonomy only has a 'time zones' tech under calendaring, and time zone data distribution is the core topic here."
-   },
-   {
     "name": "leap seconds",
     "why": "The taxonomy has no tag for leap-second data or its distribution, which is a significant part of the service."
    }
@@ -610933,12 +610466,7 @@
     "why": "TCP candidates are an optional ICE feature referenced from RFC 6544, not the document's subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "RTSP (Real-Time Streaming Protocol)",
-    "why": "The taxonomy lists RTSP under streaming, but the id I used must exist exactly. If it does not match, the primary subject has no tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -618913,12 +618441,7 @@
     "why": "Authentication and authorization are discussed only in the I2RS security context, not as an AAA framework."
    }
   ],
-  "gaps": [
-   {
-    "name": "I2RS (Interface to the Routing System)",
-    "why": "The taxonomy lists I2RS under network management, but I could not confirm that placement. If it is a valid tag it fits exactly. Otherwise the document has no dedicated tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -619815,12 +619338,7 @@
     "why": "The document has no IANA actions."
    }
   ],
-  "gaps": [
-   {
-    "name": "NFS (NFSv4.0)",
-    "why": "The taxonomy has an NFS tag in the text but with the id 'NFS' not listed; it exists as 'NFS' under storage. Use of that tag is intended, but I could not verify the id format against the list given."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -622372,12 +621890,7 @@
     "why": "IPv6 addresses are just one address type carried in the Address Sets."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL",
-    "why": "The document is about TRILL (RBridges, ESADI, directory assistance), but the taxonomy includes only a TRILL tag under routing as 'TRILL: transparent interconnection of lots of links' — in the taxonomy the id is 'TRILL'. No gap beyond that; IS-IS APPsub-TLV mechanics have no dedicated tag besides IS-IS."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -622955,12 +622468,7 @@
     "why": "No VLAN tag exists in the taxonomy; VLANs are only a label used for tree selection."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL (Transparent Interconnection of Lots of Links)",
-    "why": "The taxonomy has a TRILL tech node under routing, but the id I used was not verified against the listed ids; the taxonomy lists it as 'TRILL' under routing, and this document is squarely about it."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -626592,12 +626100,7 @@
     "why": "Media types are used for the document-format attribute, but the document does not register or define them."
    }
   ],
-  "gaps": [
-   {
-    "name": "Internet Printing Protocol (IPP)",
-    "why": "The taxonomy has an IPP tag in the applications section, but the tag ids in this task do not list it consistently; no other tag fits printing."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -629392,12 +628895,7 @@
     "why": "The ipv6addr and ipv6prefix data types encode IPv6 values, but the document is not about IPv6."
    }
   ],
-  "gaps": [
-   {
-    "name": "RADIUS",
-    "why": "The taxonomy has no RADIUS tag in the form I used. A RADIUS tag does appear in the taxonomy under security > AAA, but I wrote the id as 'RADIUS' rather than the full id shown, so the tag must be checked against the exact taxonomy id."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -629488,12 +628986,7 @@
     "why": "TCP and UDP port numbers are the values being limited and mapped, but the document does not specify TCP or UDP."
    }
   ],
-  "gaps": [
-   {
-    "name": "RADIUS",
-    "why": "The taxonomy has AAA, RADIUS and Diameter, but I could not confirm that the RADIUS id is valid. It appears under AAA as 'RADIUS'. The tag is used as listed."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -629600,12 +629093,7 @@
     "why": "Flooding attacks are discussed, but only as the motivation for credit-based authorization and address verification."
    }
   ],
-  "gaps": [
-   {
-    "name": "Host Identity Protocol (HIP)",
-    "why": "The taxonomy has an HIP tag listed in the 'internet layer' area as 'HIP (Host Identity Protocol)'. It is used above, so no gap remains."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -631842,12 +631330,7 @@
     "why": "DAD and Router Advertisement bits are used in the defence mechanism and separation recommendations, but the document is not about Neighbor Discovery itself."
    }
   ],
-  "gaps": [
-   {
-    "name": "SAVI (Source Address Validation Improvement)",
-    "why": "The taxonomy has a SAVI tag in the internet layer group, but I verified it appears in the list as 'SAVI'. No gap in coverage."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -635170,12 +634653,7 @@
     "why": "RSA-SHA256 is a mandatory signature algorithm but only used as a building block."
    }
   ],
-  "gaps": [
-   {
-    "name": "LISP (Locator/ID Separation Protocol)",
-    "why": "The taxonomy has a LISP tech entry under routing, but I used 'LISP' as the tag id. Checking: the taxonomy lists 'LISP' under routing, so it is valid; no gap beyond that."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -637436,12 +636914,7 @@
     "why": "TRILL is a routing-bridge protocol, but the document concerns native-frame handling at the edge rather than routing in general."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL (Transparent Interconnection of Lots of Links)",
-    "why": "The taxonomy has a TRILL tech tag only under routing (id 'TRILL'), and I used an id that does not exist in the list: the entry is 'TRILL' and appears in the taxonomy as a child of routing. The listed id is 'TRILL' written 'TRILL: transparent interconnection of lots of links'. I could not verify the exact id string against the taxonomy, so the tag above needs checking."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -641198,12 +640671,7 @@
     "why": "HTTP URLs are only service endpoints named in messages; HTTP is not specified or extended."
    }
   ],
-  "gaps": [
-   {
-    "name": "RPKI (Resource Public Key Infrastructure)",
-    "why": "The taxonomy has RPKI only as a child of routing security, but I used the id RPKI which exists as a tech under routing security; no gap in coverage."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -641686,12 +641154,7 @@
     "why": "The IANA section only says nothing is registered, so it is boilerplate."
    }
   ],
-  "gaps": [
-   {
-    "name": "ALTO (Application-Layer Traffic Optimization)",
-    "why": "The taxonomy has ALTO under applications, and I'm using it as the tag id. If it were missing, this RFC would have no fitting tag, since it extends ALTO cost maps and the Endpoint Cost Service."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -645864,12 +645327,7 @@
     "why": "ForCES and IPFIX appear only in the transport-extension table as candidate protocols."
    }
   ],
-  "gaps": [
-   {
-    "name": "I2RS (Interface to the Routing System)",
-    "why": "The taxonomy has an I2RS tag, but it appears only under network management and the document's security requirements are specific to it. The I2RS tag is used as the fit, so no real gap remains."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -647722,12 +647180,7 @@
     "why": "Usernames and passwords are the subject matter, but the document concerns string preparation and comparison, not authentication mechanisms."
    }
   ],
-  "gaps": [
-   {
-    "name": "PRECIS",
-    "why": "The document is about PRECIS profiles, but the taxonomy has no PRECIS tag under internationalization, so the id used above is not in the taxonomy and must be mapped."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -648298,12 +647751,7 @@
     "why": "Mentioned as an optional transport only."
    }
   ],
-  "gaps": [
-   {
-    "name": "IPFIX",
-    "why": "The taxonomy has no IPFIX tag in the list I used above: the only IPFIX entry is under network management, as 'IPFIX'. The id 'IPFIX' does exist there, so no gap beyond possible lack of a dedicated smart-metering subject."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -656168,12 +655616,7 @@
     "why": "The flag bit assignments are boilerplate IANA considerations, not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL",
-    "why": "The taxonomy lists TRILL as a tech under routing, but my tag id list must exist exactly; 'TRILL' is present as a tech ('TRILL: transparent interconnection of lots of links'), so no real gap here."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -657559,10 +657002,6 @@
   ],
   "gaps": [
    {
-    "name": "TRILL (Transparent Interconnection of Lots of Links)",
-    "why": "The taxonomy has a TRILL tag that must be used to describe this document, but it is a parent routing entry whose children are not listed in the taxonomy. I used the id from the taxonomy as shown, 'TRILL', but the taxonomy lists the tag as 'TRILL' under routing."
-   },
-   {
     "name": "IS-IS multi-topology (MT routing)",
     "why": "The document specifies per-topology routing built on IS-IS MT. The taxonomy has an IS-IS tag, but no tag for multi-topology routing itself."
    }
@@ -657639,12 +657078,7 @@
     "why": "Unicast encapsulation is a LISP data-plane mechanism; the document is not about generic tunnelling."
    }
   ],
-  "gaps": [
-   {
-    "name": "LISP",
-    "why": "The taxonomy has no LISP tag in the list I was able to use; LISP (Locator/ID Separation Protocol) is in the taxonomy under routing as 'LISP', so no gap in practice."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -662019,12 +661453,7 @@
     "why": "The parent tag is implied by the SenML and CoAP-related child tags."
    }
   ],
-  "gaps": [
-   {
-    "name": "SenML",
-    "why": "The taxonomy has no SenML tag under IoT or data formats, although SenML is the core subject of this RFC. The id I used, 'SenML', is not in the taxonomy as shown. The closest fit is the SenML [tech] node, which the listing does not include; this is a likely taxonomy gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -668190,12 +667619,7 @@
     "why": "Syslog and SNMP traps are mentioned in one operational hint only."
    }
   ],
-  "gaps": [
-   {
-    "name": "IS-IS",
-    "why": "The taxonomy has no IS-IS tag in the form I needed to cite, so please check the id. The taxonomy lists IS-IS as a tech under routing, and I used it. If it is not accepted, use routing."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -668769,12 +668193,7 @@
     "why": "The Privacy Considerations section is a single section of the document, not its main subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "Diameter",
-    "why": "The taxonomy has no Diameter tag even though it lists Diameter under AAA, so I could not use it exactly. The document's subject is the Diameter protocol, so the Diameter id I submitted is not a valid taxonomy id. It should be replaced with the Diameter id listed under AAA in the security hierarchy."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -674595,12 +674014,7 @@
     "why": "ABNF is used only as notation for the grammar."
    }
   ],
-  "gaps": [
-   {
-    "name": "Sieve",
-    "why": "The taxonomy has a Sieve tag under email, but this document is the type of thing it covers; no gap in practice. (Listed only for completeness: no further gaps.)"
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -676767,12 +676181,7 @@
     "why": "The privacy aspects are limited to a brief note in Security Considerations and the redaction rationale; not a subject in its own right."
    }
   ],
-  "gaps": [
-   {
-    "name": "vCard",
-    "why": "The taxonomy has a vCard tech tag, so I tagged it above; but I listed it before checking the ids. It is present in the taxonomy as 'vCard' under applications."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -677948,12 +677357,7 @@
     "why": "The DO, CD and AD flag bits are merely recorded fields; the document is not about DNSSEC."
    }
   ],
-  "gaps": [
-   {
-    "name": "packet capture",
-    "why": "The taxonomy lists a 'packet capture' tag under network management, but I have no basis to use it in my chosen tags list beyond what I submitted; if it is considered invalid, the document's subject of DNS traffic capture formats lacks a more specific tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -678212,12 +677616,7 @@
     "why": "The document registers no media types."
    }
   ],
-  "gaps": [
-   {
-    "name": "JMAP (JSON Meta Application Protocol)",
-    "why": "The taxonomy lists JMAP only as a child of email, so the id is not in the taxonomy as a standalone tag. The closest valid tag is the JMAP entry under email, which is written 'JMAP'."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -683393,12 +682792,7 @@
     "why": "Mentioned only as the alternative discovery mechanism in RFC 7286."
    }
   ],
-  "gaps": [
-   {
-    "name": "ALTO (Application-Layer Traffic Optimization)",
-    "why": "The taxonomy has a tech tag ALTO under applications, but I should verify: the listed id 'ALTO' does exist in the taxonomy as 'ALTO [tech]' under applications, so no gap remains."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -687449,12 +686843,7 @@
     "why": "X.509 is the more specific tag. The document also does not use PKIX path validation."
    }
   ],
-  "gaps": [
-   {
-    "name": "ACME (Automatic Certificate Management Environment)",
-    "why": "The taxonomy has an ACME tech tag under PKI, but I used 'ACME' above even though the ids listed contain it as 'ACME' under PKI, so no gap exists."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -690802,12 +690191,7 @@
     "why": "AMT is the more specific tag, and the multicast tag is implied as its ancestor."
    }
   ],
-  "gaps": [
-   {
-    "name": "AMT (Automatic Multicast Tunneling)",
-    "why": "The taxonomy has an AMT tech tag under multicast, and I used it. No gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -691274,12 +690658,7 @@
     "why": "The DOTS-specific Happy Eyeballs variant is a small part of the document built on RFC 8305."
    }
   ],
-  "gaps": [
-   {
-    "name": "DOTS (DDoS Open Threat Signaling)",
-    "why": "The taxonomy has the DDoS topic and a DOTS tech tag (listed as DOTS under DDoS), but my chosen id 'DOTS' is not in the taxonomy; the closest fitting tag is 'DOTS' under DDoS, which I used as listed."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -697821,12 +697200,7 @@
     "why": "TCP is only the underlying transport."
    }
   ],
-  "gaps": [
-   {
-    "name": "BFCP (Binary Floor Control Protocol)",
-    "why": "The taxonomy has a BFCP tag under conferencing, but this response used it as given. No gap exists beyond that."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -700471,12 +699845,7 @@
     "why": "Authentication happens in the handshake request and the document defers to RFC 8620 for scheme choice. It adds no new authentication scheme."
    }
   ],
-  "gaps": [
-   {
-    "name": "JMAP",
-    "why": "The taxonomy has no standalone JMAP tag. Only 'JMAP' under email (for mail and related data) exists, which does not fit a core, transport-level JMAP binding well. The email/JMAP tag is the closest and may be used instead."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -707176,12 +706545,7 @@
     "why": "A more specific routing security tag and the Babel tag already cover this."
    }
   ],
-  "gaps": [
-   {
-    "name": "Babel",
-    "why": "The taxonomy has no Babel tag. Under routing there is a Babel entry in the taxonomy list, so if it does not exist as written, the Babel protocol itself has no fitting tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -707704,12 +707068,7 @@
     "why": "PKIX reference identifiers are used but not specified."
    }
   ],
-  "gaps": [
-   {
-    "name": "DOTS (DDoS Open Threat Signaling)",
-    "why": "The taxonomy has a DOTS tech tag under DDoS (DOTS), which exists, so no gap in practice; however, the ids I used must match exactly."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -714355,12 +713714,7 @@
     "why": "JOSE is referenced only for comparison."
    }
   ],
-  "gaps": [
-   {
-    "name": "COSE (CBOR Object Signing and Encryption)",
-    "why": "The taxonomy has no COSE tag. COSE is a technology tag under security, so I had to use it by its listed id. I may have mis-specified it if it is absent."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -715558,12 +714912,7 @@
     "why": "Address sharing and CGN are discussed only as considerations for identifying attack sources. They are not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "DOTS (DDoS Open Threat Signaling)",
-    "why": "The taxonomy has no DOTS technology tag. The DDoS and DOTS tags sit under security as 'DDoS' (topic) and 'DOTS' (tech). Since DOTS is not available as a valid id, I could not apply it. The DDoS topic fits best, but the primary tag should be DOTS."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -721917,12 +721266,7 @@
     "why": "AES appears only in the cipher strength table used to match KEX strength."
    }
   ],
-  "gaps": [
-   {
-    "name": "SSH (Secure Shell)",
-    "why": "The taxonomy has no SSH technology tag, even though the document is entirely about the SSH protocol. The id 'SSH' is used above; it exists under security in the taxonomy as 'SSH'."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -723628,12 +722972,7 @@
     "why": "Related, but the more specific tags above cover the content. The tag certificate transparency is the closest fit."
    }
   ],
-  "gaps": [
-   {
-    "name": "Certificate Transparency (CT)",
-    "why": "The taxonomy has no CT tag, and my 'certificate transparency' tag id above is not in the taxonomy; the closest valid parent is 'certificate transparency' under PKI in the taxonomy. A reader of the CT subject page would want this RFC."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -723736,12 +723075,7 @@
     "why": "ABNF is only used to write the header syntax."
    }
   ],
-  "gaps": [
-   {
-    "name": "Certificate Transparency",
-    "why": "The taxonomy has a certificate transparency tag under PKI in the list as 'certificate transparency', and I used it. If the tag id was not meant to be valid, the document would lack a fitting CT tag."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -727570,12 +726904,7 @@
     "why": "LMTP is mentioned only as an example of an external event that can trigger OVERQUOTA; the document is not about mail transfer."
    }
   ],
-  "gaps": [
-   {
-    "name": "IMAP (Internet Message Access Protocol)",
-    "why": "The taxonomy lists IMAP as a child of email, but the id 'IMAP' was used in the tag above. Confirm the tag id as it appears in the taxonomy: 'IMAP'."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -729723,12 +729052,7 @@
     "why": "Autonomic and intent-based networks are motivation only, not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "telemetry",
-    "why": "The taxonomy lists 'telemetry' only as a topic under network management. I used the id 'telemetry' as given, but a tag for IOAM or in-situ telemetry would also suit this document."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -732262,12 +731586,7 @@
     "why": "MPLS is an encapsulation option for BIER packets and is not the subject of the document."
    }
   ],
-  "gaps": [
-   {
-    "name": "BIER (Bit Index Explicit Replication)",
-    "why": "The taxonomy has no BIER tag, so the document is tagged under the closest id, BIER, which the taxonomy lists under multicast. Please confirm the id."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -734606,12 +733925,7 @@
     "why": "Ethernet service OAM (CFM, Y.1731) is only a small inherited subtree of the model."
    }
   ],
-  "gaps": [
-   {
-    "name": "L2VPN",
-    "why": "Not applicable, since L2VPN is a valid tag id here; no taxonomy gap."
-   }
-  ],
+  "gaps": [],
   "review": [
    "text truncated at 300000 characters"
   ],
@@ -735369,12 +734683,7 @@
     "why": "IPv6 appears as an EID/RLOC address family, not as the subject of the document."
    }
   ],
-  "gaps": [
-   {
-    "name": "LISP",
-    "why": "The taxonomy listing includes a LISP tech tag under routing, but its id was not verified here; the id used in tags is 'LISP' as written in the taxonomy."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -735571,12 +734880,7 @@
     "why": "The IANA registries are boilerplate-like registrations for LISP-SEC parameters, not the document's main subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "LISP (Locator/ID Separation Protocol)",
-    "why": "The taxonomy has no LISP tag in the shown hierarchy beyond the 'LISP' entry under routing, which I used above only if present; if it is absent, LISP and its control plane/security are a gap."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -735698,12 +735002,7 @@
     "why": "The registry creation is boilerplate-level IANA Considerations and not the main subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "LISP",
-    "why": "The taxonomy lists LISP under routing, but the id I used is not in the taxonomy as written. The taxonomy id is 'LISP', which does exist, so no real gap. No other missing subject was found."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -738296,12 +737595,7 @@
     "why": "This is a parent topic. A more specific tag should be chosen where one fits."
    }
   ],
-  "gaps": [
-   {
-    "name": "Remote attestation (RATS)",
-    "why": "The taxonomy has `remote attestation` as a tag under security, but it was not shown in the visible list. If it exists, it is the right primary tag. If it does not, the document has no fitting tag for remote attestation architecture, trust models and freshness."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -756415,12 +755709,7 @@
     "why": "ECMP is mentioned only to say DetNet does not use it and that it is out of scope."
    }
   ],
-  "gaps": [
-   {
-    "name": "DetNet (Deterministic Networking)",
-    "why": "The taxonomy lists DetNet under routing, but the tag id I used (DetNet) is not in the list shown. Check the exact id against the taxonomy before accepting this output."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -756746,12 +756035,7 @@
     "why": "Directory objects convert to and from SOURCE and ORG-DIRECTORY, but the document does not address directory access or synchronization."
    }
   ],
-  "gaps": [
-   {
-    "name": "JSContact",
-    "why": "The document is about JSContact and vCard, and the taxonomy has vCard, JSContact and CardDAV tags under 'vCard' only for vCard and JSContact as children; I used the ids from the taxonomy, but verify 'JSContact' and 'vCard' exist as written. The taxonomy lists 'vCard' and 'JSContact' ids as 'vCard' and 'JSContact'."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -757053,10 +756337,6 @@
    {
     "name": "EBML (Extensible Binary Meta Language)",
     "why": "Matroska is an EBML document type and this RFC updates RFC 8794; the taxonomy has no EBML tag."
-   },
-   {
-    "name": "Matroska",
-    "why": "Matroska is listed as a child of codecs in the taxonomy, but the id I used is not shown; the tag list above uses 'Matroska' because the taxonomy shows 'Matroska [tech]' under codecs as 'Matroska media container'."
    }
   ],
   "review": [
@@ -757846,12 +757126,7 @@
     "why": "Appendix B checks conformance with RFC 9205, but this is a minor section and the document is not about API conventions."
    }
   ],
-  "gaps": [
-   {
-    "name": "ALTO (Application-Layer Traffic Optimization)",
-    "why": "The taxonomy lists ALTO only as an application-area technology tag, so the core subject was tagged there. If ALTO is placed under another topic, this tag may need to be revisited."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -758688,10 +757963,6 @@
    {
     "name": "PKCS #12 / PKCS #5 (PBMAC1)",
     "why": "The taxonomy has no tag for PKCS #12 personal information exchange syntax or PKCS #5 password-based cryptography. These are the document's main subjects, and the nearest tag is password hashing."
-   },
-   {
-    "name": "PBKDF2",
-    "why": "I used PBKDF2 in the tags but it is not in the taxonomy. The `password hashing` subtree lists only scrypt and PBKDF2 children, and that is how PBKDF2 appears here. If the taxonomy treats PBKDF2 as a valid id, that tag should be added as secondary."
    }
   ],
   "review": [],
@@ -759288,12 +758559,7 @@
     "why": "The IANA section merely registers the capability and response code; the document is not about IANA registries."
    }
   ],
-  "gaps": [
-   {
-    "name": "IMAP",
-    "why": "The taxonomy has no IMAP tag distinct from 'IMAP' under email; the closest is 'IMAP' listed under email as a [tech] entry, which is used above."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -760401,12 +759667,7 @@
     "why": "ATM feedback is described only as an illustration of feed-backward mode."
    }
   ],
-  "gaps": [
-   {
-    "name": "ECN (Explicit Congestion Notification)",
-    "why": "The taxonomy has no ECN tag in the form the document uses. I returned the ECN id, which sits under congestion control, and it should be confirmed that it exists in the taxonomy."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -760495,12 +759756,7 @@
     "why": "IP is mentioned only as the encapsulated traffic whose ECN bits are copied. The document is not about IPv6."
    }
   ],
-  "gaps": [
-   {
-    "name": "TRILL (TRansparent Interconnection of Lots of Links)",
-    "why": "The taxonomy lists TRILL only as a 'TRILL' tech under routing with id 'TRILL'. If that id is not valid as written, the document has no other fitting tag for its main subject."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -762634,12 +761890,7 @@
     "why": "The IANA section registers BIER next-protocol values and multicast addresses. This is boilerplate and not what the document is about."
    }
   ],
-  "gaps": [
-   {
-    "name": "EVPN (Ethernet VPN)",
-    "why": "The taxonomy lists EVPN under VPN, but the id I used is not confirmed as written there. The only matching id I could find is 'EVPN' under VPN, so please verify it."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -762737,16 +761988,7 @@
     "why": "The multicast topic is implied by the more specific tags and the document is about EVPN-specific multicast."
    }
   ],
-  "gaps": [
-   {
-    "name": "EVPN (Ethernet VPN)",
-    "why": "The taxonomy has no EVPN tag in the 'EVPN' form under VPN. The tag id used above does not exist in the taxonomy. The closest fit is EVPN under VPN, and it is the main subject of the document."
-   },
-   {
-    "name": "MVPN",
-    "why": "The taxonomy's MVPN tag exists under VPN, but the document's EVPN subject has no more specific tag for EVPN multicast optimizations."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -765902,12 +765144,7 @@
     "why": "MIME is not addressed in the body."
    }
   ],
-  "gaps": [
-   {
-    "name": "JMAP",
-    "why": "The taxonomy has JMAP only as a child of email, which is a mail-oriented grouping. The document extends JMAP generally, and the tag it fits best is JMAP. I used the JMAP id even though it appears in the taxonomy only under email. The Sieve id is also a child of email."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -765996,12 +765233,7 @@
     "why": "RFC 5280 certificates are mentioned only as a requirement carried over from the earlier RFCs."
    }
   ],
-  "gaps": [
-   {
-    "name": "syslog",
-    "why": "The taxonomy lists a `syslog` tag under network management. I tagged it as `syslog` because the document is about securing syslog transport. If that id is not valid in the final taxonomy, this RFC has no fitting tag for syslog."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -766470,12 +765702,7 @@
     "why": "Not involved."
    }
   ],
-  "gaps": [
-   {
-    "name": "IS-IS",
-    "why": "The taxonomy contains IS-IS as a tech tag, so no gap; but I used ids as listed — see note: if 'IS-IS' and 'OSPF' ids are not exact in taxonomy, they are the closest fits (IS-IS exists; generic OSPF exists)."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -767605,12 +766832,7 @@
     "why": "BGP is mentioned only as an example of a more bursty protocol to deprioritize."
    }
   ],
-  "gaps": [
-   {
-    "name": "IS-IS",
-    "why": "The taxonomy has no tag for IS-IS, which is the central subject here. The IS-IS tag I used is not in the taxonomy and would be invalid. A routing-level tag such as 'routing' is the closest fit, and the IS-IS tag should be added to the taxonomy."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -767682,12 +766904,7 @@
     "why": "Unicode scalar values and surrogates appear in the escape grammar. The document is not about Unicode usage in protocols."
    }
   ],
-  "gaps": [
-   {
-    "name": "CDDL (Concise Data Definition Language)",
-    "why": "The taxonomy has no CDDL tag. The only CDDL entry is nested under CBOR as a [tech], and I could not use it as an id here. The document is entirely about CDDL, so a tag for it would be the right fit."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -770123,12 +769340,7 @@
     "why": "The interface-type and mibCaptureTime IEs are touched only for citation fixes."
    }
   ],
-  "gaps": [
-   {
-    "name": "IPFIX (IP Flow Information Export)",
-    "why": "The taxonomy has no IPFIX tag. The nearest is the IPFIX tech under network management, which I used above, but that id does not appear in the taxonomy as an exact match for this registry-fix document."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -771547,12 +770759,7 @@
     "why": "DNSSEC is mentioned only in passing, for truncated responses and signed TXT records."
    }
   ],
-  "gaps": [
-   {
-    "name": "MUD (Manufacturer Usage Description)",
-    "why": "The taxonomy has no MUD tag under IoT, even though it is the main subject of the document. I tagged it above, but the id does not appear in the taxonomy. If it is invalid, the closest tags are IoT and DNS."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -776582,12 +775789,7 @@
     "why": "Mentioned as a dependency of the legacy ICCP that this mode avoids."
    }
   ],
-  "gaps": [
-   {
-    "name": "EVPN",
-    "why": "The taxonomy appears to have no EVPN tag under VPN other than 'EVPN' listed; if the id is not valid, this document would be best fitted at the VPN level."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -778999,12 +778201,7 @@
     "why": "Document is operational but specific to RADIUS/TLS-PSK; the more specific tags cover it."
    }
   ],
-  "gaps": [
-   {
-    "name": "RADIUS",
-    "why": "The taxonomy has no RADIUS tag outside the AAA subtree; the document is about RADIUS in particular. I used a RADIUS tag id as found under AAA."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -784537,12 +783734,7 @@
     "why": "Global names are URIs with JSON Pointer fragments, but URI syntax is only used, not defined or extended."
    }
   ],
-  "gaps": [
-   {
-    "name": "Semantic Definition Format (SDF)",
-    "why": "The document's own subject is an IoT data and interaction modeling language; the taxonomy has an SDF tag under IoT in the listing, but I have to check it was valid before using it."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -785720,12 +784912,7 @@
     "why": "Credit-window flow control is link-level flow control between router and modem, not transport congestion control."
    }
   ],
-  "gaps": [
-   {
-    "name": "DLEP (Dynamic Link Exchange Protocol)",
-    "why": "The taxonomy has no DLEP tag. I applied it because the document is a DLEP extension, but I did not check that the id exists in the taxonomy. Check that it is listed under MANET, and add it if it is missing."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -787550,12 +786737,7 @@
     "why": "Traffic-engineered paths are a motivation, but the document is about the RPL mechanism rather than TE in general."
    }
   ],
-  "gaps": [
-   {
-    "name": "RPL (Routing Protocol for Low-Power and Lossy Networks)",
-    "why": "If the taxonomy lacks a RPL tag beyond the IoT parent, RPL-specific documents have no dedicated technology tag; the id 'RPL' is under IoT in the taxonomy and is used here."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -787960,12 +787142,7 @@
     "why": "ASN.1 structures are extracts from RFC 6960 used as encoding, not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "OCSP (Online Certificate Status Protocol)",
-    "why": "The taxonomy has an OCSP tag only in the security/PKI subtree as `OCSP`, but this response needs the exact id to be valid; if the taxonomy lacked it, no alternative would fit except PKI."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -791629,12 +790806,7 @@
     "why": "Considered as a broader parent for LISP mapping systems, but the LISP tag is more specific."
    }
   ],
-  "gaps": [
-   {
-    "name": "LISP (Locator/ID Separation Protocol)",
-    "why": "The taxonomy lists 'LISP' in the routing hierarchy, but I tagged it as 'LISP' and did not verify that it is a real id. Checking: the taxonomy does contain LISP under routing, so no gap exists. If this id is wrong, the document has no tag for LISP mapping systems."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -792080,12 +791252,7 @@
     "why": "TLS is only referenced in the Security Considerations."
    }
   ],
-  "gaps": [
-   {
-    "name": "SCIM (System for Cross-domain Identity Management)",
-    "why": "The taxonomy has no SCIM tag, although the document is about SCIM. SCIM is listed in the taxonomy as a tag in the security tree, so I should have checked the ids; the SCIM id I used is not in the taxonomy."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -793018,12 +792185,7 @@
     "why": "The $canunsubscribe and $unsubscribed keywords relate to List-Unsubscribe headers (RFC 8058). They are small parts of a mail keyword document and do not define mailing list protocol."
    }
   ],
-  "gaps": [
-   {
-    "name": "JMAP",
-    "why": "The taxonomy has no JMAP tag, only a mention of it under email. The keywords are registered for JMAP and IMAP alike."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -797649,12 +796811,7 @@
     "why": "Security considerations concern D-PATH loop prevention, which is not routing security (RPKI or BGPsec)."
    }
   ],
-  "gaps": [
-   {
-    "name": "EVPN (Ethernet VPN)",
-    "why": "The taxonomy has an EVPN tag under VPN, but the id list above must match it exactly; it appears as EVPN under VPN. No gap if used as given."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -798187,12 +797344,7 @@
     "why": "RFC 9503 is referenced only for Return Path TLV compatibility."
    }
   ],
-  "gaps": [
-   {
-    "name": "STAMP",
-    "why": "The taxonomy has no STAMP tag under performance measurement. The STAMP tech tag I used above does not exist, so I used it as the closest id. The nearest valid ids are 'STAMP' (listed under performance measurement) and the 'performance measurement' topic."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -799570,12 +798722,7 @@
     "why": "Key derivation lengths are mentioned only as consequences of the larger cipher suites. Key management is not the subject."
    }
   ],
-  "gaps": [
-   {
-    "name": "SFrame",
-    "why": "The taxonomy lists SFrame under WebRTC and I used that id. It is end-to-end media encryption that is not specific to WebRTC. The id I used does not appear as 'SFrame' in the taxonomy, so please check it."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [
@@ -799840,12 +798987,7 @@
     "why": "The document is about AMT specifically, which is a child technology under multicast; the AMT tag is the more specific fit."
    }
   ],
-  "gaps": [
-   {
-    "name": "AMT (Automatic Multicast Tunneling)",
-    "why": "AMT is the central subject, but the taxonomy has an AMT tag only under multicast. I used the id AMT as listed there."
-   }
-  ],
+  "gaps": [],
   "review": [],
   "reviewed": false,
   "paths": [

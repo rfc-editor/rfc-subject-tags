@@ -213,9 +213,45 @@ def fields(t):
     tag a recorded review added, the review's id."""
     return {k: t[k] for k in MODEL_FIELDS + (REVIEW_FIELD,) if k in t}
 
+# A gap is a subject the model found no tag for, but the model sometimes lists a tag it has already
+# chosen. build() drops a gap whose whole name is the id of a tag the RFC carries (under
+# engine.id_key), so gaps lists only subjects the RFC has no tag for. A name of the form
+# "Name (ACRONYM)" / "ACRONYM (Name)" where one part names a carried tag is not dropped: the text
+# alone does not show the gap means that tag, so those are left for judgement (paren_tags finds them):
+# a gap review in gap-reviews/ records the judgement, and build() drops the gaps it records as duplicates.
+NAME_PARENS = re.compile(r'([^()]+?)\s*\(([^()]+)\)\s*')
+
+def paren_tags(tax, name):
+    """For a gap name of the form "X (Y)" (one trailing parenthesised group), the tags whose id is X
+    or Y under engine.id_key; [] otherwise. Used to select gaps for judgement and to label
+    suggestions on the page, never on its own to drop a gap: an acronym may mean something else in an old RFC
+    (TIP, PCP, DSR), and "Name (ACRONYM)" may name a narrower subject than the tag."""
+    m = NAME_PARENS.fullmatch(name)
+    return list(dict.fromkeys(t for t in (tax.lookup(m[1]), tax.lookup(m[2])) if t)) if m else []
+
+def named_tags(tax, name):
+    """The tags a gap's name names, for display: the tag whose id is the whole name under
+    engine.id_key, then paren_tags. Ids cannot contain parentheses, so the two never overlap."""
+    return list(dict.fromkeys(t for t in [tax.lookup(name)] + paren_tags(tax, name) if t))
+
+GAP_REVIEWS = pathlib.Path('gap-reviews')
+
+def gap_duplicates(root=GAP_REVIEWS):
+    """{(rfc, gap name)} that a gap review (gap-reviews/<id>/results.json, see code.md) records with
+    the final verdict "duplicate": a "Name (ACRONYM)" gap judged to repeat only a tag the RFC
+    carries. Every results file is read, in name order; matching is on the RFC and the exact name."""
+    return {(c['rfc'], c['gap']['name']) for f in sorted(root.glob('*/results.json'))
+            for c in json.load(open(f)) if c['verdict'] == 'duplicate'}
+
+def keep_gap(tax, rid, g, tags, dups):
+    """Whether build() keeps gap g of RFC rid carrying tags: not if its whole name is a carried tag's
+    id, nor if a gap review recorded it as a duplicate and the RFC still carries a tag it names."""
+    if tax.lookup(g['name']) in tags: return False
+    return not ((rid, g['name']) in dups and any(t in tags for t in paren_tags(tax, g['name'])))
+
 def build(tax, rfcs, store):
     """rfc-tags.json from the model results, the hand assignments and the taxonomy. Calls no model."""
-    out = {}
+    out = {}; dups = gap_duplicates()
     for r in rfcs:
         rid = r['id']; rec = store.get(rid); ov = tax.overrides.get(rid, {})
         tags = []; reasons = {}; review = []; removed = {}   # removed: the model's reasoning for tags the entry does not carry
@@ -240,7 +276,8 @@ def build(tax, rfcs, store):
         if rec and not tags: review.append('no tags (R7)')
         if tags and not topic: review.append('no topic (R8)')
         e = {'title': r.get('title'), 'year': r.get('year'), 'summary': rec['summary'] if rec else None, 'tags': tags, 'reasons': reasons,
-             'rejected': rec['rejected'] if rec else [], 'gaps': rec['gaps'] if rec else [],
+             'rejected': rec['rejected'] if rec else [],
+             'gaps': [g for g in rec['gaps'] if keep_gap(tax, rid, g, tags, dups)] if rec else [],
              'review': [] if ov else review, 'reviewed': bool(ov),
              'paths': [list(p) for p in sorted({tax.path[t][:i] for t in tags for i in range(1, len(tax.path[t]) + 1)})],
              'technology': tech, 'topic': topic, 'tagged': None}

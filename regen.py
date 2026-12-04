@@ -11,7 +11,7 @@ inputs, so CI runs --check to confirm they are current. The page carries the dat
 --check ignores the page. Everything is read and written in the working directory.
 """
 import json, collections, statistics, csv, re, sys, argparse
-import engine
+import engine, tagger
 ap=argparse.ArgumentParser(description=__doc__.split('\n')[0])
 ap.add_argument('--check',action='store_true',help='write nothing; exit 1 if a generated part of a tracked file is out of date')
 CHECK=ap.parse_args().check; stale=[]; lost=[]
@@ -154,7 +154,9 @@ for d in sorted((x for x in pathlib.Path('reviews').glob('*') if (x/'review.yaml
                     rs[k].get('notes',[]),1 if k in applied else 0] for k in ch]})
 # the model's suggested tags: every `gaps` entry in rfc-tags.json ({name, why}: a subject the model found no tag for),
 # grouped by engine.id_key of the name. Per suggested tag: [names, existing, entries], where names are the spellings
-# as written, most used first; existing is the index of the taxonomy tag with the same id_key, else -1; entries are
+# as written, most used first; existing is the index of the taxonomy tag the name names (tagger.named_tags: the same
+# id_key, or X or Y of a name "X (Y)"), else -1 -- some of these RFCs may carry that tag (a gap the build keeps:
+# see tagger.keep_gap), so the page says only that the name names it; entries are
 # [rfc, name index, why], newest first. Title, year and current tags come from rows. Most RFCs first, then by key.
 sg=collections.defaultdict(list); sg_raw=0
 for k,v in RT.items():
@@ -163,7 +165,8 @@ for k,v in RT.items():
 suggestions=[]
 for key,es in sorted(sg.items(), key=lambda i:(-len({e[0] for e in i[1]}),i[0])):
     nc=collections.Counter(e[1] for e in es); names=sorted(nc, key=lambda n:(-nc[n],n))
-    suggestions.append([names, tag_index.get(tax.by_key.get(key),-1),
+    named=tagger.named_tags(tax, names[0])
+    suggestions.append([names, tag_index[named[0]] if named else -1,
                         [[n,names.index(nm),why] for n,nm,why in sorted(es, key=lambda e:(-e[0],e[1],e[2]))]])
 data={'version':f'taxonomy.yaml, {len(tax.by_id)} tags in {len(ROOTS)} roots, build of {today:%-d %B %Y}','tags':tags_data,'rows':rows,'pairs':pairs,
       'window':[W0, today.year],'reviewNote':'A document with an entry in assignments.yaml has been reviewed by a person.','windowYears':window_years,'yearMin':min(years_all),'yearMax':max(years_all),'months':months,'reviews':reviews,
