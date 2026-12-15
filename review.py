@@ -550,7 +550,7 @@ def write_relations_report(d, r, res):
             if n.startswith('flag: '):
                 kind = ('primary tag removed' if 'primary tag' in n else 'R7: a tag kept so that one remains' if '(R7)' in n
                         else 'tag added on a possible quote error' if tagger.QUOTE_NOTE in n else 'tags not judged' if 'not judged' in n else 'other')
-                flags[kind].append(k)
+                if k not in flags[kind]: flags[kind].append(k)
     lose = sum(1 for v in ch.values() if v['remove']); gain = sum(1 for v in ch.values() if v['add'])
     L = [f"# Review {r['id']}: {r['title']}", '',
          f"Opened {r.get('opened')} by {r.get('by')}. Relations review run {res['date']} with {res['model']} ({res['effort']} effort), "
