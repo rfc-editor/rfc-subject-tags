@@ -142,7 +142,7 @@ for d in sorted((x for x in pathlib.Path('reviews').glob('*') if (x/'review.yaml
     ch=sorted((k for k,v in rs.items() if v.get('verdict')=='change'), key=lambda k:int(k[3:]))
     reviews.append({'id':rv.get('id',d.name),'title':rv.get('title',''),'opened':_s(rv.get('opened')),'by':rv.get('by'),
         'method':rv.get('method','model'),'feedback':(rv.get('feedback') or '').strip(),
-        'scope':{k:[_ti(t) for t in v] if k=='tags' else [str(x) for x in v] for k,v in (rv.get('scope') or {}).items() if v},
+        'scope':{k:v if k=='all' else [_ti(t) for t in v] if k in ('tags','exclude_tags') else [str(x) for x in v] for k,v in (rv.get('scope') or {}).items() if v},
         'run':None if out is None else {'date':_s(out.get('date')),'model':out.get('model'),'effort':out.get('effort'),'index_rfcs':out.get('index_rfcs')},
         'looked':len(rs),'kept':sum(1 for v in rs.values() if v.get('verdict')=='keep'),'failed':len((out or {}).get('failed') or []),
         'status':ev[-1]['action'] if ev else 'open',
