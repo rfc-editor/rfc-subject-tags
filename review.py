@@ -6,6 +6,7 @@ Usage:  python3 review.py new SLUG --by NAME [--rule | --relations]   start revi
         python3 review.py scope REVIEW            list the RFCs in scope and the tags they carry now
         python3 review.py run REVIEW [--limit N]  ask the model about each RFC in scope (or apply the rule);
                                                   write results.json and report.md
+        python3 review.py verify REVIEW [--limit N]   a relations review: a second opinion on each proposed removal
         python3 review.py report REVIEW           write report.md again from results.json
         python3 review.py apply REVIEW --by NAME [--only RFCn ...] [--except RFCn ...] [--note TEXT]
         python3 review.py decline REVIEW --by NAME --note TEXT
@@ -17,6 +18,7 @@ A review is a directory under reviews/ that holds the whole record:
   report.md      the same for reading, and the decision once made (a relations review: a summary)
   changes.md     a relations review only: every proposed change, one RFC to a paragraph
   decision.yaml  who decided what and when: applied, declined, reverted
+  verify.json    a relations review only: the second opinion on each proposed removal (review.py verify)
   results-<hash>.json   results of an earlier run whose instructions were since amended
 
 REVIEW is the directory or its name. Each RFC is reviewed in its own fresh model context (a
@@ -108,6 +110,11 @@ GENERIC_RELATIONS = 'review_relations.md'
 RELATIONS = ('about', 'uses', 'mentions', 'wrong-meaning', 'implied')
 DROP = ('uses', 'mentions', 'wrong-meaning')     # a carried tag with one of these relations is removed
 USES_ALSO_MAX = 8
+GENERIC_VERIFY = 'review_verify.md'   # a second opinion on a relations review's removals (review.py verify)
+SCHEMA_VERIFY = {'type': 'object', 'additionalProperties': False, 'required': ['decisions'], 'properties': {
+    'decisions': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['id', 'decision', 'why'],
+                  'properties': {'id': {'type': 'string'}, 'decision': {'type': 'string', 'enum': ['remove', 'keep']},
+                                 'why': {'type': 'string'}}}}}}
 _quoted = {'quote': {'type': 'string'}, 'section': {'type': 'string'}}
 SCHEMA_RELATIONS = {'type': 'object', 'additionalProperties': False, 'required': ['verdict', 'why', 'judgements', 'uses_also'], 'properties': {
     'verdict': {'type': 'string', 'enum': ['keep', 'change']},
@@ -552,6 +559,11 @@ def write_relations_report(d, r, res):
                         else 'tag added on a possible quote error' if tagger.QUOTE_NOTE in n else 'tags not judged' if 'not judged' in n else 'other')
                 if k not in flags[kind]: flags[kind].append(k)
     lose = sum(1 for v in ch.values() if v['remove']); gain = sum(1 for v in ch.values() if v['add'])
+    so = second_opinions(d)
+    op = lambda k, t: so.get(k, {}).get('decisions', {}).get(t) if so.get(k, {}).get('removed') == [x['id'] for x in rs[k]['remove']] else None
+    checked = [(k, x) for k, v in rs.items() for x in v['remove'] if op(k, x['id'])]
+    held = [(k, x) for k, x in checked if op(k, x['id'])['decision'] == 'keep']
+    by = lambda xs, rel: sum(1 for _, x in xs if x['relation'] in rel)
     L = [f"# Review {r['id']}: {r['title']}", '',
          f"Opened {r.get('opened')} by {r.get('by')}. Relations review run {res['date']} with {res['model']} ({res['effort']} effort), "
          f"one fresh context per RFC; instructions {res['instructions_hash']}, prompt {res['prompt_hash']}; "
@@ -568,7 +580,16 @@ def write_relations_report(d, r, res):
          f"- Removed as mentions or wrong-meaning ({sum(removed[('mentions', 'wrong-meaning')].values())}): {top(removed[('mentions', 'wrong-meaning')])}.",
          f"- Added ({sum(added.values())}): {top(added)}.",
          f"- Uses recorded (uses judgements and further uses, {sum(uses.values())}): {top(uses)}.", '',
-         '## Flagged for a closer look', '']
+         '## Second opinion', '']
+    if not so: L += ['Not run (review.py verify).', '']
+    else:
+        L += [f"{len(checked)} of {sum(len(v['remove']) for v in rs.values())} proposed removals have a second opinion: "
+              f"{len(checked) - len(held)} agreed, {len(held)} would be kept "
+              f"(uses {by(held, ('uses',))} of {by(checked, ('uses',))}; mentions or wrong-meaning "
+              f"{by(held, ('mentions', 'wrong-meaning'))} of {by(checked, ('mentions', 'wrong-meaning'))}). "
+              "A removal the second opinion would keep is marked in changes.md.", '',
+              f"- Kept by the second opinion, by tag: {top(collections.Counter(x['id'] for _, x in held))}.", '']
+    L += ['## Flagged for a closer look', '']
     L += [f"- {kind} ({len(ks)}): {', '.join(ks)}" for kind, ks in sorted(flags.items())] or ['None.']
     L += ['', '## Feedback', '', q(r['feedback']), '', '## Instructions', '', q(r['instructions']), '',
           '## Scope', '', scope_text(r['scope']), '', '## Decision', ''] + decision_lines(d)
@@ -577,10 +598,98 @@ def write_relations_report(d, r, res):
          "Each: the tags before and after, the reviewer's reasoning, and each tag removed (with its relation) or added (with its quote).", '']
     for k, v in ch.items():
         C += [f"## {k} ({v['year']}) {v['title']}", '', f"{', '.join(v['before']) or '(none)'} → {', '.join(v['after']) or '(none)'}", '', v['why'], '']
-        C += [f"- remove **{x['id']}** ({x['relation']}): {x['why']}" for x in v['remove']]
+        for x in v['remove']:
+            o = op(k, x['id'])
+            C.append(f"- remove **{x['id']}** ({x['relation']}): {x['why']}"
+                     + (f" Second opinion: **{'agrees' if o['decision'] == 'remove' else 'keep'}**. {o['why']}" if o else ''))
         C += [f"- add **{x['id']}** ({x['role']}): {x['why']} Quote ({x['section']}): \"{x['quote']}\"" for x in v['add']]
         C += [f"- note: {n}" for n in v['notes']] + ['']
     (d / 'changes.md').write_text('\n'.join(C) + '\n')
+
+def verify_message(rid, rfc, e, v, tax, text):
+    """What the second reviewer is given about one RFC: its tags, the removals proposed, the text."""
+    lines = []
+    for t in e['tags']:
+        why = e['reasons'].get(t, {})
+        lines.append(f"- {t}  (path: {' > '.join(tax.path[t])}; {why.get('role', '')})\n  tagger's reasoning: {why.get('why', '')}")
+    rm = [f"- {x['id']}  (judged {x['relation']})\n  first reviewer's reason: {x['why']}" for x in v['remove']]
+    return (f"Document: {rid}\nTitle: {rfc.get('title')}\nPublished: {rfc.get('year')} {rfc.get('month') or ''}\n"
+            f"Stream: {rfc.get('stream')}\nWorking group: {rfc.get('wg')}\nStatus: {rfc.get('status')}\n"
+            f"Summary (tagger's): {e.get('summary')}\n\n===== CURRENT TAGS =====\n" + '\n'.join(lines) + '\n'
+            f"\n===== REMOVALS PROPOSED =====\n" + '\n'.join(rm) + f"\n\n===== FULL TEXT =====\n{text}")
+
+def second_opinions(d):
+    """verify.json's decisions, per RFC: {tag: {'decision', 'why'}}, for the removals they were made on."""
+    p = d / 'verify.json'
+    return json.load(open(p))['rfcs'] if p.exists() else {}
+
+def cmd_verify(a):
+    """A second opinion on every removal a relations review proposes: one fresh context per RFC that
+    loses a tag, asked whether each removal should stand. A removal the second opinion would keep is
+    marked in the report and changes.md. Answers are saved as they arrive, as for run."""
+    d = locate(a.review); r = load(d)
+    if not is_relations(r): sys.exit('review: verify is for relations reviews')
+    res = json.load(open(d / 'results.json')); tax, rfcs, out = context()
+    model = r.get('model') or tagger.MODEL; effort = r.get('effort') or tagger.EFFORT
+    p = (open(GENERIC_VERIFY).read() + f"\n\n# The review the removals came from: {r['title']}\n\n## Its feedback\n\n{r['feedback'].strip()}\n\n"
+         f"## Its instructions\n\n{r['instructions'].strip()}\n\n# Taxonomy\n\n" + tagger.taxonomy_tree(tax))
+    phash = hashlib.sha256(p.encode()).hexdigest()[:12]
+    pf = tagger.CACHE / f'verify-prompt-{phash}.txt'; pf.write_text(p)
+    cache = tagger.CACHE / f"review-{r['id']}-verify"; cache.mkdir(parents=True, exist_ok=True)
+    ids = [k for k, v in res['rfcs'].items() if v['remove'] and (not a.only or k in a.only)]
+    done = {}
+    for k in ids:
+        f = cache / f'{k}.json'
+        if f.exists():
+            rec = json.loads(f.read_text())
+            if rec['prompt_hash'] == phash and rec['removed'] == [x['id'] for x in res['rfcs'][k]['remove']]: done[k] = rec
+    todo = [k for k in ids if k not in done]
+    if a.limit: todo = todo[:a.limit]
+    print(f"review: {r['id']}: {len(ids)} RFCs with removals, {len(done)} with a second opinion, {len(todo)} to ask {model} about", flush=True)
+    stop = threading.Event()
+
+    def work(k):
+        if stop.is_set(): return k, None
+        v = res['rfcs'][k]; text, _ = tagger.rfc_text(a.corpus, k)
+        if text is None: return k, 'no text in the corpus'
+        msg = verify_message(k, rfcs.get(k, {}), out[k], v, tax, text)
+        for attempt in range(3):
+            try:
+                o, used, c = tagger.ask(pf, msg, model, schema=SCHEMA_VERIFY, effort=effort); break
+            except tagger.ModelError as e:
+                err = e
+                if stop.is_set(): return k, None
+                time.sleep(20 * (attempt + 1))
+        else:
+            return k, err
+        removed = [x['id'] for x in v['remove']]; dec = {}; notes = []
+        for x in o['decisions']:
+            t = x['id'] if x['id'] in removed else tax.lookup(x['id'])
+            if t in removed and t not in dec: dec[t] = {'decision': x['decision'], 'why': x['why']}
+        for t in removed:
+            if t not in dec: dec[t] = {'decision': 'keep', 'why': 'No second opinion given; kept.'}; notes.append(f'{t}: not decided')
+        return k, {'prompt_hash': phash, 'removed': removed, 'decisions': dec, 'notes': notes, 'model': used, 'cost': round(c, 4)}
+    streak = 0; failed = []
+    with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
+        for k, rec in ex.map(work, todo):
+            if rec is None: continue
+            if isinstance(rec, str): failed.append(k); print(f'  {k}: {rec}', flush=True); continue
+            if isinstance(rec, tagger.ModelError):
+                failed.append(k); streak += 1; print(f'  {k}: failed: {rec}', flush=True)
+                if streak >= 5 and not stop.is_set():
+                    stop.set(); print('review: five failures in a row; stopping. Answers so far are kept; run again to resume.', flush=True)
+                continue
+            streak = 0; done[k] = rec; (cache / f'{k}.json').write_text(json.dumps(rec, ensure_ascii=False))
+            kept = [t for t, x in rec['decisions'].items() if x['decision'] == 'keep']
+            print(f"  {k}: " + (f"keeps {', '.join(kept)}" if kept else 'agrees'), flush=True)
+    rs = {k: done[k] for k in ids if k in done}
+    doc = {'review': r['id'], 'date': datetime.date.today().isoformat(), 'model': model, 'effort': effort, 'prompt_hash': phash,
+           'results_date': res['date'], 'cost': round(sum(v['cost'] for v in rs.values()), 2), 'failed': failed, 'rfcs': rs}
+    (d / 'verify.json').write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+    write_report(d)
+    n = sum(len(v['removed']) for v in rs.values()); kept = sum(1 for v in rs.values() for x in v['decisions'].values() if x['decision'] == 'keep')
+    print(f"review: second opinions on {len(rs)} of {len(ids)} RFCs with removals: {n - kept} of {n} removals agreed, {kept} kept; "
+          f"{len(failed)} failed; reported cost ${doc['cost']:.2f}" + (f'; {len(ids) - len(rs)} not yet asked: run again to continue.' if len(ids) > len(rs) else '.'))
 
 def cmd_report(a):
     write_report(locate(a.review))
@@ -667,6 +776,10 @@ def main():
     p.add_argument('--limit', type=int, help='ask about at most N RFCs not yet answered (a batch); run again to continue')
     p.add_argument('--corpus', default=tagger.os.environ.get('RFC_CORPUS', tagger.os.path.expanduser('~/Data/RFCs')))
     p.set_defaults(f=cmd_run)
+    p = sub.add_parser('verify'); p.add_argument('review'); p.add_argument('--jobs', type=int, default=6)
+    p.add_argument('--only', nargs='+', metavar='RFCn'); p.add_argument('--limit', type=int)
+    p.add_argument('--corpus', default=tagger.os.environ.get('RFC_CORPUS', tagger.os.path.expanduser('~/Data/RFCs')))
+    p.set_defaults(f=cmd_verify)
     p = sub.add_parser('report'); p.add_argument('review'); p.set_defaults(f=cmd_report)
     p = sub.add_parser('apply'); p.add_argument('review'); p.add_argument('--by', required=True)
     p.add_argument('--only', nargs='+', metavar='RFCn'); p.add_argument('--except', dest='excluded', nargs='+', metavar='RFCn')
