@@ -1,0 +1,15 @@
+events:
+- action: applied
+  date: '2026-11-30'
+  by: Jay Daley
+  rfcs:
+  - RFC1454
+  - RFC1621
+  - RFC1671
+  - RFC1676
+  - RFC1678
+  - RFC1682
+  - RFC1710
+  - RFC1726
+  excluded: []
+  note: All eight proposed changes accepted.

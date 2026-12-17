@@ -1,0 +1,20 @@
+# A rule review: see code.md, Reviews, Rule reviews. No model is used.
+id: 2026-11-30-humor-alone
+title: Humorous RFCs carry the humor tag and nothing else (R16)
+opened: 2026-11-30
+by: Jay Daley
+method: rule
+feedback: |
+  Jay Daley, 30 November 2026: all the RFCs that have the "humor" tag need the other tags removed.
+  42 of the 78 RFCs tagged "humor" also carry other tags (for example RFC 2324, the coffee-pot
+  protocol, carries HTTP and URI), so they appear on those subjects' pages and reach their
+  subscribers as if they were technical documents.
+instructions: |
+  R16: humorous RFCs, the April 1st series and the whimsical documents published on other dates,
+  carry the single tag "humor" and nothing else. For every RFC tagged "humor", remove every other
+  tag. The rule does not decide whether a document is humorous: an RFC wrongly tagged "humor" is a
+  matter for a separate review.
+rule:
+  keep_only: [humor]
+scope:
+  tags: [humor]
