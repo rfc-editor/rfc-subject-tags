@@ -238,8 +238,10 @@ def message(rid, rfc, e, tax, text):
             + (f"\n===== TAGS REMOVED BY EARLIER REVIEWS =====\n" + '\n'.join(gone) + '\n' if gone else '')
             + f"\n===== FULL TEXT =====\n{text}")
 
-def check(out, before, tax, text):
-    """The model's proposal checked against the taxonomy and the text. Returns the cleaned proposal."""
+def check(out, before, tax, text, reasons=None):
+    """The model's proposal checked against the taxonomy and the text. Returns the cleaned proposal.
+    A removal is not checked against the text, so one that takes off a tag the tagger chose as
+    primary is flagged for the person deciding."""
     notes = []; body = tagger.quotable(text)
     remove = []
     for x in out['remove']:
@@ -254,6 +256,9 @@ def check(out, before, tax, text):
         add.append(dict(x, id=tid))
     after = [t for t in before if t not in {y['id'] for y in remove}] + [x['id'] for x in add if x['id'] not in before]
     changed = after != before
+    for x in remove:
+        if (reasons or {}).get(x['id'], {}).get('role') == 'primary':
+            notes.append(f"flag: removes {x['id']}, the tagger's primary tag")
     if (out['verdict'] == 'change') != changed: notes.append(f"verdict {out['verdict']!r} but the proposal {'changes' if changed else 'changes nothing'}")
     return {'verdict': 'change' if changed else 'keep', 'why': out['why'], 'before': before, 'after': after,
             'remove': remove, 'add': add, 'notes': notes}
@@ -301,7 +306,7 @@ def cmd_run(a):
             o, used, c = tagger.ask(pf, message(k, rfcs.get(k, {}), out[k], tax, text), model, schema=SCHEMA, effort=effort)
         except tagger.ModelError as e:
             return k, f'failed: {e}', 0
-        return k, dict(check(o, list(out[k]['tags']), tax, text), title=out[k]['title'], year=out[k]['year'], model=used), c
+        return k, dict(check(o, list(out[k]['tags']), tax, text, out[k]['reasons']), title=out[k]['title'], year=out[k]['year'], model=used), c
     failed = []
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
         for k, res, c in ex.map(work, todo):
@@ -354,6 +359,8 @@ def write_report(d):
               'A rule removes tags and never adds one.', '']
     L += ['## Scope', '', '; '.join(f"{k}: {', '.join(map(str, v))}" for k, v in r['scope'].items() if v), '',
           '## Proposed changes', '']
+    flagged = [k for k, v in ch.items() if any(n.startswith('flag: ') for n in v['notes'])]
+    if flagged: L += [f"Flagged for a closer look (the tagger's primary tag removed): {', '.join(flagged)}.", '']
     if not ch: L.append('None.')
     for k, v in ch.items():
         L += [f"### {k} ({v['year']}) {v['title']}", '', f"Before: {', '.join(v['before']) or '(none)'}  ",
