@@ -1616,6 +1616,8 @@ function drawLog(){
     var how=v.method==='rule'?'review by rule':(v.run&&v.run.model?'model review · '+esc(v.run.model)+(v.run.effort?' ('+esc(v.run.effort)+' effort)':''):'model review');
     var status=v.status==='open'?'not yet decided':esc(v.status)+(last&&last.date?' '+logDate(last.date):'')+(last&&last.by?' by '+esc(last.by):'');
     var scope=Object.keys(v.scope).map(function(k){
+      if(k==='all')return 'every RFC the model has tagged';
+      if(k==='exclude_tags')return 'except RFCs carrying '+v.scope[k].map(function(x){return logTag(x);}).join(' or ');
       return k==='tags'?'RFCs carrying '+v.scope[k].map(function(x){return logTag(x);}).join(' or '):(k==='rfcs'?'RFCs ':'RFCs covered by reviews ')+v.scope[k].map(esc).join(', ');}).join('; ');
     var rows=v.changes.map(function(c){
       var rm={},ad={};c[6].forEach(function(x){rm[x[0]]=1;});c[7].forEach(function(x){ad[x[0]]=1;});
