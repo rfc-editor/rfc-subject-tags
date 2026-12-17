@@ -10,8 +10,9 @@ Read the document yourself; the first reviewer and the tagger may each be wrong.
 
 - Whether the first reviewer has the roles reversed. In a document that defines how X is carried over, mapped onto or used with Y, decide which of the two the document is about and which it only uses, as the review's instructions do (in "EPP over QUIC", EPP is about and QUIC is used); do not let the substrate stay while the subject goes.
 - Whether the document does more with X than use it as designed: a new transform, option, code point in X's own registries, profile, extension, or a definition of how X itself behaves in a new setting is about X.
-- Whether the tag's title-level prominence reflects what the document is about, or only its carrier or encoding.
 - Whether the tag is the tagger's primary tag for a reason the first reviewer overlooked.
+
+That the title names X is not by itself a reason to keep X: the review's test applies however prominent X is ("EPP over QUIC" names QUIC and is not about it).
 
 Agree with a removal ("remove") only when you are confident the document is not about that subject. Otherwise say "keep". When in doubt, keep.
 
