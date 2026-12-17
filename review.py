@@ -8,7 +8,7 @@ Usage:  python3 review.py new SLUG --by NAME [--rule | --relations]   start revi
                                                   write results.json and report.md
         python3 review.py verify REVIEW [--limit N]   a relations review: a second opinion on each proposed removal
         python3 review.py report REVIEW           write report.md again from results.json
-        python3 review.py apply REVIEW --by NAME [--only RFCn ...] [--except RFCn ...] [--note TEXT]
+        python3 review.py apply REVIEW --by NAME [--relations R ...] [--only RFCn ...] [--except RFCn ...] [--note TEXT]
         python3 review.py decline REVIEW --by NAME --note TEXT
         python3 review.py revert REVIEW --by NAME --note TEXT
 
@@ -110,6 +110,8 @@ GENERIC_RELATIONS = 'review_relations.md'
 RELATIONS = ('about', 'uses', 'mentions', 'wrong-meaning', 'implied')
 DROP = ('uses', 'mentions', 'wrong-meaning')     # a carried tag with one of these relations is removed
 USES_ALSO_MAX = 8
+USES_LEFT_OUT = ('IANA',)   # used by nearly every RFC (IANA Considerations); not recorded in the uses field
+APPLY_RELATIONS = ('about', 'uses', 'mentions', 'wrong-meaning')   # apply --relations: about adds tags, the others remove them
 GENERIC_VERIFY = 'review_verify.md'   # a second opinion on a relations review's removals (review.py verify)
 SCHEMA_VERIFY = {'type': 'object', 'additionalProperties': False, 'required': ['decisions'], 'properties': {
     'decisions': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['id', 'decision', 'why'],
@@ -170,6 +172,9 @@ def load(d):
                 sys.exit(f'review: {d}/review.yaml: rule {k} must be a list of tag ids')
         if not any(rule.get(k) for k in RULE_KEYS): sys.exit(f'review: {d}/review.yaml: the rule needs keep_only or remove (a non-empty list)')
     elif 'rule' in r: sys.exit(f'review: {d}/review.yaml: a rule is given but method is not rule')
+    for prior in r.get('supersedes') or []:
+        if m != 'relations' or not (ROOT / prior / 'review.yaml').exists():
+            sys.exit(f'review: {d}/review.yaml: supersedes {prior!r}: a relations review can supersede only an existing review')
     return r
 
 def is_rule(r):
@@ -498,8 +503,11 @@ def scope_text(scope):
     return '; '.join(f"{k}: {', '.join(map(str, v)) if isinstance(v, list) else v}" for k, v in scope.items() if v)
 
 def decision_lines(d):
-    return [f"- {e['date']} **{e['action']}** by {e['by']}" + (f": {', '.join(e['rfcs'])}" if e.get('rfcs') else '')
-            + (f" (not applied: {', '.join(e['excluded'])})" if e.get('excluded') else '') + (f". {e['note']}" if e.get('note') else '')
+    return [f"- {e['date']} **{e['action']}** by {e['by']}" + (f" ({', '.join(e['relations'])})" if e.get('relations') else '')
+            + (f": {len(e['rfcs'])} RFCs" if e.get('relations') else f": {', '.join(e['rfcs'])}" if e.get('rfcs') else '')
+            + (f"; uses recorded for {e['uses_rfcs']}" if e.get('uses_rfcs') else '')
+            + (f" (not applied: {len(e['excluded'])} RFCs)" if e.get('relations') and e.get('excluded') else f" (not applied: {', '.join(e['excluded'])})" if e.get('excluded') else '')
+            + (f". {e['note']}" if e.get('note') else '')
             for e in decision(d)] or ['Not yet decided.']
 
 def write_report(d):
@@ -589,6 +597,16 @@ def write_relations_report(d, r, res):
               f"{by(held, ('mentions', 'wrong-meaning'))} of {by(checked, ('mentions', 'wrong-meaning'))}). "
               "A removal the second opinion would keep is marked in changes.md.", '',
               f"- Kept by the second opinion, by tag: {top(collections.Counter(x['id'] for _, x in held))}.", '']
+    sup = superseded(r['id']) & set(rs); eff = effective(d, res)
+    er = collections.Counter(x['relation'] for v in eff.values() for x in v['remove'])
+    L += ['## If applied', '',
+          f"Applying every relation (only removals the second opinion agreed with"
+          + (f"; not the {len(sup)} RFCs a later review supersedes" if sup else '') + f"): "
+          f"{sum(er.values())} tags removed from {sum(1 for v in eff.values() if v['remove'])} RFCs "
+          f"(uses {er['uses']}, mentions {er['mentions']}, wrong-meaning {er['wrong-meaning']}); "
+          f"{sum(len(v['add']) for v in eff.values())} tags added to {sum(1 for v in eff.values() if v['add'])} RFCs; "
+          f"uses recorded for {sum(1 for v in eff.values() if v['uses'])} RFCs (not {', '.join(USES_LEFT_OUT)}). "
+          "apply --relations takes one set of relations at a time.", '']
     L += ['## Flagged for a closer look', '']
     L += [f"- {kind} ({len(ks)}): {', '.join(ks)}" for kind, ks in sorted(flags.items())] or ['None.']
     L += ['', '## Feedback', '', q(r['feedback']), '', '## Instructions', '', q(r['instructions']), '',
@@ -598,6 +616,7 @@ def write_relations_report(d, r, res):
          "Each: the tags before and after, the reviewer's reasoning, and each tag removed (with its relation) or added (with its quote).", '']
     for k, v in ch.items():
         C += [f"## {k} ({v['year']}) {v['title']}", '', f"{', '.join(v['before']) or '(none)'} → {', '.join(v['after']) or '(none)'}", '', v['why'], '']
+        if k in sup: C += ['Superseded by a later review: not applied from this one.', '']
         for x in v['remove']:
             o = op(k, x['id'])
             C.append(f"- remove **{x['id']}** ({x['relation']}): {x['why']}"
@@ -694,14 +713,108 @@ def cmd_verify(a):
 def cmd_report(a):
     write_report(locate(a.review))
 
+def superseded(rid):
+    """The RFCs whose results in review rid are replaced by a later relations review that names rid
+    under supersedes: the later review's scope. Applying rid leaves them out."""
+    ids = set()
+    for d in ROOT.iterdir():
+        if not (d / 'review.yaml').exists() or d.name == rid: continue
+        r = yaml.safe_load(open(d / 'review.yaml')) or {}
+        if rid in (r.get('supersedes') or []):
+            ids |= set(json.load(open(d / 'results.json'))['scope'] if (d / 'results.json').exists() else in_scope_ids(r))
+    return ids
+
+def in_scope_ids(r):
+    return set((r.get('scope') or {}).get('rfcs') or [])
+
+def effective(d, res, relations=APPLY_RELATIONS):
+    """A relations review's changes as they would be applied, per RFC: the removals of the chosen
+    relations that the second opinion agreed with, the additions if about is chosen, and the uses
+    to record if uses is chosen. RFCs a later review supersedes are left out; so are RFCs with nothing."""
+    so = second_opinions(d); sup = superseded(res['review']); eff = {}
+    for k, v in res['rfcs'].items():
+        if k in sup: continue
+        o = so.get(k); valid = bool(o) and o['removed'] == [x['id'] for x in v['remove']]
+        agreed = [x for x in v['remove'] if valid and o['decisions'][x['id']]['decision'] == 'remove']
+        rm = [x for x in agreed if x['relation'] in relations]
+        add = list(v['add']) if 'about' in relations else []
+        uses = []
+        if 'uses' in relations:
+            gone = {x['id'] for x in agreed}
+            uses = [{'id': j['id'], 'why': j['why']} for j in v['judgements']
+                    if j['relation'] == 'uses' and (j['was'] == 'rejected' or j['id'] in gone)]
+            uses += [{'id': u['id'], 'why': u['why'], 'quote': u['quote']} for u in v.get('uses_also', [])]
+            uses = [dict(u, review=res['review']) for u in uses if u['id'] not in USES_LEFT_OUT]
+        if rm or add or uses: eff[k] = {'remove': rm, 'add': add, 'uses': uses, 'before': v['before'], 'why': v['why']}
+    return eff
+
+def applied_relations(d):
+    """The relations already applied from a relations review, since it was last reverted."""
+    done = set()
+    for e in decision(d):
+        if e['action'] == 'applied': done |= set(e.get('relations') or [])
+        elif e['action'] == 'reverted': done = set()
+    return done
+
+def apply_relations(a, d, r, res):
+    """apply for a relations review: only the chosen relations, only removals the second opinion
+    agreed with, and not the RFCs a later review supersedes. A review may be applied in parts, one
+    set of relations at a time; each part checks that an RFC's tags are as the earlier parts left them."""
+    rels = a.relations or sys.exit(f"review: a relations review is applied by relation: --relations, from {', '.join(APPLY_RELATIONS)}")
+    bad = sorted(set(rels) - set(APPLY_RELATIONS))
+    if bad: sys.exit(f"review: unknown relation(s) {bad}; choose from {', '.join(APPLY_RELATIONS)}")
+    again = sorted(set(rels) & applied_relations(d))
+    if again: sys.exit(f"review: {', '.join(again)} already applied from {r['id']}")
+    if set(rels) - {'about'}:
+        so = second_opinions(d)
+        missing = [k for k, v in res['rfcs'].items() if v['remove'] and so.get(k, {}).get('removed') != [x['id'] for x in v['remove']]]
+        if missing: sys.exit(f'review: {len(missing)} RFCs with removals have no second opinion ({" ".join(missing[:10])}{" ..." if len(missing) > 10 else ""}); run review.py verify first')
+    eff = effective(d, res, rels)
+    unknown = sorted((set(a.only or []) | set(a.excluded or [])) - set(res['rfcs']))
+    if unknown: sys.exit(f'review: not reviewed in {r["id"]}: {unknown}')
+    pick = [k for k in eff if (not a.only or k in a.only) and k not in (a.excluded or [])]
+    tax, rfcs, out = context(); store = store_of(tax, rfcs, out)
+    today = datetime.date.today().isoformat(); tagged = []; noted = []; skipped = []
+    for k in pick:
+        v = eff[k]; rec = store.get(k)
+        expect = list(v['before'])
+        for x in (rec or {'meta': {}})['meta'].get('reviews', []):
+            if x['id'] == r['id']: expect = [t for t in expect if t not in x['removed']] + [t for t in x['added'] if t not in expect]
+        if not rec or out[k]['tags'] != expect:
+            skipped.append(k); print(f"  {k}: tags changed since the review ran ({expect} -> now {out[k]['tags']}); not applied"); continue
+        drop = {x['id'] for x in v['remove']}
+        if drop - {t['id'] for t in rec['tags']}:
+            skipped.append(k); print(f'  {k}: would remove a hand-assigned tag; change assignments.yaml instead'); continue
+        if drop or v['add']:
+            order = [t['id'] for t in rec['tags']]
+            removed = {t['id']: dict(tagger.fields(t), review_why=next(f"{x['relation']}: {x['why']}" for x in v['remove'] if x['id'] == t['id']))
+                       for t in rec['tags'] if t['id'] in drop}
+            rec['tags'] = [t for t in rec['tags'] if t['id'] not in drop]
+            rec['tags'] += [{'id': x['id'], 'role': x['role'], 'why': x['why'], 'quote': x['quote'], 'section': x['section'],
+                             tagger.REVIEW_FIELD: r['id']} for x in v['add']]
+            rec['meta'].setdefault('reviews', []).append({'id': r['id'], 'date': today, 'by': a.by, 'why': v['why'], 'relations': list(rels),
+                                                         'added': [x['id'] for x in v['add']], 'removed': removed, 'order': order})
+            tagged.append(k); print(f"  {k}: {out[k]['tags']} -> {[t['id'] for t in rec['tags']]}")
+        if v['uses']:
+            rec['meta']['uses'] = [u for u in rec['meta'].get('uses', []) if u.get('review') != r['id']] + v['uses']; noted.append(k)
+    near = save(tax, rfcs, out, store, sorted(set(tagged) | set(noted), key=lambda k: int(k[3:])))
+    record(d, {'action': 'applied', 'date': today, 'by': a.by, 'relations': list(rels), 'rfcs': tagged,
+               **({'uses_rfcs': len(noted)} if noted else {}), 'excluded': sorted(set(eff) - set(pick) | set(skipped), key=lambda k: int(k[3:])),
+               **({'note': a.note} if a.note else {})})
+    write_report(d)
+    print(f"review: applied {', '.join(rels)} from {r['id']}: tags changed in {len(tagged)} RFCs"
+          + (f', uses recorded for {len(noted)}' if noted else '') + (f'; {len(skipped)} skipped' if skipped else '')
+          + (f'; review notes updated on {len(near)} related RFCs ({" ".join(near)})' if near else '')
+          + '. Run regen.py for the page and figures, and commit the result in a PR.')
+
 def cmd_apply(a):
     d = locate(a.review); r = load(d)
-    if state(d) == 'applied': sys.exit(f'review: {r["id"]} has already been applied')
     res = json.load(open(d / 'results.json'))
-    if res.get('method') == 'relations':
-        sys.exit('review: applying a relations review is not supported yet (apply --relations and the uses record come in a later change)')
     if res['instructions_hash'] != instructions_hash(r):
         sys.exit('review: the instructions' + (' or rule' if is_rule(r) else '') + ' changed after the last run; run the review again first')
+    if res.get('method') == 'relations': return apply_relations(a, d, r, res)
+    if a.relations: sys.exit('review: --relations is for relations reviews')
+    if state(d) == 'applied': sys.exit(f'review: {r["id"]} has already been applied')
     tax, rfcs, out = context()
     store = store_of(tax, rfcs, out)
     ch = [k for k, v in res['rfcs'].items() if v['verdict'] == 'change']
@@ -747,14 +860,20 @@ def cmd_revert(a):
     store = store_of(tax, rfcs, out)
     done = []
     for k, rec in store.items():
-        rv = [x for x in rec['meta'].get('reviews', []) if x['id'] == r['id']]
-        if not rv: continue
-        rec['tags'] = [t for t in rec['tags'] if t.get(tagger.REVIEW_FIELD) != r['id']]
-        rec['tags'] += [dict(id=t, **{f: x[f] for f in tagger.MODEL_FIELDS + (tagger.REVIEW_FIELD,) if f in x}) for t, x in rv[0]['removed'].items()]
-        order = rv[0].get('order', [])
-        rec['tags'].sort(key=lambda t: order.index(t['id']) if t['id'] in order else len(order))
-        rec['meta']['reviews'] = [x for x in rec['meta']['reviews'] if x['id'] != r['id']]
-        if not rec['meta']['reviews']: del rec['meta']['reviews']
+        rv = [x for x in rec['meta'].get('reviews', []) if x['id'] == r['id']]   # a relations review may have been applied in parts
+        used = [u for u in rec['meta'].get('uses', []) if u.get('review') == r['id']]
+        if not rv and not used: continue
+        if rv:
+            rec['tags'] = [t for t in rec['tags'] if t.get(tagger.REVIEW_FIELD) != r['id']]
+            rec['tags'] += [dict(id=t, **{f: x[f] for f in tagger.MODEL_FIELDS + (tagger.REVIEW_FIELD,) if f in x})
+                            for part in rv for t, x in part['removed'].items()]
+            order = rv[0].get('order', [])
+            rec['tags'].sort(key=lambda t: order.index(t['id']) if t['id'] in order else len(order))
+            rec['meta']['reviews'] = [x for x in rec['meta']['reviews'] if x['id'] != r['id']]
+            if not rec['meta']['reviews']: del rec['meta']['reviews']
+        if used:
+            rec['meta']['uses'] = [u for u in rec['meta']['uses'] if u.get('review') != r['id']]
+            if not rec['meta']['uses']: del rec['meta']['uses']
         done.append(k)
     near = save(tax, rfcs, out, store, done)
     record(d, {'action': 'reverted', 'date': datetime.date.today().isoformat(), 'by': a.by, 'rfcs': sorted(done, key=lambda k: int(k[3:])), 'note': a.note})
@@ -783,6 +902,7 @@ def main():
     p = sub.add_parser('report'); p.add_argument('review'); p.set_defaults(f=cmd_report)
     p = sub.add_parser('apply'); p.add_argument('review'); p.add_argument('--by', required=True)
     p.add_argument('--only', nargs='+', metavar='RFCn'); p.add_argument('--except', dest='excluded', nargs='+', metavar='RFCn')
+    p.add_argument('--relations', nargs='+', metavar='R', help=f"a relations review: the relations to apply ({', '.join(APPLY_RELATIONS)})")
     p.add_argument('--note'); p.set_defaults(f=cmd_apply)
     for name, f in (('decline', cmd_decline), ('revert', cmd_revert)):
         p = sub.add_parser(name); p.add_argument('review'); p.add_argument('--by', required=True)

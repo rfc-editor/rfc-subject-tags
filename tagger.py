@@ -213,7 +213,8 @@ def from_entry(e):
     why = lambda t: m['removed'][t] if t in m['removed'] else e['reasons'][t]
     return {'summary': e.get('summary', ''), 'rejected': e.get('rejected', []), 'gaps': e.get('gaps', []),
             'tags': [dict(id=t, **fields(why(t))) for t in m['tags']],
-            'meta': {k: m[k] for k in ('model', 'date', 'prompt', 'notes', 'reviews') if k in m}}
+            'meta': {**{k: m[k] for k in ('model', 'date', 'prompt', 'notes', 'reviews') if k in m},
+                     **({'uses': e['uses']} if e.get('uses') else {})}}
 
 def fields(t):
     """The parts of a tag's reasoning that belong to the model result: the model's fields and, for a
@@ -450,11 +451,12 @@ def build(tax, rfcs, store):
         e = {'title': r.get('title'), 'year': r.get('year'), 'summary': rec['summary'] if rec else None, 'tags': tags, 'reasons': reasons,
              'rejected': rec['rejected'] if rec else [],
              'gaps': [g for g in rec['gaps'] if keep_gap(tax, rid, g, tags, dups, {} if ov else same)] if rec else [],
+             **({'uses': rec['meta']['uses']} if rec and rec['meta'].get('uses') else {}),
              'review': [] if ov else review, 'reviewed': bool(ov),
              'paths': [list(p) for p in sorted({tax.path[t][:i] for t in tags for i in range(1, len(tax.path[t]) + 1)})],
              'technology': tech, 'topic': topic, 'tagged': None}
         if rec:
-            e['tagged'] = dict(rec['meta'], tags=[t['id'] for t in rec['tags']], removed=removed)
+            e['tagged'] = dict({k: v for k, v in rec['meta'].items() if k != 'uses'}, tags=[t['id'] for t in rec['tags']], removed=removed)
         out[rid] = e
     # a document and the one that obsoletes it are almost always about the same thing: no tag in
     # common, counting ancestors, means one of the two assignments is probably wrong

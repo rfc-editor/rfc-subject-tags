@@ -1613,7 +1613,7 @@ function drawLog(){
   if(!LOG.length){el.innerHTML='<p class="detail-empty">No review has been recorded.</p>';return;}
   el.innerHTML=LOG.map(function(v){
     var applied=v.changes.filter(function(c){return c[9];}).length,last=v.events[v.events.length-1];
-    var how=v.method==='rule'?'review by rule':(v.run&&v.run.model?'model review · '+esc(v.run.model)+(v.run.effort?' ('+esc(v.run.effort)+' effort)':''):'model review');
+    var how=v.method==='rule'?'review by rule':(v.run&&v.run.model?(v.method==='relations'?'relations review · ':'model review · ')+esc(v.run.model)+(v.run.effort?' ('+esc(v.run.effort)+' effort)':''):(v.method==='relations'?'relations review':'model review'));
     var status=v.status==='open'?'not yet decided':esc(v.status)+(last&&last.date?' '+logDate(last.date):'')+(last&&last.by?' by '+esc(last.by):'');
     var scope=Object.keys(v.scope).map(function(k){
       if(k==='all')return 'every RFC the model has tagged';

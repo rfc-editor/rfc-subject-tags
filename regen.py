@@ -139,12 +139,21 @@ for d in sorted((x for x in pathlib.Path('reviews').glob('*') if (x/'review.yaml
         if e.get('action')=='applied': applied|=set(e.get('rfcs') or [])
         elif e.get('action')=='reverted': applied-=set(e.get('rfcs') or [])
     rs=(out or {}).get('rfcs',{})
+    looked=len(rs); kept=sum(1 for v in rs.values() if v.get('verdict')=='keep')
+    if out and out.get('method')=='relations':
+        # a relations review lists what applying it would change: removals the second opinion agreed with
+        # and additions, less the RFCs a later review supersedes (review.effective)
+        import review as _review
+        rs={k:dict(rs[k],remove=v['remove'],add=v['add'],
+                   after=[t for t in v['before'] if t not in {x['id'] for x in v['remove']}]+[x['id'] for x in v['add']],verdict='change')
+            for k,v in _review.effective(d,out).items() if v['remove'] or v['add']}
+        kept=looked-len(rs)   # every RFC reviewed that applying the review leaves unchanged
     ch=sorted((k for k,v in rs.items() if v.get('verdict')=='change'), key=lambda k:int(k[3:]))
     reviews.append({'id':rv.get('id',d.name),'title':rv.get('title',''),'opened':_s(rv.get('opened')),'by':rv.get('by'),
         'method':rv.get('method','model'),'feedback':(rv.get('feedback') or '').strip(),
         'scope':{k:v if k=='all' else [_ti(t) for t in v] if k in ('tags','exclude_tags') else [str(x) for x in v] for k,v in (rv.get('scope') or {}).items() if v},
         'run':None if out is None else {'date':_s(out.get('date')),'model':out.get('model'),'effort':out.get('effort'),'index_rfcs':out.get('index_rfcs')},
-        'looked':len(rs),'kept':sum(1 for v in rs.values() if v.get('verdict')=='keep'),'failed':len((out or {}).get('failed') or []),
+        'looked':looked,'kept':kept,'failed':len((out or {}).get('failed') or []),
         'status':ev[-1]['action'] if ev else 'open',
         'events':[{'action':e.get('action'),'date':_s(e.get('date')),'by':e.get('by'),'rfcs':len(e.get('rfcs') or []),
                    'excluded':[int(k[3:]) for k in e.get('excluded') or []],'note':e.get('note')} for e in ev],
