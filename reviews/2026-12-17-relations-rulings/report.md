@@ -116,3 +116,4 @@ rfcs: RFC3, RFC33, RFC66, RFC78, RFC98, RFC100, RFC111, RFC138, RFC152, RFC162, 
 
 - 2026-12-21 **applied** by Jay Daley (about): 159 RFCs
 - 2026-12-21 **applied** by Jay Daley (mentions, wrong-meaning): 172 RFCs
+- 2026-12-21 **applied** by Jay Daley (uses): 174 RFCs; uses recorded for 573

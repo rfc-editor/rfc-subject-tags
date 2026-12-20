@@ -106,3 +106,4 @@ all: True; exclude_tags: humor
 
 - 2026-12-21 **applied** by Jay Daley (about): 502 RFCs
 - 2026-12-21 **applied** by Jay Daley (mentions, wrong-meaning): 197 RFCs
+- 2026-12-21 **applied** by Jay Daley (uses): 606 RFCs; uses recorded for 5267
