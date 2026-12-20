@@ -423,11 +423,12 @@ def unjudged_message(cands):
 
 def build(tax, rfcs, store):
     """rfc-tags.json from the model results, the hand assignments and the taxonomy. Calls no model."""
-    verdicts = tidy_verdicts(); out = {}; dups = gap_duplicates(verdicts); same = gap_same(verdicts)
+    verdicts = tidy_verdicts(); out = {}; dups = gap_duplicates(verdicts); same = gap_same(verdicts); twice = []
     for r in rfcs:
         rid = r['id']; rec = store.get(rid); ov = tax.overrides.get(rid, {})
         tags = []; reasons = {}; review = []; removed = {}   # removed: the model's reasoning for tags the entry does not carry
         if rec:
+            if (d := [t for t, n in collections.Counter(t['id'] for t in rec['tags']).items() if n > 1]): twice.append(f"{rid} ({', '.join(d)})")
             review += rec['meta']['notes']
             for t in rec['tags']:
                 why = fields(t)
@@ -458,6 +459,7 @@ def build(tax, rfcs, store):
         if rec:
             e['tagged'] = dict({k: v for k, v in rec['meta'].items() if k != 'uses'}, tags=[t['id'] for t in rec['tags']], removed=removed)
         out[rid] = e
+    if twice: sys.exit(f'tagger: the same tag listed twice in {len(twice)} RFCs, which no review or tagging should do: {"; ".join(twice[:20])}')
     # a document and the one that obsoletes it are almost always about the same thing: no tag in
     # common, counting ancestors, means one of the two assignments is probably wrong
     closed = {k: {t for p in v['paths'] for t in p} for k, v in out.items()}

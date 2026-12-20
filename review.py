@@ -46,7 +46,8 @@ Applying a review changes the model results stored in rfc-tags.json: removed tag
 (their reasoning is kept under tagged.reviews), added tags carry the review's id. Only the entries
 the review changes are rewritten, with the review notes of the RFCs they obsolete or are obsoleted
 by. apply and revert refuse to run unless rfcs.json and rfc-tags.json cover the same RFCs and
-rfc-tags.json is current (tagger.py --check passes). assignments.yaml is not touched. Retagging an
+rfc-tags.json is current (tagger.py --check passes); revert also refuses while a review applied after it
+has changed one of the same RFCs. assignments.yaml is not touched. Retagging an
 RFC with tagger.py --retag replaces its result, review changes included.
 """
 import argparse, collections, concurrent.futures, datetime, hashlib, json, pathlib, sys, textwrap, threading, time
@@ -316,23 +317,27 @@ def message(rid, rfc, e, tax, text, rejected=False):
                                                                 for t, why in rejected_of(e, tax)) or '(none)') + '\n' if rejected else '')
             + f"\n===== FULL TEXT =====\n{text}")
 
-def check(out, before, tax, text, reasons=None):
+def check(out, before, tax, text, reasons=None, earlier=()):
     """The model's proposal checked against the taxonomy and the text. Returns the cleaned proposal.
     A removal is not checked against the text, so one that takes off a tag the tagger chose as
-    primary is flagged for the person deciding."""
+    primary is flagged for the person deciding. earlier: tags an earlier review removed, not added again."""
     notes = []; body = tagger.quotable(text)
     remove = []
     for x in out['remove']:
         if x['id'] not in before: notes.append(f"proposed removing {x['id']!r}, which the RFC does not carry"); continue
-        remove.append(x)
+        if x['id'] not in {y['id'] for y in remove}: remove.append(x)
     add = []
     for x in out['add']:
         tid = x['id'] if x['id'] in tax.by_id else tax.lookup(x['id'])
         if not tid: notes.append(f"proposed adding {x['id']!r}, which is not a tag"); continue
-        if tid in before and tid not in {y['id'] for y in remove}: notes.append(f'proposed adding {tid}, already carried'); continue
+        if tid in {y['id'] for y in add}: notes.append(f'proposed adding {tid} more than once; the first stands'); continue
+        if tid in before:                      # removing and adding the same tag changes nothing
+            notes.append(f'proposed removing and adding {tid}; no change' if tid in {y['id'] for y in remove} else f'proposed adding {tid}, already carried')
+            remove = [y for y in remove if y['id'] != tid]; continue
+        if tid in earlier: notes.append(f'{tid} was removed by an earlier review; not added again'); continue
         if not tagger.quote_found(x['quote'], body): notes.append(f'{tid}: {tagger.QUOTE_NOTE}')
         add.append(dict(x, id=tid))
-    after = [t for t in before if t not in {y['id'] for y in remove}] + [x['id'] for x in add if x['id'] not in before]
+    after = [t for t in before if t not in {y['id'] for y in remove}] + [x['id'] for x in add]
     changed = after != before
     for x in remove:
         if (reasons or {}).get(x['id'], {}).get('role') == 'primary':
@@ -454,7 +459,8 @@ def cmd_run(a):
                 time.sleep(20 * (attempt + 1))
         else:
             return k, err, 0
-        res = check_relations(o, out[k], tax, text) if rel else check(o, list(out[k]['tags']), tax, text, out[k]['reasons'])
+        res = check_relations(o, out[k], tax, text) if rel else check(o, list(out[k]['tags']), tax, text, out[k]['reasons'],
+                                                                      {t for rv in (out[k].get('tagged') or {}).get('reviews', []) for t in rv['removed']})
         return k, dict(res, title=out[k]['title'], year=out[k]['year'], model=used, cost=round(c, 4)), c
     failed = []; streak = 0; asked = 0
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
@@ -715,10 +721,11 @@ def cmd_report(a):
 
 def superseded(rid):
     """The RFCs whose results in review rid are replaced by a later relations review that names rid
-    under supersedes: the later review's scope. Applying rid leaves them out."""
+    under supersedes: the later review's scope. Applying rid leaves them out, unless the later review
+    has been declined or reverted, when it replaces nothing."""
     ids = set()
     for d in ROOT.iterdir():
-        if not (d / 'review.yaml').exists() or d.name == rid: continue
+        if not (d / 'review.yaml').exists() or d.name == rid or state(d) in ('declined', 'reverted'): continue
         r = yaml.safe_load(open(d / 'review.yaml')) or {}
         if rid in (r.get('supersedes') or []):
             ids |= set(json.load(open(d / 'results.json'))['scope'] if (d / 'results.json').exists() else in_scope_ids(r))
@@ -853,11 +860,22 @@ def cmd_decline(a):
     write_report(d); print('review: declined; nothing changed in rfc-tags.json')
 
 def cmd_revert(a):
-    """Undo an applied review in rfc-tags.json, for RFCs not retagged since."""
+    """Undo an applied review in rfc-tags.json, every part of it, for RFCs not retagged since. Refuses,
+    changing nothing, while a review applied after it (after its first part) has changed one of the
+    same RFCs: undoing out of order could duplicate a tag or bring back one a reverted review added."""
     d = locate(a.review); r = load(d)
     if state(d) != 'applied': sys.exit(f'review: {r["id"]} is not applied')
     tax, rfcs, out = context()
     store = store_of(tax, rfcs, out)
+    later = {}
+    for k, rec in store.items():
+        ids = [x['id'] for x in rec['meta'].get('reviews', [])]
+        if r['id'] in ids and (after := sorted(set(ids[ids.index(r['id']):]) - {r['id']})): later[k] = after
+    if later:
+        ks = sorted(later, key=lambda k: int(k[3:]))
+        sys.exit(f"review: {r['id']} not reverted: {len(ks)} RFCs were changed by a review applied after it "
+                 f"({', '.join(sorted({x for v in later.values() for x in v}))}); revert that first. Nothing changed.\n"
+                 + '\n'.join(f"  {k}: {', '.join(later[k])}" for k in ks[:20]) + (f'\n  ... and {len(ks) - 20} more' if len(ks) > 20 else ''))
     done = []
     for k, rec in store.items():
         rv = [x for x in rec['meta'].get('reviews', []) if x['id'] == r['id']]   # a relations review may have been applied in parts
