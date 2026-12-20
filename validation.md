@@ -22,10 +22,10 @@ Every input is committed, so a change to the figures is caused by the commit tha
 - every root is a topic;
 - no catch-all names.
 
-### Coverage (R7, R8)
+### Coverage (R8)
 
-- No RFC without a tag.
-- In the served view, no RFC without a topic.
+- In the served view, no tagged RFC without a topic.
+- Report the untagged RFCs; each is listed for review.
 
 ### Budget (R4, R6)
 

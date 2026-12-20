@@ -63,8 +63,8 @@ Each requirement has an identifier, R1–R21. The validation procedure in valida
 ### Coverage and budget
 
 - **R6** RFCs carry between one and ten tags on average, counting ancestors.
-- **R7** No RFC is untagged.
-- **R8** In the served view every RFC carries at least one topic. An RFC with no topic indicates a gap in the topic vocabulary, not a legitimate outcome.
+- **R7** Withdrawn 21 Dec 2026. It read "No RFC is untagged." An RFC with no fitting tag, or no text to read, now carries none and is listed for review.
+- **R8** In the served view every tagged RFC carries at least one topic. An RFC with no topic indicates a gap in the topic vocabulary, not a legitimate outcome.
 
 ### Vocabulary
 

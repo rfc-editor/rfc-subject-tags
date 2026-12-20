@@ -95,7 +95,8 @@ python3 regen.py --check     # the committed figures and stats are current
 ```
 
 CI runs these two on every pull request and fails if either does. `tagger.py --no-model` also
-reports the untagged, unused and zero-topic counts; explain any that are not 0.
+reports the untagged, unused and zero-topic counts; explain any RFC newly untagged, and any
+unused or zero-topic count that is not 0.
 
 Then work through the checks in validation.md. The diff of `rfc-tags.json` is the record of what
 a change does to assignments: every RFC whose entry moves should be explainable. For a review,
