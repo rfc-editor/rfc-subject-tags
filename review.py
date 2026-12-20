@@ -46,8 +46,9 @@ Applying a review changes the model results stored in rfc-tags.json: removed tag
 (their reasoning is kept under tagged.reviews), added tags carry the review's id. Only the entries
 the review changes are rewritten, with the review notes of the RFCs they obsolete or are obsoleted
 by. apply and revert refuse to run unless rfcs.json and rfc-tags.json cover the same RFCs and
-rfc-tags.json is current (tagger.py --check passes); revert also refuses while a review applied after it
-has changed one of the same RFCs. assignments.yaml is not touched. Retagging an
+rfc-tags.json is current (what tagger.py would build); revert also refuses while a review applied
+after it has changed one of the same RFCs. tagger.py --check also replays every applied review
+against the entries (audit). assignments.yaml is not touched. Retagging an
 RFC with tagger.py --retag replaces its result, review changes included.
 """
 import argparse, collections, concurrent.futures, datetime, hashlib, json, pathlib, sys, textwrap, threading, time
@@ -719,26 +720,39 @@ def cmd_verify(a):
 def cmd_report(a):
     write_report(locate(a.review))
 
-def superseded(rid):
+def superseding(rid, as_of=None):
+    """The reviews in force that name rid under supersedes: not declined or reverted. With as_of (a
+    date), as an apply made that day is taken to have seen them: those opened by then and not declined
+    or reverted before that day (the record has dates, not times, so a same-day decline is not seen)."""
+    ids = []
+    for d in sorted(ROOT.iterdir()):
+        if not (d / 'review.yaml').exists() or d.name == rid: continue
+        ev = [e for e in decision(d) if not as_of or str(e['date']) < str(as_of)]
+        r = yaml.safe_load(open(d / 'review.yaml')) or {}
+        if (rid in (r.get('supersedes') or []) and (ev[-1]['action'] if ev else 'open') not in ('declined', 'reverted')
+                and not (as_of and str(r.get('opened')) > str(as_of))): ids.append(d.name)
+    return ids
+
+def superseded(rid, as_of=None, by=None):
     """The RFCs whose results in review rid are replaced by a later relations review that names rid
     under supersedes: the later review's scope. Applying rid leaves them out, unless the later review
-    has been declined or reverted, when it replaces nothing."""
+    has been declined or reverted, when it replaces nothing. by: the superseding reviews an apply
+    recorded (superseded_by); without it, those in force now, or on the day as_of."""
     ids = set()
-    for d in ROOT.iterdir():
-        if not (d / 'review.yaml').exists() or d.name == rid or state(d) in ('declined', 'reverted'): continue
-        r = yaml.safe_load(open(d / 'review.yaml')) or {}
-        if rid in (r.get('supersedes') or []):
-            ids |= set(json.load(open(d / 'results.json'))['scope'] if (d / 'results.json').exists() else in_scope_ids(r))
+    for name in (superseding(rid, as_of) if by is None else by):
+        d = ROOT / name; r = yaml.safe_load(open(d / 'review.yaml')) or {}
+        ids |= set(json.load(open(d / 'results.json'))['scope'] if (d / 'results.json').exists() else in_scope_ids(r))
     return ids
 
 def in_scope_ids(r):
     return set((r.get('scope') or {}).get('rfcs') or [])
 
-def effective(d, res, relations=APPLY_RELATIONS):
+def effective(d, res, relations=APPLY_RELATIONS, as_of=None, by=None):
     """A relations review's changes as they would be applied, per RFC: the removals of the chosen
     relations that the second opinion agreed with, the additions if about is chosen, and the uses
-    to record if uses is chosen. RFCs a later review supersedes are left out; so are RFCs with nothing."""
-    so = second_opinions(d); sup = superseded(res['review']); eff = {}
+    to record if uses is chosen. RFCs a later review supersedes (opened by as_of, if given) are left
+    out; so are RFCs with nothing."""
+    so = second_opinions(d); sup = superseded(res['review'], as_of, by); eff = {}
     for k, v in res['rfcs'].items():
         if k in sup: continue
         o = so.get(k); valid = bool(o) and o['removed'] == [x['id'] for x in v['remove']]
@@ -763,6 +777,139 @@ def applied_relations(d):
         elif e['action'] == 'reverted': done = set()
     return done
 
+def before_of(v, rec, rid):
+    """The tags an RFC must carry for review rid's change v to apply: those the review saw, as the
+    review's earlier parts (a relations review applied in parts) left them."""
+    expect = list(v['before'])
+    for x in (rec or {'meta': {}})['meta'].get('reviews', []):
+        if x['id'] == rid: expect = [t for t in expect if t not in x['removed']] + [t for t in x['added'] if t not in expect]
+    return expect
+
+def amend(rec, rid, v, date, by, rels=None):
+    """Review rid's change v made to one model result rec, as apply makes it and audit replays it: the
+    tags removed leave (their reasoning kept with the review's), the tags added carry the review's id,
+    tagged.reviews gains an entry (one per part, with its relations, for a relations review), and the
+    uses v records replace any this review recorded before. Returns (tags changed, uses recorded)."""
+    drop = {x['id'] for x in v['remove']}
+    if drop or v['add']:
+        order = [t['id'] for t in rec['tags']]
+        why = lambda x: f"{x['relation']}: {x['why']}" if rels is not None else x['why']
+        removed = {t['id']: dict(tagger.fields(t), review_why=next(why(x) for x in v['remove'] if x['id'] == t['id']))
+                   for t in rec['tags'] if t['id'] in drop}
+        rec['tags'] = [t for t in rec['tags'] if t['id'] not in drop]
+        rec['tags'] += [{'id': x['id'], 'role': x['role'], 'why': x['why'], 'quote': x['quote'], 'section': x['section'],
+                         tagger.REVIEW_FIELD: rid} for x in v['add']]
+        rec['meta'].setdefault('reviews', []).append({'id': rid, 'date': date, 'by': by, 'why': v['why'],
+                                                     **({'relations': list(rels)} if rels is not None else {}),
+                                                     'added': [x['id'] for x in v['add']], 'removed': removed, 'order': order})
+    if v.get('uses'):
+        rec['meta']['uses'] = [u for u in rec['meta'].get('uses', []) if u.get('review') != rid] + v['uses']
+    return bool(drop or v['add']), bool(v.get('uses'))
+
+def undo(rec):
+    """The model's own tags before any review changed them, from what each review recorded (as revert
+    restores them)."""
+    tags = [dict(t) for t in rec['tags']]
+    for x in reversed(rec['meta'].get('reviews', [])):
+        tags = [t for t in tags if not (t.get(tagger.REVIEW_FIELD) == x['id'] and t['id'] in x['added'])]
+        tags += [dict(id=t, **{f: y[f] for f in tagger.MODEL_FIELDS + (tagger.REVIEW_FIELD,) if f in y}) for t, y in x['removed'].items()]
+        tags.sort(key=lambda t: x['order'].index(t['id']) if t['id'] in x['order'] else len(x['order']))
+    return tags
+
+def audit(tax, out, root=ROOT):
+    """The review record checked against reviews/, for tagger.py --check. Every change rfc-tags.json
+    records from a review must be what applying that review gives now: its results.json (verify.json
+    and supersedes, through effective()) under the parts decision.yaml has applied and not reverted,
+    replayed with amend() from the model's own result (undo()) in the order the entry records, each
+    part on the tags the review saw (before_of()); and every RFC decision.yaml has applied must carry
+    it. A review that supersedes an applied one counts from the day it was opened. The model's own
+    fields are not checked: nothing outside rfc-tags.json records them. Returns
+    the problems as [(review id, RFC or None, what)]; reads only, writes nothing."""
+    probs = []; exp = collections.defaultdict(list); names = set()
+    for d in sorted(p for p in root.iterdir() if (p / 'review.yaml').exists()):
+        rid = d.name; names.add(rid)
+        try:
+            parts = []
+            for e in decision(d):
+                if e['action'] == 'applied': parts.append(e)
+                elif e['action'] == 'reverted': parts = []
+            if not parts: continue
+            r = yaml.safe_load(open(d / 'review.yaml')); res = json.load(open(d / 'results.json'))
+            if res['instructions_hash'] != instructions_hash(r): probs.append((rid, None, 'review.yaml changed after it was applied'))
+            for i, e in enumerate(parts):
+                skip = set(e.get('excluded') or [])
+                if res.get('method') == 'relations':
+                    eff = effective(d, res, e['relations'], e['date'], e.get('superseded_by')); ks = [k for k in eff if k not in skip]; rels = e['relations']
+                    vs = {k: eff[k] for k in ks}
+                    if set(e['rfcs']) != {k for k in ks if vs[k]['remove'] or vs[k]['add']}:
+                        probs.append((rid, None, f"decision.yaml part {i + 1} lists RFCs that are not those applying it changes"))
+                    if e.get('uses_rfcs', 0) != sum(1 for k in ks if vs[k]['uses']):
+                        probs.append((rid, None, f"decision.yaml part {i + 1}: uses_rfcs is not the number of RFCs whose uses it records"))
+                else:
+                    ch = {k for k, v in res['rfcs'].items() if v['verdict'] == 'change'}; rels = None
+                    if not set(e['rfcs']) <= ch or set(e['rfcs']) | skip != ch:
+                        probs.append((rid, None, 'decision.yaml lists RFCs that are not those the review proposed changing'))
+                    vs = {k: res['rfcs'][k] for k in e['rfcs'] if k in ch}
+                for k, v in vs.items(): exp[k].append((rid, i, v, e['date'], e['by'], rels))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as x:
+            probs.append((rid, None, f'cannot be read ({type(x).__name__}: {x})'))
+    carried = lambda k, tags: ([t for t in tags if t in tax.by_id and t not in (tax.overrides.get(k, {}).get('remove') or [])]
+                               + [t for t in tax.overrides.get(k, {}).get('add') or [] if t not in tags])   # as tagger.build gives them
+    for k, e in out.items():
+        rec = tagger.from_entry(e); want = exp.get(k, [])
+        if not rec:
+            for rid in dict.fromkeys(p[0] for p in want): probs.append((rid, k, 'applied, but the RFC has no model result'))
+            continue
+        got = rec['meta'].get('reviews', []); uses = rec['meta'].get('uses', [])
+        last = got[-1].get('id', '?') if got and isinstance(got[-1], dict) else '?'
+        if not (got or uses or want or any(tagger.REVIEW_FIELD in t for t in rec['tags'])): continue
+        try:
+            named = ({x['id'] for x in got} | {u.get('review') for u in uses} | {t[tagger.REVIEW_FIELD] for t in rec['tags'] if tagger.REVIEW_FIELD in t}
+                     | {y[tagger.REVIEW_FIELD] for x in got for y in x['removed'].values() if tagger.REVIEW_FIELD in y})
+            for rid in sorted(named - names, key=str): probs.append((rid, k, 'named, but there is no such review in reviews/'))
+            tags = undo(rec)
+            odd = [t for t in tags if tagger.REVIEW_FIELD in t]
+            if odd: probs.append((odd[0][tagger.REVIEW_FIELD], k, f"{odd[0]['id']} names the review, but no change it records added the tag")); continue
+            pending = [p for p in want if p[2]['remove'] or p[2]['add']]; seq = []
+            for x in got:                     # the recorded parts, matched in order to the parts decision.yaml applies
+                p = next((p for p in pending if p[0] == x['id']), None)
+                if not p or p[5] != x.get('relations'):
+                    probs.append((x['id'], k, 'records a change that decision.yaml does not apply' + (f" ({', '.join(x.get('relations') or [])})" if x.get('relations') else ''))); break
+                pending.remove(p); seq.append(p)
+            else:
+                for p in pending: probs.append((p[0], k, 'applied in decision.yaml, but the RFC does not record it' + (f" ({', '.join(p[5])})" if p[5] else '')))
+            if len(seq) < len(got) or pending: continue
+            sim = {'tags': tags, 'meta': {}}; seen = [carried(k, [t['id'] for t in tags])]
+            for rid, i, v, date, by, rels in seq:
+                saw = [t for t in before_of(v, sim, rid) if t in tax.by_id]
+                if seen[-1] != saw:
+                    probs.append((rid, k, f'tags before it were {seen[-1]}, not {saw} as the review saw')); break
+                amend(sim, rid, dict(v, uses=[]), date, by, rels); seen.append(carried(k, [t['id'] for t in sim['tags']]))
+            else:
+                for rid, i, v, date, by, rels in want:   # uses alone change no tags: they need only have applied at some point
+                    if not (v['remove'] or v['add']) and not any(s == [t for t in before_of(v, sim, rid) if t in tax.by_id] for s in seen):
+                        probs.append((rid, k, f'recorded uses, but the RFC never carried the tags the review saw ({v["before"]})'))
+                differ = lambda x, y: ', '.join(f for f in dict.fromkeys([*x, *y]) if x.get(f) != y.get(f))
+                a = [t['id'] for t in rec['tags']]; b = [t['id'] for t in sim['tags']]
+                if a != b: probs.append((last, k, f'tags {a}, where the reviews give {b}'))
+                else:
+                    for x, y in zip(rec['tags'], sim['tags']):
+                        if x != y: probs.append((x.get(tagger.REVIEW_FIELD) or last, k, f"{x['id']}: {differ(x, y)} not as the review gives")); break
+                for x, y in zip(got, sim['meta'].get('reviews', [])):
+                    if x != y: probs.append((x['id'], k, f'tagged.reviews: {differ(x, y)} not as the review gives')); break
+            recorded = {}                    # uses: per review, as its last applied part recorded them; in the entry's order of reviews
+            for rid, i, v, *_ in want:
+                if v.get('uses'): recorded[rid] = v['uses']
+            order = list(dict.fromkeys(u.get('review') for u in uses)); order += [r for r in recorded if r not in order]
+            for rid in order:
+                if [u for u in uses if u.get('review') == rid] != recorded.get(rid, []):
+                    probs.append((rid, k, 'uses not as the review records them')); break
+            else:
+                if uses != [u for r in order for u in recorded.get(r, [])]: probs.append((order[0], k, "uses not grouped by review"))
+        except (KeyError, TypeError, ValueError, AttributeError) as x:
+            probs.append((last, k, f'review record malformed ({type(x).__name__}: {x})'))
+    return probs
+
 def apply_relations(a, d, r, res):
     """apply for a relations review: only the chosen relations, only removals the second opinion
     agreed with, and not the RFCs a later review supersedes. A review may be applied in parts, one
@@ -784,28 +931,17 @@ def apply_relations(a, d, r, res):
     today = datetime.date.today().isoformat(); tagged = []; noted = []; skipped = []
     for k in pick:
         v = eff[k]; rec = store.get(k)
-        expect = list(v['before'])
-        for x in (rec or {'meta': {}})['meta'].get('reviews', []):
-            if x['id'] == r['id']: expect = [t for t in expect if t not in x['removed']] + [t for t in x['added'] if t not in expect]
+        expect = before_of(v, rec, r['id'])
         if not rec or out[k]['tags'] != expect:
             skipped.append(k); print(f"  {k}: tags changed since the review ran ({expect} -> now {out[k]['tags']}); not applied"); continue
         drop = {x['id'] for x in v['remove']}
         if drop - {t['id'] for t in rec['tags']}:
             skipped.append(k); print(f'  {k}: would remove a hand-assigned tag; change assignments.yaml instead'); continue
-        if drop or v['add']:
-            order = [t['id'] for t in rec['tags']]
-            removed = {t['id']: dict(tagger.fields(t), review_why=next(f"{x['relation']}: {x['why']}" for x in v['remove'] if x['id'] == t['id']))
-                       for t in rec['tags'] if t['id'] in drop}
-            rec['tags'] = [t for t in rec['tags'] if t['id'] not in drop]
-            rec['tags'] += [{'id': x['id'], 'role': x['role'], 'why': x['why'], 'quote': x['quote'], 'section': x['section'],
-                             tagger.REVIEW_FIELD: r['id']} for x in v['add']]
-            rec['meta'].setdefault('reviews', []).append({'id': r['id'], 'date': today, 'by': a.by, 'why': v['why'], 'relations': list(rels),
-                                                         'added': [x['id'] for x in v['add']], 'removed': removed, 'order': order})
-            tagged.append(k); print(f"  {k}: {out[k]['tags']} -> {[t['id'] for t in rec['tags']]}")
-        if v['uses']:
-            rec['meta']['uses'] = [u for u in rec['meta'].get('uses', []) if u.get('review') != r['id']] + v['uses']; noted.append(k)
+        changed, used = amend(rec, r['id'], v, today, a.by, rels)
+        if changed: tagged.append(k); print(f"  {k}: {out[k]['tags']} -> {[t['id'] for t in rec['tags']]}")
+        if used: noted.append(k)
     near = save(tax, rfcs, out, store, sorted(set(tagged) | set(noted), key=lambda k: int(k[3:])))
-    record(d, {'action': 'applied', 'date': today, 'by': a.by, 'relations': list(rels), 'rfcs': tagged,
+    record(d, {'action': 'applied', 'date': today, 'by': a.by, 'relations': list(rels), 'superseded_by': superseding(r['id']), 'rfcs': tagged,
                **({'uses_rfcs': len(noted)} if noted else {}), 'excluded': sorted(set(eff) - set(pick) | set(skipped), key=lambda k: int(k[3:])),
                **({'note': a.note} if a.note else {})})
     write_report(d)
@@ -831,19 +967,12 @@ def cmd_apply(a):
     today = datetime.date.today().isoformat(); done = []; skipped = []
     for k in pick:
         v = res['rfcs'][k]; rec = store.get(k)
-        if out[k]['tags'] != v['before'] or not rec:
+        if not rec or out[k]['tags'] != before_of(v, rec, r['id']):
             skipped.append(k); print(f'  {k}: tags changed since the review ran ({v["before"]} -> now {out[k]["tags"]}); not applied'); continue
         drop = {x['id'] for x in v['remove']}
         if drop - {t['id'] for t in rec['tags']}:
             skipped.append(k); print(f'  {k}: would remove a hand-assigned tag; change assignments.yaml instead'); continue
-        order = [t['id'] for t in rec['tags']]
-        removed = {t['id']: dict(tagger.fields(t), review_why=next(x['why'] for x in v['remove'] if x['id'] == t['id']))
-                   for t in rec['tags'] if t['id'] in drop}
-        rec['tags'] = [t for t in rec['tags'] if t['id'] not in drop]
-        rec['tags'] += [{'id': x['id'], 'role': x['role'], 'why': x['why'], 'quote': x['quote'], 'section': x['section'],
-                         tagger.REVIEW_FIELD: r['id']} for x in v['add']]
-        rec['meta'].setdefault('reviews', []).append({'id': r['id'], 'date': today, 'by': a.by, 'why': v['why'],
-                                                     'added': [x['id'] for x in v['add']], 'removed': removed, 'order': order})
+        amend(rec, r['id'], v, today, a.by)
         done.append(k); print(f"  {k}: {v['before']} -> {v['after']}")
     near = save(tax, rfcs, out, store, done)
     record(d, {'action': 'applied', 'date': today, 'by': a.by, 'rfcs': done,
