@@ -47,9 +47,13 @@ jobs:
         run: pip install -r requirements.txt
 
       # Fails if rebuilding rfc-tags.json from the committed rfcs.json, taxonomy.yaml and
-      # assignments.yaml would change it. Writes nothing. A failure means a commit changed one
+      # assignments.yaml would change it, or if a review change it records (tagged.reviews,
+      # a tag's review, uses) is not what applying that review in reviews/ gives under its
+      # decision.yaml. Writes nothing. A failure of the first kind means a commit changed one
       # of those inputs without bringing rfc-tags.json up to date: run
-      # `python3 tagger.py --no-model` locally (it calls no model) and commit the result.
+      # `python3 tagger.py --no-model` locally (it calls no model) and commit the result. One
+      # of the second kind means tags were changed other than by review.py apply (or revert).
+      # It cannot check the model's own results: those show only in the pull request's diff.
       - name: Check rfc-tags.json is current
         run: python3 tagger.py --check
 

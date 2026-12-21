@@ -90,7 +90,7 @@ Every input is committed, so everything in that diff follows from your change.
 ## Before you open a pull request
 
 ```
-python3 tagger.py --check    # rebuilding rfc-tags.json from the committed files does not change it
+python3 tagger.py --check    # rebuilding rfc-tags.json from the committed files does not change it, and its review changes match reviews/
 python3 regen.py --check     # the committed figures and stats are current
 ```
 

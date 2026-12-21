@@ -100,7 +100,7 @@ A document and the RFC that obsoletes it are almost always about the same thing.
 ### Reviews
 
 - Every change to an RFC's tags in `rfc-tags.json` is explained by the commit that makes it: a review applied or reverted in that commit (its directory in `reviews/` with `decision.yaml`), newly published RFCs tagged, or a hand assignment.
-- Every `review` id in `rfc-tags.json` names a directory in `reviews/`.
+- Every `review` id in `rfc-tags.json` names a directory in `reviews/`, whose `decision.yaml` has the RFC applied; every RFC applied there carries the change; and each recorded change is what applying the review gives. `tagger.py --check` runs this (code.md, Reviews); it cannot check the model's own result for an RFC, which only the pull request's diff shows.
 
 ### Hand assignments (assignments.yaml)
 
@@ -140,7 +140,7 @@ By inspection of the tree: no tag names an IETF area, a status, a stream or a da
 
 ### Round-trip
 
-`rfc-tags.json` is tracked, so `git diff` shows every RFC whose assignment a change moves. `tagger.py --check` confirms it is what the committed files produce. After a change to `engine.py`, `tagger.py` or the YAML schema, run `tagger.py --no-model` and read the diff: differences must be explainable. After applying a review, the diff must match its `report.md`. (History: at the YAML-to-engine migration nine RFCs differed, all in the three-tag abstract fallback's choice or the leaf cap that then existed, and none in tags matched.)
+`rfc-tags.json` is tracked, so `git diff` shows every RFC whose assignment a change moves. `tagger.py --check` confirms it is what the committed files produce, and that every review change in it is what its review in `reviews/` gives. After a change to `engine.py`, `tagger.py` or the YAML schema, run `tagger.py --no-model` and read the diff: differences must be explainable. After applying a review, the diff must match its `report.md`. (History: at the YAML-to-engine migration nine RFCs differed, all in the three-tag abstract fallback's choice or the leaf cap that then existed, and none in tags matched.)
 
 ## Records
 

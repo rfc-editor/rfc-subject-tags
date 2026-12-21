@@ -8,8 +8,9 @@ tags are changed by recorded reviews (review.py), not by tagging again.
 
 Usage:  python3 tagger.py                 tag every RFC in rfcs.json that rfc-tags.json has no result for
         python3 tagger.py --no-model      call no model: rebuild the derived fields of rfc-tags.json
-        python3 tagger.py --check         as --no-model but write nothing; exit 1 if rfc-tags.json is not current
-                                          or a candidate gap has no recorded verdict
+        python3 tagger.py --check         as --no-model but write nothing; exit 1 if rfc-tags.json is not current,
+                                          a candidate gap has no recorded verdict, or a review change it records
+                                          is not what applying that review in reviews/ gives (review.audit)
         python3 tagger.py --judge-gaps    tag nothing: judge the candidate gaps (naming an existing tag) that have no verdict (recovery)
         python3 tagger.py --judge-gaps --rejudge keep   also judge again those whose verdict is keep (after an instructions change)
         python3 tagger.py --no-model --recheck   also look for every stored quote in the corpus text again
@@ -34,7 +35,7 @@ Each entry keeps the model's result, which is not asked for again unless --retag
 Everything else in an entry (hand assignments, paths, the two axes, review notes) is derived from
 that result, taxonomy.yaml, assignments.yaml and rfcs.json. --no-model brings the file up to date
 after a change to any of those without calling the model; --check, which CI runs, confirms that
-the committed file is up to date.
+the committed file is up to date and that its review changes are those reviews/ records.
 """
 import argparse, collections, concurrent.futures, datetime, hashlib, json, os, pathlib, re, subprocess, sys, threading, time
 import engine
@@ -421,6 +422,18 @@ def unjudged_message(cands):
     if len(cands) > 20: lines.append(f'  ... and {len(cands) - 20} more')
     return '\n'.join(lines)
 
+def audit_message(probs):
+    """review.audit's problems, by review: what is wrong and the first few RFCs it is wrong for."""
+    by = collections.defaultdict(list)
+    for rid, k, what in probs: by[rid].append((k, what))
+    lines = [f'tagger: the review changes in rfc-tags.json do not match reviews/ for {len(by)} review{"s" if len(by) != 1 else ""}; '
+             'tags change only by applying a recorded review (review.py apply):']
+    for rid, xs in by.items():
+        ks = [x for x in xs if x[0]]; n = len({k for k, _ in ks})
+        lines += [f'  {rid}: {what}' for k, what in xs if not k]
+        if ks: lines.append(f'  {rid}: {n} RFC{"s" if n != 1 else ""}: ' + '; '.join(f'{k} {what}' for k, what in ks[:5]) + (' ...' if len(ks) > 5 else ''))
+    return '\n'.join(lines)
+
 def build(tax, rfcs, store):
     """rfc-tags.json from the model results, the hand assignments and the taxonomy. Calls no model."""
     verdicts = tidy_verdicts(); out = {}; dups = gap_duplicates(verdicts); same = gap_same(verdicts); twice = []
@@ -497,7 +510,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--no-model', action='store_true', help='rebuild rfc-tags.json without calling the model')
     ap.add_argument('--check', action='store_true', help='rebuild in memory without calling the model and write nothing; '
-                    'exit 1, naming the RFCs that differ, if the result differs from rfc-tags.json')
+                    'exit 1, naming the RFCs that differ, if the result differs from rfc-tags.json '
+                    'or a review change it records is not what applying that review in reviews/ gives')
     ap.add_argument('--recheck', action='store_true', help='look for every stored quote in the corpus text again (after a change to the check); calls no model')
     ap.add_argument('--retag', nargs='+', metavar='RFCn', default=[], help='recovery only: tag these RFCs again, replacing their results and any review changes')
     ap.add_argument('--all', action='store_true', help='recovery only: tag every RFC again, replacing every result and all review changes')
@@ -527,8 +541,11 @@ def main():
         if a.retag or a.all or a.recheck or a.judge_gaps: sys.exit('tagger: --check calls no model and reads no corpus; use it alone')
         out = build(tax, rfcs, store); cands = unjudged(tax, rfcs, store, out)
         if cands: print(unjudged_message(cands))
+        import review                                          # here: review.py imports this module
+        probs = review.audit(tax, old)
+        if probs: print(audit_message(probs))
         check(out, old)
-        if cands: sys.exit(1)
+        if cands or probs: sys.exit(1)
         return
     if a.rejudge and not a.judge_gaps: sys.exit('tagger: --rejudge works only with --judge-gaps')
     if a.judge_gaps and (a.no_model or a.retag or a.all): sys.exit('tagger: --judge-gaps tags nothing and calls the model; use it without --no-model, --retag and --all')
