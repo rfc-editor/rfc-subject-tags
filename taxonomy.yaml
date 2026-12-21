@@ -4393,11 +4393,11 @@ tags:
   kind: topic
   desc: 'Security in general: threat models, guidance and handbooks'
   stats:
-    direct: 121
-    total: 1586
+    direct: 118
+    total: 1583
     first_year: 1972
     last_year: 2026
-    served: 2189
+    served: 2186
 - id: TLS
   uuid: 4aabde5b-c39a-442c-baf6-6695b1d7bcb9
   slug: tls

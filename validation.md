@@ -153,7 +153,7 @@ By inspection of the tree: no tag names an IETF area, a status, a stream or a da
 - **Tags:** 638 — 19 roots, 290 at level 2, 280 at level 3, 49 at level 4; 556 technology, 82 topic.
 - **Coverage:** 37 untagged, of which 7 the model has not read (no text in the corpus, or awaiting a tagger run).
 - **Tags per RFC (with ancestors):** mean 3.55, median 3, max 20.
-- **Distribution:** 0:37 · 1:432 · 2:2,383 · 3:2,853 · 4:1,654 · 5:1,368 · 6:638 · 7:273 · 8:124 · 9:54 · 10:26 · 11:11 · 12:6 · 13:2 · 14:5 · 15:1 · 16:1 · 17:2 · 20:1.
+- **Distribution:** 0:37 · 1:432 · 2:2,383 · 3:2,854 · 4:1,655 · 5:1,366 · 6:638 · 7:273 · 8:124 · 9:54 · 10:26 · 11:11 · 12:6 · 13:2 · 14:5 · 15:1 · 16:1 · 17:2 · 20:1.
 - **Over ten tags:** 29 documents (0.3%).
 - **Unused tags (no document directly or beneath):** 0.
 - **Single-document tags:** 40 — AEGIS, AODV, ARC, BATS, CyberCash, DSR, EIGRP, FFV1, GSM, HEVC, HOBA, HSRP, HSTS, IRTP, J-PAKE, JSCalendar, JSONPath, LPWAN, OPAQUE, OVSDB, PGM, RBNF, SDF, Sigfox, Speex, TBRPF, TEEP, TMux, Tetrys, VP9, Vorbis, WHIP, WebAuthn, WebFinger, XACML, Y2K, YAML, eBPF, robots.txt, tcpcrypt.

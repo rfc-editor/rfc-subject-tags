@@ -358973,8 +358973,7 @@
   "year": 2005,
   "summary": "Specifies how to secure COPS connections with TLS using upward negotiation via a new Integrity-TLS object in Client-Open/Client-Accept, defines error codes, closure behaviour, certificate-based endpoint identification and cipher suite requirements, and updates RFC 2748's Client-Accept message.",
   "tags": [
-   "COPS",
-   "security"
+   "COPS"
   ],
   "reasons": {
    "COPS": {
@@ -358982,13 +358981,6 @@
     "why": "The document extends COPS with a new Integrity-TLS object, error codes and a modified Client-Accept message, so it belongs on the COPS page.",
     "quote": "This document describes how to use COPS over TLS. \"COPS over TLS\" is abbreviated COPS/TLS.",
     "section": "1. Introduction"
-   },
-   "security": {
-    "role": "primary",
-    "why": "The whole document is a security mechanism for COPS: upward negotiation of TLS, certificate-based endpoint identification and access control, and a cipher suite requirement. Authentication, privacy and integrity all apply, so the general 'security' tag fits better than any one narrower topic.",
-    "quote": "how to use Transport Layer Security (TLS) to secure Common Open Policy Service (COPS) connections over the Internet",
-    "section": "Abstract",
-    "review": "2026-12-21-security-of-one-protocol"
    }
   },
   "rejected": [
@@ -359044,9 +359036,6 @@
   "reviewed": false,
   "paths": [
    [
-    "security"
-   ],
-   [
     "transport"
    ],
    [
@@ -359064,7 +359053,6 @@
   ],
   "topic": [
    "QoS",
-   "security",
    "transport"
   ],
   "tagged": {
@@ -359095,24 +359083,10 @@
       "COPS",
       "TLS"
      ]
-    },
-    {
-     "id": "2026-12-21-security-of-one-protocol",
-     "date": "2026-12-21",
-     "by": "Jay Daley",
-     "why": "RFC 4261 exists to add TLS-based confidentiality, integrity and authentication to COPS. It defines the Integrity-TLS object, error codes, endpoint identification and access control, and cipher suite requirements. The COPS tag sits under transport > QoS and no security topic, so the document needs a security tag.",
-     "added": [
-      "security"
-     ],
-     "removed": {},
-     "order": [
-      "COPS"
-     ]
     }
    ],
    "tags": [
-    "COPS",
-    "security"
+    "COPS"
    ],
    "removed": {}
   }
@@ -481010,8 +480984,7 @@
   "summary": "Specifies how to run NETCONF sessions over TLS (manager as TLS client, agent as server, TCP port 6513), including connection initiation/closure, message framing, and certificate-based server and client authentication.",
   "tags": [
    "NETCONF",
-   "transport mapping",
-   "security"
+   "transport mapping"
   ],
   "reasons": {
    "NETCONF": {
@@ -481026,13 +480999,6 @@
     "quote": "This document defines how NETCONF can be used within a TLS session.",
     "section": "2. NETCONF over TLS",
     "review": "2026-12-15-corpus-relations"
-   },
-   "security": {
-    "role": "primary",
-    "why": "The document is a security mechanism for NETCONF: TLS-based confidentiality, integrity, and mutual certificate authentication, with server and client identity checks defined in Section 3. Authentication, privacy and other narrower topics apply equally, so the general tag is used.",
-    "quote": "This document describes how to use the Transport Layer Security (TLS) protocol to secure NETCONF exchanges.",
-    "section": "Abstract",
-    "review": "2026-12-21-security-of-one-protocol"
    }
   },
   "rejected": [
@@ -481095,9 +481061,6 @@
     "NETCONF"
    ],
    [
-    "security"
-   ],
-   [
     "transport"
    ],
    [
@@ -481110,7 +481073,6 @@
   ],
   "topic": [
    "network management",
-   "security",
    "transport",
    "transport mapping"
   ],
@@ -481160,26 +481122,11 @@
       "TLS",
       "transport mapping"
      ]
-    },
-    {
-     "id": "2026-12-21-security-of-one-protocol",
-     "date": "2026-12-21",
-     "by": "Jay Daley",
-     "why": "RFC 5539 exists to secure NETCONF exchanges with TLS. It specifies certificate-based mutual authentication, server identity matching against certificate names to prevent man-in-the-middle attacks, and client identity verification (Section 3). Neither current tag (NETCONF, transport mapping) places it under security, and several narrower security topics fit equally, so \"security\" is the right tag.",
-     "added": [
-      "security"
-     ],
-     "removed": {},
-     "order": [
-      "NETCONF",
-      "transport mapping"
-     ]
     }
    ],
    "tags": [
     "NETCONF",
-    "transport mapping",
-    "security"
+    "transport mapping"
    ],
    "removed": {}
   }
@@ -680925,8 +680872,7 @@
   "summary": "Specifies how NETCONF runs over TLS with mutual X.509 authentication (port 6513), including connection setup, NETCONF 1.1 message framing, certificate validation, and derivation of NETCONF usernames from client certificates; obsoletes RFC 5539.",
   "tags": [
    "NETCONF",
-   "transport mapping",
-   "security"
+   "transport mapping"
   ],
   "reasons": {
    "NETCONF": {
@@ -680941,13 +680887,6 @@
     "quote": "This document defines how NETCONF messages can be exchanged over Transport Layer Security (TLS)",
     "section": "1. Introduction",
     "review": "2026-12-17-relations-rulings"
-   },
-   "security": {
-    "role": "primary",
-    "why": "The document defines the authentication and confidentiality mechanism for NETCONF, including certificate validation and the mapping from certificates to NETCONF usernames (Sections 5-8). Authentication and encryption both apply, so the general 'security' tag fits better than a narrower topic.",
-    "quote": "This document describes how to use the Transport Layer Security (TLS) protocol with mutual X.509 authentication to secure the exchange of NETCONF messages.",
-    "section": "Abstract",
-    "review": "2026-12-21-security-of-one-protocol"
    }
   },
   "rejected": [
@@ -681002,9 +680941,6 @@
     "NETCONF"
    ],
    [
-    "security"
-   ],
-   [
     "transport"
    ],
    [
@@ -681017,7 +680953,6 @@
   ],
   "topic": [
    "network management",
-   "security",
    "transport",
    "transport mapping"
   ],
@@ -681076,26 +681011,11 @@
       "X.509",
       "transport mapping"
      ]
-    },
-    {
-     "id": "2026-12-21-security-of-one-protocol",
-     "date": "2026-12-21",
-     "by": "Jay Daley",
-     "why": "The RFC exists to secure NETCONF. It specifies mutual X.509 authentication, certificate validation, server and client identity checks, derivation of NETCONF usernames from certificates, and cipher suite requirements. Its two current tags, NETCONF and transport mapping, place it under no security topic, and the TLS and X.509 tags were removed earlier.",
-     "added": [
-      "security"
-     ],
-     "removed": {},
-     "order": [
-      "NETCONF",
-      "transport mapping"
-     ]
     }
    ],
    "tags": [
     "NETCONF",
-    "transport mapping",
-    "security"
+    "transport mapping"
    ],
    "removed": {}
   }
