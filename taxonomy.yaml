@@ -4393,11 +4393,11 @@ tags:
   kind: topic
   desc: 'Security in general: threat models, guidance and handbooks'
   stats:
-    direct: 31
-    total: 1447
+    direct: 118
+    total: 1583
     first_year: 1972
     last_year: 2026
-    served: 2050
+    served: 2186
 - id: TLS
   uuid: 4aabde5b-c39a-442c-baf6-6695b1d7bcb9
   slug: tls
@@ -4915,11 +4915,11 @@ tags:
   kind: topic
   desc: Privacy threat models and protocol privacy considerations
   stats:
-    direct: 73
-    total: 73
+    direct: 81
+    total: 81
     first_year: 1991
     last_year: 2025
-    served: 99
+    served: 101
 - id: privacy pass
   uuid: 95787efd-e320-4aa3-969c-9a026aa102c3
   slug: privacy-pass
@@ -5031,11 +5031,11 @@ tags:
   kind: topic
   desc: Authentication of users, hosts and messages across protocols
   stats:
-    direct: 53
-    total: 54
+    direct: 86
+    total: 87
     first_year: 1973
     last_year: 2026
-    served: 516
+    served: 536
 - id: WebAuthn
   uuid: 2a7b9951-c3d2-4350-a757-04963afcec07
   slug: webauthn
@@ -5054,11 +5054,11 @@ tags:
   kind: topic
   desc: 'Authorization and access control: who may do what'
   stats:
-    direct: 41
-    total: 42
+    direct: 49
+    total: 50
     first_year: 1973
     last_year: 2026
-    served: 108
+    served: 115
 - id: XACML
   uuid: d8199417-fb33-4c78-88bb-1ddd46063f5c
   slug: xacml

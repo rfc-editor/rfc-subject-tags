@@ -143,7 +143,7 @@ This puts the weight of correctness on the assignment made at publication. It is
 
 Broad topics are legitimate subscription targets even though they are busy, because subscribers can narrow with AND. Over 2021–2025:
 
-- `security` averaged about 60 RFCs a year,
+- `security` averaged about 64 RFCs a year,
 - `routing` about 54,
 - `network management` about 33.
 
@@ -157,7 +157,7 @@ The taxonomy is `taxonomy.yaml` — one entry per tag with its place in the tree
 
 - 638 tags: 19 roots, 290 at level 2, 280 at level 3, 49 at level 4.
 - 556 technologies and 82 topics in the tree (76 topics reach the served view; six composite topics decompose into their parts).
-- Mean 3.53 tags per RFC including ancestors; 37 RFCs untagged (30 for which the model found no fitting tag, 7 that have no text version for it to read); no tag unused.
+- Mean 3.55 tags per RFC including ancestors; 37 RFCs untagged (30 for which the model found no fitting tag, 7 that have no text version for it to read); no tag unused.
 
 ### The roots
 

@@ -152,8 +152,8 @@ By inspection of the tree: no tag names an IETF area, a status, a stream or a da
 
 - **Tags:** 638 — 19 roots, 290 at level 2, 280 at level 3, 49 at level 4; 556 technology, 82 topic.
 - **Coverage:** 37 untagged, of which 7 the model has not read (no text in the corpus, or awaiting a tagger run).
-- **Tags per RFC (with ancestors):** mean 3.53, median 3, max 20.
-- **Distribution:** 0:37 · 1:434 · 2:2,431 · 3:2,873 · 4:1,625 · 5:1,345 · 6:625 · 7:270 · 8:122 · 9:54 · 10:26 · 11:11 · 12:6 · 13:2 · 14:5 · 15:1 · 16:1 · 17:2 · 20:1.
+- **Tags per RFC (with ancestors):** mean 3.55, median 3, max 20.
+- **Distribution:** 0:37 · 1:432 · 2:2,383 · 3:2,854 · 4:1,655 · 5:1,366 · 6:638 · 7:273 · 8:124 · 9:54 · 10:26 · 11:11 · 12:6 · 13:2 · 14:5 · 15:1 · 16:1 · 17:2 · 20:1.
 - **Over ten tags:** 29 documents (0.3%).
 - **Unused tags (no document directly or beneath):** 0.
 - **Single-document tags:** 40 — AEGIS, AODV, ARC, BATS, CyberCash, DSR, EIGRP, FFV1, GSM, HEVC, HOBA, HSRP, HSTS, IRTP, J-PAKE, JSCalendar, JSONPath, LPWAN, OPAQUE, OVSDB, PGM, RBNF, SDF, Sigfox, Speex, TBRPF, TEEP, TMux, Tetrys, VP9, Vorbis, WHIP, WebAuthn, WebFinger, XACML, Y2K, YAML, eBPF, robots.txt, tcpcrypt.
@@ -165,7 +165,7 @@ By inspection of the tree: no tag names an IETF area, a status, a stream or a da
 - **Axes:** 556 technology tags, 76 topics.
 - **Zero-technology documents:** 1,299 — governance, process, humor, ARPANET-era notes, general-subject documents.
 - **Zero-topic documents:** 37.
-- **Per RFC:** technology mean 1.70, topic mean 1.98, combined mean 3.68.
+- **Per RFC:** technology mean 1.70, topic mean 2.00, combined mean 3.70.
 - **Over ten combined:** 36 documents (0.4%); maximum 20.
-- **Documents whose only topics are roots:** 5,251.
+- **Documents whose only topics are roots:** 5,229.
 - **Topic replay:** 6 documents debut two or more topics. Debuts since 2003: emergency services (2003), IoT (2005), intrusion detection (2007), energy management (2013), SDN (2014), autonomic networking (2015), telemetry (2016), sustainability (2024).
