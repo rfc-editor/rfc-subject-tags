@@ -21,11 +21,11 @@ candidates held for review came from.
 ## rule-engine-to-model-tag-changes.txt
 
 Every RFC whose tags differ between the rule engine and the model tagger, as the evidence for
-replacing one with the other: 6,050 of 9,871 RFCs, one line each, with the tags removed, added
+replacing one with the other: 6,038 of 9,871 RFCs, one line each, with the tags removed, added
 and unchanged. Both sides were built from the same `rfcs.json` (9,871 RFCs, through RFC 10097,
 index refreshed 30 November 2026): the rule engine's from `engine.py` on main at 4912209, the
-model's from the committed `rfc-tags.json` at e5e2b94. First captured 18 December 2026 (6,193
-RFCs, `rfc-tags.json` at 26a496f) and captured again 21 December 2026 after the two relations
-reviews (`reviews/2026-12-15-corpus-relations`, `reviews/2026-12-17-relations-rulings`) were
-applied, so that it shows the tags proposed for main. Later reviews and newly tagged RFCs are
-not reflected in it.
+model's from the committed `rfc-tags.json` at f349687. First captured 18 December 2026 (6,193
+RFCs, `rfc-tags.json` at 26a496f) and captured again on 21 December 2026 as reviews were applied
+to the branch, so that it shows the tags proposed for main: after the two relations reviews
+(6,050 RFCs, at e5e2b94), and after the review `reviews/2026-12-21-security-of-one-protocol`
+(6,038 RFCs). Later reviews and newly tagged RFCs are not reflected in it.

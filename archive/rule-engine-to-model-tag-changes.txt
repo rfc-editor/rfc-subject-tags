@@ -1,7 +1,7 @@
-RFC tag changes, main (rule engine) -> engine/llm-tagger (model tagger, with the relations reviews applied)
-Both built from engine/llm-tagger rfcs.json (9,871 RFCs, through RFC 10097, refreshed 30 Nov 2026). Main: engine.py at 4912209. Branch: committed rfc-tags.json at e5e2b94.
+RFC tag changes, main (rule engine) -> engine/llm-tagger (model tagger, with the relations reviews and the security review applied)
+Both built from engine/llm-tagger rfcs.json (9,871 RFCs, through RFC 10097, refreshed 30 Nov 2026). Main: engine.py at 4912209. Branch: committed rfc-tags.json at f349687.
 Format: RFC  year  title | removed: ... | added: ... | unchanged: ...
-6050 RFCs change.
+6038 RFCs change.
 
 RFC1  1969  Host Software | removed: - | added: ARPANET | unchanged: NCP
 RFC2  1969  Host software | removed: - | added: ARPANET, checksum | unchanged: NCP
@@ -228,6 +228,7 @@ RFC508  1973  Real-time data transmission on the ARPANET | removed: - | added: r
 RFC510  1973  Request for network mailbox addresses | removed: ARPANET | added: email | unchanged: -
 RFC512  1973  More on lost message detection | removed: ARPANET | added: NCP | unchanged: -
 RFC520  1973  Memo to FTP group: Proposal for File Access Protocol | removed: NFS | added: - | unchanged: FTP
+RFC521  1973  Restricted use of IMP DDT | removed: - | added: security | unchanged: ARPANET
 RFC524  1973  Proposed Mail Protocol | removed: ARPANET | added: email, FTP | unchanged: -
 RFC527  1973  ARPAWOCKY | removed: ARPANET | added: humor | unchanged: -
 RFC529  1973  Note on protocol synch sequences | removed: ARPANET | added: Telnet, FTP | unchanged: -
@@ -286,6 +287,7 @@ RFC698  1975  Telnet extended ASCII option | removed: ASCII | added: - | unchang
 RFC699  1982  Request For Comments summary notes: 600-699 | removed: - | added: ARPANET | unchanged: RFC series
 RFC700  1974  Protocol experiment | removed: ARPANET | added: TCP | unchanged: -
 RFC702  1974  September, 1974, survey of New-Protocol Telnet servers | removed: - | added: ARPANET | unchanged: Telnet
+RFC706  1975  On the junk mail problem | removed: - | added: security | unchanged: ARPANET
 RFC708  1976  Elements of a Distributed Programming System | removed: ARPANET | added: - | unchanged: -
 RFC712  1976  Distributed Capability Computing System (DCCS) | removed: - | added: authorization | unchanged: ARPANET
 RFC713  1976  MSDTP-Message Services Data Transmission Protocol | removed: ARPANET | added: messaging, data formats | unchanged: -
@@ -639,8 +641,7 @@ RFC1345  1992  Character Mnemonics and Character Sets | removed: MIME | added: i
 RFC1346  1992  Resource Allocation, Control, and Accounting for the Use of Network Re | removed: internet governance | added: QoS, network management | unchanged: -
 RFC1347  1992  TCP and UDP with Bigger Addresses (TUBA), A Simple Proposal for Intern | removed: TCP, UDP, addressing, routing | added: CLNP, DNS | unchanged: IPng
 RFC1349  1992  Type of Service in the Internet Protocol Suite | removed: QoS, internet layer | added: Diffserv, IPv4, ICMP | unchanged: -
-RFC1351  1992  SNMP Administrative Model | removed: - | added: MIB | unchanged: SNMP
-RFC1352  1992  SNMP Security Protocols | removed: security | added: - | unchanged: SNMP
+RFC1351  1992  SNMP Administrative Model | removed: - | added: MIB, security | unchanged: SNMP
 RFC1353  1992  Definitions of Managed Objects for Administration of SNMP Parties | removed: - | added: SNMP | unchanged: MIB
 RFC1356  1992  Multiprotocol Interconnect on X.25 and ISDN in the Packet Mode | removed: frame relay | added: - | unchanged: X.25, ISDN
 RFC1358  1992  Charter of the Internet Architecture Board (IAB) | removed: internet architecture | added: internet governance, RFC series | unchanged: IETF process
@@ -697,7 +698,7 @@ RFC1467  1993  Status of CIDR Deployment in the Internet | removed: IANA | added
 RFC1468  1993  Japanese Character Encoding for Internet Messages | removed: MIME | added: character sets | unchanged: -
 RFC1469  1993  IP Multicast over Token-Ring Local Area Networks | removed: multicast | added: - | unchanged: token ring
 RFC1470  1993  FYI on a Network Management Tool Catalog: Tools for Monitoring and Deb | removed: user guides | added: - | unchanged: network management
-RFC1472  1993  The Definitions of Managed Objects for the Security Protocols of the P | removed: security | added: - | unchanged: MIB, PPP
+RFC1472  1993  The Definitions of Managed Objects for the Security Protocols of the P | removed: security | added: authentication | unchanged: MIB, PPP
 RFC1475  1993  TP/IX: The Next Internet | removed: IPv6 | added: IPv4, TCP, ICMP, UDP | unchanged: IPng
 RFC1476  1993  RAP: Internet Route Access Protocol | removed: IPng | added: routing architecture | unchanged: -
 RFC1478  1993  An Architecture for Inter-Domain Policy Routing | removed: routing architecture | added: - | unchanged: IDPR
@@ -735,7 +736,6 @@ RFC1527  1993  What Should We Plan Given the Dilemma of the Network? | removed: 
 RFC1528  1993  Principles of Operation for the TPC.INT Subdomain: Remote Printing --  | removed: paging | added: ENUM, media types | unchanged: fax
 RFC1529  1993  Principles of Operation for the TPC.INT Subdomain: Remote Printing --  | removed: paging | added: - | unchanged: fax
 RFC1530  1993  Principles of Operation for the TPC.INT Subdomain: General Principles  | removed: paging | added: ENUM, DNS | unchanged: fax
-RFC1535  1993  A Security Problem and Proposed Correction With Widely Deployed DNS So | removed: security | added: - | unchanged: DNS
 RFC1538  1993  Advanced SNA/IP : A Simple SNA Transport Protocol | removed: transport | added: - | unchanged: SNA
 RFC1539  1993  The Tao of IETF - A Guide for New Attendees of the Internet Engineerin | removed: - | added: user guides, RFC series | unchanged: IETF process
 RFC1540  1993  Internet Official Protocol Standards | removed: - | added: RFC series | unchanged: IETF process
@@ -937,7 +937,7 @@ RFC1905  1996  Protocol Operations for Version 2 of the Simple Network Managemen
 RFC1906  1996  Transport Mappings for Version 2 of the Simple Network Management Prot | removed: MIB | added: SNMP | unchanged: transport mapping
 RFC1907  1996  Management Information Base for Version 2 of the Simple Network Manage | removed: - | added: SNMP | unchanged: MIB
 RFC1908  1996  Coexistence between Version 1 and Version 2 of the Internet-standard N | removed: - | added: SNMP | unchanged: MIB
-RFC1910  1996  User-based Security Model for SNMPv2 | removed: security | added: MIB | unchanged: SNMP
+RFC1910  1996  User-based Security Model for SNMPv2 | removed: - | added: MIB | unchanged: SNMP, security
 RFC1911  1996  Voice Profile for Internet Mail | removed: - | added: VPIM, message format | unchanged: MIME, SMTP
 RFC1915  1996  Variance for The PPP Compression Control Protocol and The PPP Encrypti | removed: PPP, compression, cryptography | added: IPR, IETF process | unchanged: -
 RFC1917  1996  An Appeal to the Internet Community to Return Unused IP Networks (Pref | removed: IETF process, IANA | added: addressing, IPv4 | unchanged: CIDR
@@ -967,7 +967,7 @@ RFC1959  1996  An LDAP URL Format | removed: WHOIS | added: - | unchanged: LDAP,
 RFC1960  1996  A String Representation of LDAP Search Filters | removed: WHOIS | added: - | unchanged: LDAP
 RFC1963  1996  PPP Serial Data Transport Protocol (SDTP) | removed: transport | added: - | unchanged: PPP
 RFC1965  1996  Autonomous System Confederations for BGP | removed: BGP | added: route reflection | unchanged: -
-RFC1968  1996  The PPP Encryption Control Protocol (ECP) | removed: cryptography | added: - | unchanged: PPP
+RFC1968  1996  The PPP Encryption Control Protocol (ECP) | removed: cryptography | added: security | unchanged: PPP
 RFC1971  1996  IPv6 Stateless Address Autoconfiguration | removed: - | added: renumbering | unchanged: SLAAC
 RFC1976  1996  PPP for Data Compression in Data Circuit-Terminating Equipment (DCE) | removed: compression | added: LZS | unchanged: PPP
 RFC1979  1996  PPP Deflate Protocol | removed: DEFLATE | added: - | unchanged: PPP
@@ -1025,7 +1025,7 @@ RFC2064  1997  Traffic Flow Measurement:  Meter MIB | removed: IPFIX | added: pe
 RFC2065  1997  Domain Name System Security Extensions | removed: cryptography | added: - | unchanged: DNSSEC
 RFC2067  1997  IP over HIPPI | removed: ARP, IETF process | added: link layer | unchanged: -
 RFC2068  1997  Hypertext Transfer Protocol -- HTTP/1.1 | removed: - | added: HTTP caching, HTTP authentication, content negotiation | unchanged: HTTP
-RFC2069  1997  An Extension to HTTP : Digest Access Authentication | removed: HTTP, authentication | added: HTTP authentication | unchanged: -
+RFC2069  1997  An Extension to HTTP : Digest Access Authentication | removed: HTTP | added: HTTP authentication | unchanged: authentication
 RFC2070  1997  Internationalization of the Hypertext Markup Language | removed: - | added: language tags, character sets | unchanged: HTML, internationalization
 RFC2071  1997  Network Renumbering Overview: Why would I want it and what is it anywa | removed: - | added: CIDR | unchanged: renumbering
 RFC2072  1997  Router Renumbering Guide | removed: - | added: DNS, CIDR, NAT | unchanged: renumbering
@@ -1042,6 +1042,7 @@ RFC2082  1997  RIP-2 MD5 Authentication | removed: authentication | added: routi
 RFC2083  1997  PNG (Portable Network Graphics) Specification Version 1.0 | removed: network graphics | added: media types | unchanged: -
 RFC2084  1997  Considerations for Web Transaction Security | removed: S-HTTP, cryptography | added: HTTP, web security | unchanged: -
 RFC2085  1997  HMAC-MD5 IP Authentication with Replay Prevention | removed: authentication | added: - | unchanged: IPsec, HMAC, MD5
+RFC2086  1997  IMAP4 ACL extension | removed: - | added: authorization | unchanged: IMAP
 RFC2090  1997  TFTP Multicast Option | removed: multicast | added: - | unchanged: TFTP
 RFC2093  1997  Group Key Management Protocol (GKMP) Specification | removed: - | added: multicast security | unchanged: key management
 RFC2094  1997  Group Key Management Protocol (GKMP) Architecture | removed: key management | added: multicast security | unchanged: -
@@ -1271,7 +1272,7 @@ RFC2472  1998  IP Version 6 over PPP | removed: IPv6 | added: - | unchanged: PPP
 RFC2477  1999  Criteria for Evaluating Roaming Protocols | removed: RADIUS, PPP | added: AAA | unchanged: -
 RFC2478  1998  The Simple and Protected GSS-API Negotiation Mechanism | removed: Kerberos | added: - | unchanged: SPNEGO
 RFC2479  1998  Independent Data Unit Protection Generic Security Service Application  | removed: Kerberos | added: - | unchanged: GSS-API
-RFC2480  1999  Gateways and MIME Security Multiparts | removed: security | added: email | unchanged: MIME
+RFC2480  1999  Gateways and MIME Security Multiparts | removed: - | added: email | unchanged: MIME, security
 RFC2482  1999  Language Tagging in Unicode Plain Text | removed: ASCII | added: - | unchanged: Unicode, language tags
 RFC2483  1999  URI Resolution Services Necessary for URN Resolution | removed: - | added: media types | unchanged: URN
 RFC2485  1999  DHCP Option for The Open Group's User Authentication Protocol | removed: authentication | added: - | unchanged: DHCP
@@ -1298,6 +1299,7 @@ RFC2513  1999  Managed Objects for Controlling the Collection and Storage of Acc
 RFC2517  1999  Building Directories from DNS: Experiences from WWWSeeker | removed: - | added: WHOIS, directory services | unchanged: DNS
 RFC2518  1999  HTTP Extensions for Distributed Authoring -- WEBDAV | removed: - | added: URI | unchanged: WebDAV
 RFC2519  1999  A Framework for Inter-Domain Route Aggregation | removed: CIDR | added: BGP communities, routing architecture | unchanged: BGP
+RFC2520  1999  NHRP with Mobile NHCs | removed: - | added: authentication | unchanged: NHRP
 RFC2521  1999  ICMP Security Failures Messages | removed: security | added: IPsec | unchanged: ICMP
 RFC2522  1999  Photuris: Session-Key Management Protocol | removed: ESP, key management | added: - | unchanged: Photuris
 RFC2524  1999  Neda's Efficient Mail Submission and Delivery (EMSD) Protocol Specific | removed: SMTP | added: email, paging | unchanged: -
@@ -1335,10 +1337,9 @@ RFC2570  1999  Introduction to Version 3 of the Internet-standard Network Manage
 RFC2571  1999  An Architecture for Describing SNMP Management Frameworks | removed: - | added: MIB | unchanged: SNMP
 RFC2572  1999  Message Processing and Dispatching for the Simple Network Management P | removed: - | added: MIB | unchanged: SNMP
 RFC2573  1999  SNMP Applications | removed: - | added: MIB | unchanged: SNMP
-RFC2574  1999  User-based Security Model (USM) for version 3 of the Simple Network Ma | removed: security | added: SNMP | unchanged: MIB
+RFC2574  1999  User-based Security Model (USM) for version 3 of the Simple Network Ma | removed: - | added: SNMP | unchanged: MIB, security
 RFC2575  1999  View-based Access Control Model (VACM) for the Simple Network Manageme | removed: - | added: SNMP | unchanged: MIB, authorization
 RFC2576  2000  Coexistence between Version 1, Version 2, and Version 3 of the Interne | removed: - | added: SNMP | unchanged: MIB
-RFC2577  1999  FTP Security Considerations | removed: security | added: - | unchanged: FTP
 RFC2585  1999  Internet X.509 Public Key Infrastructure Operational Protocols: FTP an | removed: HTTP, FTP | added: media types | unchanged: X.509
 RFC2586  1999  The Audio/L16 MIME content type | removed: MIME | added: media types, codecs | unchanged: -
 RFC2587  1999  Internet X.509 Public Key Infrastructure LDAPv2 Schema | removed: - | added: PKI | unchanged: LDAP, X.509
@@ -1356,7 +1357,7 @@ RFC2606  1999  Reserved Top Level DNS Names | removed: DNS | added: special-use 
 RFC2607  1999  Proxy Chaining and Policy Implementation in Roaming | removed: PPP | added: - | unchanged: RADIUS
 RFC2615  1999  PPP over SONET/SDH | removed: GMPLS | added: - | unchanged: SONET, PPP
 RFC2616  1999  Hypertext Transfer Protocol -- HTTP/1.1 | removed: - | added: HTTP caching, content negotiation | unchanged: HTTP
-RFC2617  1999  HTTP Authentication: Basic and Digest Access Authentication | removed: HTTP, authentication, cryptography | added: HTTP authentication | unchanged: -
+RFC2617  1999  HTTP Authentication: Basic and Digest Access Authentication | removed: HTTP, cryptography | added: HTTP authentication | unchanged: authentication
 RFC2619  1999  RADIUS Authentication Server MIB | removed: Ident | added: - | unchanged: MIB, RADIUS
 RFC2622  1999  Routing Policy Specification Language (RPSL) | removed: BGP | added: - | unchanged: RPSL
 RFC2623  1999  NFS Version 2 and Version 3 Security Issues and the NFS Protocol's Use | removed: ONC RPC | added: GSS-API | unchanged: NFS, Kerberos
@@ -1380,6 +1381,7 @@ RFC2644  1999  Changing the Default for Directed Broadcasts in Routers | removed
 RFC2646  1999  The Text/Plain Format Parameter | removed: - | added: email | unchanged: media types
 RFC2647  1999  Benchmarking Terminology for Firewall Performance | removed: terminology | added: - | unchanged: benchmarking, firewall
 RFC2648  1999  A URN Namespace for IETF Documents | removed: IETF process | added: - | unchanged: URN
+RFC2649  1999  An LDAP Control and Schema for Holding Operation Signatures | removed: - | added: security | unchanged: LDAP
 RFC2650  1999  Using RPSL in Practice | removed: BGP | added: - | unchanged: RPSL
 RFC2651  1999  The Architecture of the Common Indexing Protocol (CIP) | removed: WHOIS | added: WHOIS++ | unchanged: -
 RFC2652  1999  MIME Object Definitions for the Common Indexing Protocol (CIP) | removed: WHOIS, MIME | added: media types, directory services | unchanged: -
@@ -1440,7 +1442,7 @@ RFC2751  2000  Signaled Preemption Priority Policy Element | removed: COPS | add
 RFC2752  2000  Identity Representation for RSVP | removed: COPS | added: authentication | unchanged: RSVP
 RFC2753  2000  A Framework for Policy-based Admission Control | removed: - | added: QoS, RSVP, policy management | unchanged: COPS
 RFC2754  2000  RPS IANA Issues | removed: BGP, IANA | added: RPSL | unchanged: -
-RFC2755  2000  Security Negotiation for WebNFS | removed: RSVP, security | added: - | unchanged: NFS
+RFC2755  2000  Security Negotiation for WebNFS | removed: RSVP | added: - | unchanged: NFS, security
 RFC2756  2000  Hyper Text Caching Protocol (HTCP/0.0) | removed: HTTP | added: HTTP caching | unchanged: -
 RFC2757  2000  Long Thin Networks | removed: - | added: ECN, AQM, header compression | unchanged: TCP
 RFC2758  2000  Definitions of Managed Objects for Service Level Agreements Performanc | removed: - | added: performance measurement, policy management | unchanged: MIB
@@ -1565,8 +1567,8 @@ RFC2941  2000  Telnet Authentication Option | removed: cryptography | added: - |
 RFC2942  2000  Telnet Authentication: Kerberos Version 5 | removed: cryptography | added: - | unchanged: Telnet, Kerberos
 RFC2944  2000  Telnet Authentication: SRP | removed: authentication | added: - | unchanged: Telnet, SRP
 RFC2945  2000  The SRP Authentication and Key Exchange System | removed: authentication | added: - | unchanged: SRP
-RFC2946  2000  Telnet Data Encryption Option | removed: cryptography | added: - | unchanged: Telnet
-RFC2950  2000  Telnet Encryption: CAST-128 64 bit Cipher Feedback | removed: cryptography | added: - | unchanged: Telnet
+RFC2946  2000  Telnet Data Encryption Option | removed: cryptography | added: security | unchanged: Telnet
+RFC2950  2000  Telnet Encryption: CAST-128 64 bit Cipher Feedback | removed: cryptography | added: security | unchanged: Telnet
 RFC2951  2000  TELNET Authentication Using KEA and SKIPJACK | removed: authentication, cryptography | added: key management | unchanged: Telnet
 RFC2956  2000  Overview of 1999 IAB Network Layer Workshop | removed: internet layer | added: internet architecture | unchanged: workshop reports
 RFC2957  2000  The application/whoispp-query Content-Type | removed: MIME | added: WHOIS++, media types | unchanged: -
@@ -1598,7 +1600,7 @@ RFC3005  2000  IETF Discussion List Charter | removed: - | added: mailing lists 
 RFC3007  2000  Secure Domain Name System (DNS) Dynamic Update | removed: - | added: DNS update | unchanged: DNSSEC
 RFC3009  2000  Registration of parityfec MIME types | removed: RTP | added: RTP payload format | unchanged: media types
 RFC3011  2000  The IPv4 Subnet Selection Option for DHCP | removed: IPv4 | added: - | unchanged: DHCP
-RFC3012  2000  Mobile IPv4 Challenge/Response Extensions | removed: IP mobility, IPv4 | added: Mobile IPv4 | unchanged: -
+RFC3012  2000  Mobile IPv4 Challenge/Response Extensions | removed: IP mobility, IPv4 | added: Mobile IPv4, authentication | unchanged: -
 RFC3013  2000  Recommended Internet Service Provider Security Services and Procedures | removed: - | added: routing security, spam | unchanged: operational security, incident response
 RFC3016  2000  RTP Payload Format for MPEG-4 Audio/Visual Streams | removed: media types | added: codecs | unchanged: RTP payload format
 RFC3017  2000  XML DTD for Roaming Access Phone Book | removed: RADIUS, PPP | added: - | unchanged: XML
@@ -1710,7 +1712,7 @@ RFC3201  2002  Definitions of Managed Objects for Circuit to Interface Translati
 RFC3202  2002  Definitions of Managed Objects for Frame Relay Service Level Definitio | removed: - | added: performance measurement | unchanged: MIB, frame relay
 RFC3204  2001  MIME media types for ISUP and QSIG Objects | removed: SIP, PSTN interop | added: SIP-T | unchanged: media types
 RFC3205  2002  On the use of HTTP as a Substrate | removed: - | added: URI | unchanged: HTTP
-RFC3207  2002  SMTP Service Extension for Secure SMTP over Transport Layer Security | removed: TLS | added: transport mapping | unchanged: SMTP
+RFC3207  2002  SMTP Service Extension for Secure SMTP over Transport Layer Security | removed: TLS | added: transport mapping, security | unchanged: SMTP
 RFC3208  2001  PGM Reliable Transport Protocol Specification | removed: transport | added: FEC, congestion control | unchanged: PGM
 RFC3209  2001  RSVP-TE: Extensions to RSVP for LSP Tunnels | removed: tunneling | added: - | unchanged: RSVP-TE, RSVP, MPLS
 RFC3210  2001  Applicability Statement for Extensions to RSVP for LSP-Tunnels | removed: MPLS, RSVP, tunneling | added: RSVP-TE | unchanged: -
@@ -1773,7 +1775,7 @@ RFC3305  2002  Report from the Joint W3C/IETF URI Planning Interest Group: Unifo
 RFC3306  2002  Unicast-Prefix-based IPv6 Multicast Addresses | removed: - | added: SSM | unchanged: multicast, IPv6
 RFC3307  2002  Allocation Guidelines for IPv6 Multicast Addresses | removed: MADCAP | added: addressing, multicast | unchanged: IPv6
 RFC3309  2002  Stream Control Transmission Protocol (SCTP) Checksum Change | removed: checksum | added: CRC | unchanged: SCTP
-RFC3310  2002  Hypertext Transfer Protocol (HTTP) Digest Authentication Using Authent | removed: SIP, HTTP, cellular, key management, OTP | added: HTTP authentication | unchanged: -
+RFC3310  2002  Hypertext Transfer Protocol (HTTP) Digest Authentication Using Authent | removed: SIP, HTTP, cellular, key management, OTP | added: HTTP authentication, authentication | unchanged: -
 RFC3312  2002  Integration of Resource Management and Session Initiation Protocol (SI | removed: - | added: SDP | unchanged: SIP, QoS
 RFC3313  2003  Private Session Initiation Protocol (SIP) Extensions for Media Authori | removed: authorization | added: - | unchanged: SIP, QoS
 RFC3314  2002  Recommendations for IPv6 in Third Generation Partnership Project (3GPP | removed: - | added: SLAAC, addressing | unchanged: cellular, IPv6
@@ -1783,16 +1785,17 @@ RFC3318  2003  Framework Policy Information Base | removed: - | added: policy ma
 RFC3320  2003  Signaling Compression (SigComp) | removed: compression | added: - | unchanged: SigComp
 RFC3321  2003  Signaling Compression (SigComp) - Extended Operations | removed: compression | added: - | unchanged: SigComp
 RFC3322  2003  Signaling Compression (SigComp) Requirements & Assumptions | removed: SDP, cellular, compression | added: - | unchanged: SigComp
+RFC3324  2002  Short Term Requirements for Network Asserted Identity | removed: - | added: security | unchanged: SIP
 RFC3325  2002  Private Extensions to the Session Initiation Protocol (SIP) for Assert | removed: - | added: privacy | unchanged: SIP
 RFC3327  2002  Session Initiation Protocol (SIP) Extension Header Field for Registeri | removed: cellular | added: - | unchanged: SIP
-RFC3329  2003  Security Mechanism Agreement for the Session Initiation Protocol (SIP) | removed: security | added: - | unchanged: SIP
 RFC3330  2002  Special-Use IPv4 Addresses | removed: - | added: IANA | unchanged: IPv4
 RFC3331  2002  Signaling System 7 (SS7) Message Transfer Part 2 (MTP2) - User Adaptat | removed: SCTP | added: - | unchanged: SIGTRAN
 RFC3332  2002  Signaling System 7 (SS7) Message Transfer Part 3 (MTP3) - User Adaptat | removed: SCTP | added: - | unchanged: SIGTRAN
 RFC3334  2002  Policy-Based Accounting | removed: QoS | added: policy management | unchanged: AAA
-RFC3335  2002  MIME-based Secure Peer-to-Peer Business Data Interchange over the Inte | removed: MIME, P2P | added: message format | unchanged: EDI
+RFC3335  2002  MIME-based Secure Peer-to-Peer Business Data Interchange over the Inte | removed: MIME, P2P | added: message format, security | unchanged: EDI
 RFC3338  2002  Dual Stack Hosts Using "Bump-in-the-API" (BIA) | removed: - | added: sockets API | unchanged: IPv6 transition
 RFC3340  2002  The Application Exchange Core | removed: - | added: BEEP | unchanged: APEX
+RFC3341  2002  The Application Exchange (APEX) Access Service | removed: - | added: authorization | unchanged: APEX
 RFC3343  2003  The Application Exchange (APEX) Presence Service | removed: - | added: instant messaging | unchanged: APEX
 RFC3344  2002  IP Mobility Support for IPv4 | removed: IP mobility, IPv4 | added: Mobile IPv4 | unchanged: -
 RFC3345  2002  Border Gateway Protocol (BGP) Persistent Route Oscillation Condition | removed: - | added: route reflection | unchanged: BGP
@@ -1907,7 +1910,7 @@ RFC3512  2003  Configuring Networks and Devices with Simple Network Management P
 RFC3513  2003  Internet Protocol Version 6 (IPv6) Addressing Architecture | removed: anycast, multicast | added: addressing | unchanged: IPv6
 RFC3517  2003  A Conservative Selective Acknowledgment (SACK)-based Loss Recovery Alg | removed: congestion control | added: - | unchanged: TCP
 RFC3519  2003  Mobile IP Traversal of Network Address Translation (NAT) Devices | removed: IP mobility, UDP, addressing, tunneling | added: Mobile IPv4 | unchanged: NAT
-RFC3520  2003  Session Authorization Policy Element | removed: COPS, authorization | added: QoS | unchanged: RSVP
+RFC3520  2003  Session Authorization Policy Element | removed: COPS | added: QoS | unchanged: RSVP, authorization
 RFC3521  2003  Framework for Session Set-up with Media Authorization | removed: COPS, RSVP, secevent | added: QoS | unchanged: authorization
 RFC3522  2003  The Eifel Detection Algorithm for TCP | removed: congestion control | added: - | unchanged: TCP
 RFC3523  2003  Internet Emergency Preparedness (IEPREP) Telephony Topology Terminolog | removed: terminology | added: PSTN interop | unchanged: emergency services
@@ -2102,7 +2105,6 @@ RFC3831  2004  Transmission of IPv6 Packets over Fibre Channel | removed: MIB | 
 RFC3832  2004  Remote Service Discovery in the Service Location Protocol (SLP) via DN | removed: DNS | added: - | unchanged: SLP
 RFC3833  2004  Threat Analysis of the Domain Name System (DNS) | removed: security | added: DNSSEC | unchanged: DNS
 RFC3834  2004  Recommendations for Automatic Responses to Electronic Mail | removed: - | added: message format | unchanged: email
-RFC3837  2004  Security Threats and Risks for Open Pluggable Edge Services (OPES) | removed: security | added: - | unchanged: OPES
 RFC3839  2004  MIME Type Registrations for 3rd Generation Partnership Project (3GPP)  | removed: MIME, cellular | added: media types | unchanged: -
 RFC3840  2004  Indicating User Agent Capabilities in the Session Initiation Protocol  | removed: - | added: content negotiation | unchanged: SIP
 RFC3841  2004  Caller Preferences for the Session Initiation Protocol (SIP) | removed: URI | added: - | unchanged: SIP
@@ -2143,7 +2145,6 @@ RFC3886  2004  An Extensible Message Format for Message Tracking Responses | rem
 RFC3887  2004  Message Tracking Query Protocol | removed: SMTP | added: email | unchanged: -
 RFC3888  2004  Message Tracking Model and Requirements | removed: SMTP | added: email | unchanged: -
 RFC3890  2004  A Transport Independent Bandwidth Modifier for the Session Description | removed: - | added: RTCP | unchanged: SDP
-RFC3893  2004  Session Initiation Protocol (SIP) Authenticated Identity Body (AIB) Fo | removed: authentication | added: - | unchanged: SIP
 RFC3895  2004  Definitions of Managed Objects for the DS1, E1, DS2, and E2 Interface  | removed: ATM | added: SNMP | unchanged: MIB
 RFC3896  2004  Definitions of Managed Objects for the DS3/E3 Interface Type | removed: ATM | added: - | unchanged: MIB
 RFC3898  2004  Network Information Service (NIS) Configuration Options for Dynamic Ho | removed: DNS, IPv6 | added: - | unchanged: DHCPv6
@@ -2187,7 +2188,6 @@ RFC3958  2005  Domain-Based Application Service Location Using SRV RRs and the D
 RFC3961  2005  Encryption and Checksum Specifications for Kerberos 5 | removed: checksum, cryptography | added: DES, MD5, CRC, HMAC, SHA | unchanged: Kerberos
 RFC3962  2005  Advanced Encryption Standard (AES) Encryption for Kerberos 5 | removed: - | added: PBKDF2 | unchanged: Kerberos, AES
 RFC3963  2005  Network Mobility (NEMO) Basic Support Protocol | removed: IPv6 | added: - | unchanged: NEMO, Mobile IPv6
-RFC3964  2004  Security Considerations for 6to4 | removed: security | added: - | unchanged: 6to4
 RFC3965  2004  A Simple Mode of Facsimile Using Internet Mail | removed: email | added: - | unchanged: fax
 RFC3966  2004  The tel URI for Telephone Numbers | removed: URI | added: - | unchanged: tel URI
 RFC3969  2004  The Internet Assigned Number Authority (IANA) Uniform Resource Identif | removed: URI | added: - | unchanged: SIP, IANA
@@ -2222,7 +2222,6 @@ RFC4023  2005  Encapsulating MPLS in IP or Generic Routing Encapsulation (GRE) |
 RFC4024  2005  Voice Messaging Client Behaviour | removed: fax | added: email | unchanged: VPIM
 RFC4026  2005  Provider Provisioned Virtual Private Network (VPN) Terminology | removed: terminology | added: VPN, VPLS | unchanged: L3VPN, L2VPN
 RFC4029  2005  Scenarios and Analysis for Introducing IPv6 into ISP Networks | removed: IPv6 | added: IPv6 transition, 6to4, Teredo, IS-IS | unchanged: -
-RFC4030  2005  The Authentication Suboption for the Dynamic Host Configuration Protoc | removed: authentication | added: - | unchanged: DHCP
 RFC4032  2005  Update to the Session Initiation Protocol (SIP) Preconditions Framewor | removed: QoS | added: - | unchanged: SIP
 RFC4038  2005  Application Aspects of IPv6 Transition | removed: - | added: sockets API | unchanged: IPv6 transition
 RFC4040  2005  RTP Payload Format for a 64 kbit/s Transparent Call | removed: - | added: media types, SDP | unchanged: RTP payload format
@@ -2250,7 +2249,6 @@ RFC4076  2005  Renumbering Requirements for Stateless Dynamic Host Configuration
 RFC4077  2005  A Negative Acknowledgement Mechanism for Signaling Compression | removed: compression | added: - | unchanged: SigComp
 RFC4079  2005  A Presence Architecture for the Distribution of GEOPRIV Location Objec | removed: privacy | added: instant messaging, PIDF | unchanged: geolocation
 RFC4080  2005  Next Steps in Signaling (NSIS): Framework | removed: - | added: QoS | unchanged: NSIS
-RFC4081  2005  Security Threats for Next Steps in Signaling (NSIS) | removed: security | added: - | unchanged: NSIS
 RFC4082  2005  Timed Efficient Stream Loss-Tolerant Authentication (TESLA): Multicast | removed: authentication | added: - | unchanged: TESLA
 RFC4083  2005  Input 3rd-Generation Partnership Project (3GPP) Release 5 Requirements | removed: - | added: SigComp | unchanged: SIP, cellular
 RFC4084  2005  Terminology for Describing Internet Connectivity | removed: - | added: operational security | unchanged: terminology
@@ -2285,7 +2283,7 @@ RFC4127  2005  Russian Dolls Bandwidth Constraints Model for Diffserv-aware MPLS
 RFC4128  2005  Bandwidth Constraints Models for Differentiated Services (Diffserv)-aw | removed: Diffserv | added: - | unchanged: traffic engineering, MPLS
 RFC4129  2005  Digital Private Network Signaling System (DPNSS)/Digital Access Signal | removed: ISDN | added: - | unchanged: SIGTRAN
 RFC4130  2005  MIME-Based Secure Peer-to-Peer Business Data Interchange Using HTTP, A | removed: SMTP, HTTP, MIME, P2P | added: - | unchanged: EDI
-RFC4131  2005  Management Information Base for Data Over Cable Service Interface Spec | removed: privacy | added: - | unchanged: DOCSIS, MIB
+RFC4131  2005  Management Information Base for Data Over Cable Service Interface Spec | removed: privacy | added: security | unchanged: DOCSIS, MIB
 RFC4134  2005  Examples of S/MIME Messages | removed: MIME | added: CMS | unchanged: S/MIME
 RFC4135  2005  Goals of Detecting Network Attachment in IPv6 | removed: IP mobility | added: neighbor discovery | unchanged: IPv6
 RFC4137  2005  State Machines for Extensible Authentication Protocol (EAP) Peer and A | removed: - | added: AAA | unchanged: EAP
@@ -2304,7 +2302,7 @@ RFC4158  2005  Internet X.509 Public Key Infrastructure: Certification Path Buil
 RFC4162  2005  Addition of SEED Cipher Suites to Transport Layer Security (TLS) | removed: - | added: cryptography | unchanged: TLS
 RFC4163  2005  RObust Header Compression (ROHC): Requirements on TCP/IP Header Compre | removed: IPv4 | added: - | unchanged: ROHC, TCP
 RFC4168  2005  The Stream Control Transmission Protocol (SCTP) as a Transport for the | removed: SCTP | added: transport mapping | unchanged: SIP
-RFC4169  2005  Hypertext Transfer Protocol (HTTP) Digest Authentication Using Authent | removed: HTTP, tunneling, TLS, authentication, key management | added: HTTP authentication | unchanged: -
+RFC4169  2005  Hypertext Transfer Protocol (HTTP) Digest Authentication Using Authent | removed: HTTP, tunneling, TLS, key management | added: HTTP authentication | unchanged: authentication
 RFC4170  2005  Tunneling Multiplexed Compressed RTP (TCRTP) | removed: tunneling | added: CRTP, L2TP, PPP | unchanged: RTP
 RFC4172  2005  iFCP - A Protocol for Internet Fibre Channel Storage Networking | removed: iSCSI, TCP | added: - | unchanged: iFCP
 RFC4173  2005  Bootstrapping Clients using the Internet Small Computer System Interfa | removed: TCP | added: - | unchanged: iSCSI
@@ -2346,7 +2344,7 @@ RFC4220  2005  Traffic Engineering Link Management Information Base | removed: M
 RFC4221  2005  Multiprotocol Label Switching (MPLS) Management Overview | removed: - | added: LDP | unchanged: MIB, MPLS
 RFC4222  2005  Prioritized Treatment of Specific OSPF Version 2 Packets and Congestio | removed: congestion control | added: - | unchanged: OSPF
 RFC4223  2005  Reclassification of RFC 1863 to Historic | removed: - | added: route reflection | unchanged: BGP
-RFC4225  2005  Mobile IP Version 6 Route Optimization Security Design Background | removed: IPv6, security | added: - | unchanged: Mobile IPv6
+RFC4225  2005  Mobile IP Version 6 Route Optimization Security Design Background | removed: IPv6 | added: - | unchanged: Mobile IPv6, security
 RFC4226  2005  HOTP: An HMAC-Based One-Time Password Algorithm | removed: HMAC | added: - | unchanged: OTP
 RFC4227  2006  Using the Simple Object Access Protocol (SOAP) in Blocks Extensible Ex | removed: ONC RPC, XML | added: URI | unchanged: BEEP
 RFC4229  2005  HTTP Header Field Registrations | removed: - | added: IANA | unchanged: HTTP
@@ -2380,7 +2378,7 @@ RFC4281  2005  The Codecs Parameter for "Bucket" Media Types | removed: cellular
 RFC4282  2005  The Network Access Identifier | removed: RADIUS, tunneling | added: AAA, authentication | unchanged: -
 RFC4283  2005  Mobile Node Identifier Option for Mobile IPv6 (MIPv6) | removed: IPv6 | added: - | unchanged: Mobile IPv6
 RFC4284  2006  Identity Selection Hints for the Extensible Authentication Protocol (E | removed: - | added: RADIUS | unchanged: EAP
-RFC4285  2006  Authentication Protocol for Mobile IPv6 | removed: IPv6, IPsec, authentication | added: cdma2000 | unchanged: Mobile IPv6
+RFC4285  2006  Authentication Protocol for Mobile IPv6 | removed: IPv6, IPsec | added: cdma2000 | unchanged: Mobile IPv6, authentication
 RFC4286  2005  Multicast Router Discovery | removed: - | added: multicast | unchanged: IGMP, MLD
 RFC4287  2005  The Atom Syndication Format | removed: XML | added: web linking | unchanged: Atom
 RFC4288  2005  Media Type Specifications and Registration Procedures | removed: - | added: IANA | unchanged: media types
@@ -2400,7 +2398,6 @@ RFC4307  2005  Cryptographic Algorithms for Use in the Internet Key Exchange Ver
 RFC4308  2005  Cryptographic Suites for IPsec | removed: - | added: IPsec | unchanged: IKE
 RFC4311  2005  IPv6 Host-to-Router Load Sharing | removed: IPv6 | added: neighbor discovery | unchanged: -
 RFC4313  2005  Requirements for Distributed Control of Automatic Speech Recognition ( | removed: - | added: real-time communications | unchanged: MRCP
-RFC4314  2005  IMAP4 Access Control List (ACL) Extension | removed: authorization | added: - | unchanged: IMAP
 RFC4318  2005  Definitions of Managed Objects for Bridges with Rapid Spanning Tree Pr | removed: Ethernet | added: - | unchanged: MIB
 RFC4320  2006  Actions Addressing Identified Issues with the Session Initiation Proto | removed: addressing | added: - | unchanged: SIP
 RFC4323  2006  Data Over Cable System Interface Specification Quality of Service Mana | removed: - | added: QoS | unchanged: MIB, DOCSIS
@@ -2479,7 +2476,7 @@ RFC4442  2006  Bootstrapping Timed Efficient Stream Loss-Tolerant Authentication
 RFC4443  2006  Internet Control Message Protocol (ICMPv6) for the Internet Protocol V | removed: IPv6 | added: - | unchanged: ICMP
 RFC4445  2006  A Proposed Media Delivery Index (MDI) | removed: UDP, QoS, network management | added: performance measurement | unchanged: -
 RFC4448  2006  Encapsulation Methods for Transport of Ethernet over MPLS Networks | removed: Ethernet | added: - | unchanged: pseudowire
-RFC4449  2006  Securing Mobile IPv6 Route Optimization Using a Static Shared Key | removed: IPv6 | added: - | unchanged: Mobile IPv6
+RFC4449  2006  Securing Mobile IPv6 Route Optimization Using a Static Shared Key | removed: IPv6 | added: security | unchanged: Mobile IPv6
 RFC4453  2006  Requirements for Consent-Based Communications in the Session Initiatio | removed: - | added: spam, DDoS, authorization | unchanged: SIP
 RFC4454  2006  Asynchronous Transfer Mode (ATM) over Layer 2 Tunneling Protocol Versi | removed: - | added: pseudowire | unchanged: L2TP, ATM
 RFC4455  2006  Definition of Managed Objects for Small Computer System Interface (SCS | removed: iSCSI | added: storage | unchanged: MIB
@@ -2622,7 +2619,7 @@ RFC4714  2006  Requirements for IETF Technical Publication Service | removed: - 
 RFC4715  2006  The Integrated Services Digital Network (ISDN) Subaddress Encoding Typ | removed: URI, PSTN interop | added: - | unchanged: tel URI, ISDN
 RFC4719  2006  Transport of Ethernet Frames over Layer 2 Tunneling Protocol Version 3 | removed: - | added: pseudowire | unchanged: L2TP, Ethernet
 RFC4720  2006  Pseudowire Emulation Edge-to-Edge (PWE3) Frame Check Sequence Retentio | removed: - | added: L2TP | unchanged: pseudowire
-RFC4721  2007  Mobile IPv4 Challenge/Response Extensions (Revised) | removed: IPv4 | added: - | unchanged: Mobile IPv4
+RFC4721  2007  Mobile IPv4 Challenge/Response Extensions (Revised) | removed: IPv4 | added: authentication | unchanged: Mobile IPv4
 RFC4722  2006  Media Server Control Markup Language (MSCML) and Protocol | removed: - | added: conferencing, MRCP | unchanged: SIP
 RFC4725  2006  ENUM Validation Architecture | removed: - | added: domain registration | unchanged: ENUM
 RFC4726  2006  A Framework for Inter-Domain Multiprotocol Label Switching Traffic Eng | removed: - | added: MPLS, PCE | unchanged: traffic engineering, GMPLS
@@ -2710,7 +2707,7 @@ RFC4859  2007  Codepoint Registry for the Flags Field in the Resource Reservatio
 RFC4860  2007  Generic Aggregate Resource ReSerVation Protocol (RSVP) Reservations | removed: - | added: Diffserv | unchanged: RSVP
 RFC4862  2007  IPv6 Stateless Address Autoconfiguration | removed: - | added: neighbor discovery | unchanged: SLAAC
 RFC4864  2007  Local Network Protection for IPv6 | removed: - | added: firewall, privacy, renumbering, multihoming | unchanged: NAT, IPv6
-RFC4866  2007  Enhanced Route Optimization for Mobile IPv6 | removed: IPv6, cryptography | added: - | unchanged: Mobile IPv6
+RFC4866  2007  Enhanced Route Optimization for Mobile IPv6 | removed: IPv6, cryptography | added: security | unchanged: Mobile IPv6
 RFC4868  2007  Using HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512 with IPsec | removed: - | added: IKE | unchanged: HMAC, SHA, IPsec
 RFC4869  2007  Suite B Cryptographic Suites for IPsec | removed: - | added: IPsec, ESP, AES, ECDSA, SHA, HMAC | unchanged: IKE, elliptic curve
 RFC4870  2007  Domain-Based Email Authentication Using Public Keys Advertised in the  | removed: DNS | added: - | unchanged: DKIM
@@ -2729,11 +2726,11 @@ RFC4887  2007  Network Mobility Home Network Models | removed: home networking |
 RFC4888  2007  Network Mobility Route Optimization Problem Statement | removed: - | added: Mobile IPv6 | unchanged: NEMO
 RFC4891  2007  Using IPsec to Secure IPv6-in-IPv4 Tunnels | removed: IPv6, IPv4 | added: IPv6 transition, IKE | unchanged: IPsec, tunneling
 RFC4894  2007  Use of Hash Algorithms in Internet Key Exchange (IKE) and IPsec | removed: X.509 | added: IPsec, HMAC, SHA | unchanged: IKE, MD5
-RFC4895  2007  Authenticated Chunks for the Stream Control Transmission Protocol (SCT | removed: authentication, HMAC | added: - | unchanged: SCTP
+RFC4895  2007  Authenticated Chunks for the Stream Control Transmission Protocol (SCT | removed: authentication, HMAC | added: security | unchanged: SCTP
 RFC4896  2007  Signaling Compression (SigComp) Corrections and Clarifications | removed: compression | added: - | unchanged: SigComp
 RFC4897  2007  Handling Normative References to Standards-Track Documents | removed: RFC series | added: - | unchanged: IETF process
 RFC4901  2007  Protocol Extensions for Header Compression over MPLS | removed: RTP, MPLS, internet architecture | added: - | unchanged: header compression
-RFC4902  2007  Integrity, Privacy, and Security in Open Pluggable Edge Services (OPES | removed: privacy | added: - | unchanged: OPES, SMTP
+RFC4902  2007  Integrity, Privacy, and Security in Open Pluggable Edge Services (OPES | removed: privacy | added: security | unchanged: OPES, SMTP
 RFC4903  2007  Multi-Link Subnet Issues | removed: - | added: neighbor discovery | unchanged: addressing
 RFC4904  2007  Representing Trunk Groups in tel/sip Uniform Resource Identifiers (URI | removed: URI, SIP, PSTN interop | added: - | unchanged: tel URI
 RFC4905  2007  Encapsulation Methods for Transport of Layer 2 Frames over MPLS Networ | removed: MPLS, tunneling | added: pseudowire | unchanged: -
@@ -2815,14 +2812,13 @@ RFC5021  2007  Extended Kerberos Version 5 Key Distribution Center (KDC) Exchang
 RFC5022  2007  Media Server Control Markup Language (MSCML) and Protocol | removed: SIP | added: conferencing | unchanged: -
 RFC5023  2007  The Atom Publishing Protocol | removed: - | added: web linking, media types | unchanged: Atom, HTTP
 RFC5024  2007  ODETTE File Transfer Protocol 2.0 | removed: - | added: EDI, X.25, ISDN | unchanged: FTP
-RFC5025  2007  Presence Authorization Rules | removed: instant messaging, authorization, XML | added: - | unchanged: SIMPLE
+RFC5025  2007  Presence Authorization Rules | removed: instant messaging, XML | added: - | unchanged: SIMPLE, authorization
 RFC5026  2007  Mobile IPv6 Bootstrapping in Split Scenario | removed: IPv6 | added: IKE | unchanged: Mobile IPv6
 RFC5027  2007  Security Preconditions for Session Description Protocol (SDP) Media St | removed: SRTP, DTLS, MIKEY | added: SIP | unchanged: SDP
 RFC5028  2007  A Telephone Number Mapping (ENUM) Service Registration for Instant Mes | removed: tel URI, URI | added: - | unchanged: ENUM, instant messaging
 RFC5029  2007  Definition of an IS-IS Link Attribute Sub-TLV | removed: - | added: IP fast reroute | unchanged: IS-IS
 RFC5030  2007  Mobile IPv4 RADIUS Requirements | removed: IPv4 | added: - | unchanged: RADIUS, Mobile IPv4
 RFC5032  2007  WITHIN Search Extension to the IMAP Protocol | removed: SMTP | added: - | unchanged: IMAP
-RFC5042  2007  Direct Data Placement Protocol (DDP) / Remote Direct Memory Access Pro | removed: security | added: - | unchanged: RDMA
 RFC5044  2007  Marker PDU Aligned Framing for TCP Specification | removed: RDMA | added: CRC | unchanged: TCP
 RFC5049  2007  Applying Signaling Compression (SigComp) to the Session Initiation Pro | removed: compression | added: SIP | unchanged: SigComp
 RFC5051  2007  i;unicode-casemap - Simple Unicode Collation Algorithm | removed: ASCII | added: - | unchanged: Unicode
@@ -2832,7 +2828,6 @@ RFC5055  2007  Server-Based Certificate Validation Protocol (SCVP) | removed: X.
 RFC5056  2007  On the Use of Channel Bindings to Secure Channels | removed: - | added: authentication, SASL | unchanged: GSS-API
 RFC5059  2008  Bootstrap Router (BSR) Mechanism for Protocol Independent Multicast (P | removed: PIM | added: PIM-SM | unchanged: -
 RFC5060  2008  Protocol Independent Multicast MIB | removed: PIM-SM | added: PIM | unchanged: MIB
-RFC5062  2007  Security Attacks Found Against the Stream Control Transmission Protoco | removed: security | added: - | unchanged: SCTP
 RFC5063  2007  Extensions to GMPLS Resource Reservation Protocol (RSVP) Graceful Rest | removed: - | added: RSVP-TE | unchanged: GMPLS, RSVP
 RFC5064  2007  The Archived-At Message Header Field | removed: - | added: mailing lists | unchanged: message format
 RFC5065  2007  Autonomous System Confederations for BGP | removed: - | added: route reflection | unchanged: BGP
@@ -3001,6 +2996,7 @@ RFC5346  2008  Operational Requirements for ENUM-Based Softswitch Use | removed:
 RFC5348  2008  TCP Friendly Rate Control (TFRC): Protocol Specification | removed: DCCP, TCP | added: - | unchanged: TFRC
 RFC5349  2008  Elliptic Curve Cryptography (ECC) Support for Public Key Cryptography  | removed: - | added: ECDSA | unchanged: Kerberos, elliptic curve
 RFC5350  2008  IANA Considerations for the IPv4 and IPv6 Router Alert Options | removed: IPv6, IPv4 | added: - | unchanged: router alert, IANA
+RFC5360  2008  A Framework for Consent-Based Communications in the Session Initiation | removed: - | added: security | unchanged: SIP
 RFC5361  2008  A Document Format for Requesting Consent | removed: XML | added: - | unchanged: SIP
 RFC5363  2008  Framework and Security Considerations for Session Initiation Protocol  | removed: URI, security | added: - | unchanged: SIP
 RFC5364  2008  Extensible Markup Language (XML) Format Extension for Representing Cop | removed: XML | added: SIMPLE | unchanged: SIP
@@ -3013,7 +3009,6 @@ RFC5372  2008  Payload Format for JPEG 2000 Video: Extensions for Scalability an
 RFC5376  2008  Inter-AS Requirements for the Path Computation Element Communication P | removed: GMPLS | added: - | unchanged: PCE
 RFC5377  2008  Advice to the Trustees of the IETF Trust on Rights to Be Granted in IE | removed: IETF process | added: - | unchanged: IPR
 RFC5378  2008  Rights Contributors Provide to the IETF Trust | removed: IETF process | added: - | unchanged: IPR
-RFC5379  2010  Guidelines for Using the Privacy Mechanism for SIP | removed: privacy | added: - | unchanged: SIP
 RFC5383  2008  Deployment Considerations for Lemonade-Compliant Mobile Email | removed: - | added: firewall, NAT, TCP | unchanged: IMAP, SMTP
 RFC5385  2010  Version 2.0 Microsoft Word Template for Creating Internet Drafts and R | removed: IETF process | added: RFC series | unchanged: -
 RFC5386  2008  Better-Than-Nothing Security: An Unauthenticated Mode of IPsec | removed: ESP | added: IPsec | unchanged: IKE
@@ -3040,11 +3035,11 @@ RFC5414  2010  Wireless LAN Control Protocol (WiCoP) | removed: WiFi | added: - 
 RFC5415  2009  Control And Provisioning of Wireless Access Points (CAPWAP) Protocol S | removed: WiFi | added: DTLS | unchanged: CAPWAP
 RFC5416  2009  Control and Provisioning of Wireless Access Points (CAPWAP) Protocol B | removed: network management | added: - | unchanged: CAPWAP, WiFi
 RFC5417  2009  Control And Provisioning of Wireless Access Points (CAPWAP) Access Con | removed: WiFi | added: DHCPv6 | unchanged: CAPWAP, DHCP
-RFC5418  2009  Control And Provisioning of Wireless Access Points (CAPWAP) Threat Ana | removed: WiFi, security | added: - | unchanged: CAPWAP
-RFC5419  2009  Why the Authentication Data Suboption is Needed for Mobile IPv6 (MIPv6 | removed: IPv6, authentication | added: cdma2000 | unchanged: Mobile IPv6
+RFC5418  2009  Control And Provisioning of Wireless Access Points (CAPWAP) Threat Ana | removed: WiFi | added: - | unchanged: CAPWAP, security
+RFC5419  2009  Why the Authentication Data Suboption is Needed for Mobile IPv6 (MIPv6 | removed: IPv6 | added: cdma2000 | unchanged: Mobile IPv6, authentication
 RFC5420  2009  Encoding of Attributes for MPLS LSP Establishment Using Resource Reser | removed: GMPLS, RSVP | added: - | unchanged: RSVP-TE
 RFC5423  2009  Internet Message Store Events | removed: SMTP | added: email | unchanged: IMAP
-RFC5425  2009  Transport Layer Security (TLS) Transport Mapping for Syslog | removed: TLS | added: - | unchanged: syslog, transport mapping
+RFC5425  2009  Transport Layer Security (TLS) Transport Mapping for Syslog | removed: TLS | added: security | unchanged: syslog, transport mapping
 RFC5426  2009  Transmission of Syslog Messages over UDP | removed: UDP | added: - | unchanged: syslog, transport mapping
 RFC5428  2009  Management Event Management Information Base (MIB) for PacketCable- an | removed: DOCSIS | added: syslog | unchanged: MIB
 RFC5429  2009  Sieve Email Filtering: Reject and Extended Reject Extensions | removed: SMTP, spam | added: - | unchanged: Sieve
@@ -3067,7 +3062,7 @@ RFC5453  2009  Reserved IPv6 Interface Identifiers | removed: - | added: address
 RFC5454  2009  Dual-Stack Mobile IPv4 | removed: IPv6, IPv4 | added: IPv6 transition | unchanged: Mobile IPv4
 RFC5456  2010  IAX: Inter-Asterisk eXchange Version 2 | removed: UDP, NAT, firewall | added: real-time communications | unchanged: -
 RFC5457  2010  IANA Considerations for IAX: Inter-Asterisk eXchange Version 2 | removed: - | added: real-time communications | unchanged: IANA
-RFC5458  2009  Security Requirements for the Unidirectional Lightweight Encapsulation | removed: OSI, security | added: - | unchanged: DVB
+RFC5458  2009  Security Requirements for the Unidirectional Lightweight Encapsulation | removed: OSI | added: - | unchanged: DVB, security
 RFC5460  2009  DHCPv6 Bulk Leasequery | removed: IPv6 | added: - | unchanged: DHCPv6
 RFC5462  2009  Multiprotocol Label Switching (MPLS) Label Stack Entry: "EXP" Field Re | removed: - | added: Diffserv | unchanged: MPLS
 RFC5463  2009  Sieve Email Filtering:  Ihave Extension | removed: SMTP | added: - | unchanged: Sieve
@@ -3099,7 +3094,6 @@ RFC5510  2009  Reed-Solomon Forward Error Correction (FEC) Schemes | removed: re
 RFC5511  2009  Routing Backus-Naur Form (RBNF): A Syntax Used to Form Encoding Rules  | removed: routing | added: - | unchanged: RBNF
 RFC5512  2009  The BGP Encapsulation Subsequent Address Family Identifier (SAFI) and  | removed: softwire, tunneling | added: - | unchanged: BGP
 RFC5515  2009  Layer 2 Tunneling Protocol (L2TP) Access Line Information Attribute Va | removed: - | added: DSL | unchanged: L2TP
-RFC5517  2010  Cisco Systems' Private VLANs: Scalable Security in a Multi-Client Envi | removed: security | added: - | unchanged: Ethernet
 RFC5518  2009  Vouch By Reference | removed: DKIM | added: email authentication, spam | unchanged: -
 RFC5521  2009  Extensions to the Path Computation Element Communication Protocol (PCE | removed: GMPLS | added: - | unchanged: PCE
 RFC5522  2009  Network Mobility Route Optimization Requirements for Operational Use i | removed: Mobile IPv6 | added: - | unchanged: NEMO
@@ -3143,8 +3137,8 @@ RFC5582  2009  Location-to-URL Mapping Architecture and Framework | removed: URI
 RFC5584  2009  RTP Payload Format for the Adaptive TRansform Acoustic Coding (ATRAC)  | removed: - | added: codecs | unchanged: RTP payload format
 RFC5586  2009  MPLS Generic Associated Channel | removed: MPLS-TP | added: MPLS, pseudowire | unchanged: OAM
 RFC5590  2009  Transport Subsystem for the Simple Network Management Protocol (SNMP) | removed: MIB, transport mapping | added: SNMP | unchanged: -
-RFC5591  2009  Transport Security Model for the Simple Network Management Protocol (S | removed: security | added: MIB | unchanged: SNMP
-RFC5592  2009  Secure Shell Transport Model for the Simple Network Management Protoco | removed: transport mapping, SSH | added: MIB | unchanged: SNMP
+RFC5591  2009  Transport Security Model for the Simple Network Management Protocol (S | removed: - | added: MIB | unchanged: SNMP, security
+RFC5592  2009  Secure Shell Transport Model for the Simple Network Management Protoco | removed: transport mapping, SSH | added: MIB, security | unchanged: SNMP
 RFC5593  2009  Internet Message Access Protocol (IMAP) - URL Access Identifier Extens | removed: URI | added: - | unchanged: IMAP
 RFC5594  2009  Report from the IETF Workshop on Peer-to-Peer (P2P) Infrastructure, Ma | removed: IETF process | added: congestion control | unchanged: P2P, workshop reports
 RFC5595  2009  The Datagram Congestion Control Protocol (DCCP) Service Codes | removed: congestion control | added: - | unchanged: DCCP
@@ -3162,8 +3156,7 @@ RFC5614  2009  Mobile Ad Hoc Network (MANET) Extension of OSPF Using Connected D
 RFC5615  2009  H.248/MEGACO Registration Procedures | removed: - | added: IANA | unchanged: Megaco
 RFC5616  2009  Streaming Internet Messaging Attachments | removed: SMTP, SIP | added: streaming | unchanged: IMAP
 RFC5617  2009  DomainKeys Identified Mail (DKIM) Author Domain Signing Practices (ADS | removed: SMTP | added: - | unchanged: DKIM
-RFC5618  2009  Mixed Security Mode for the Two-Way Active Measurement Protocol (TWAMP | removed: security | added: - | unchanged: TWAMP
-RFC5619  2009  Softwire Security Analysis and Requirements | removed: tunneling, security | added: - | unchanged: softwire
+RFC5619  2009  Softwire Security Analysis and Requirements | removed: tunneling | added: - | unchanged: softwire, security
 RFC5620  2009  RFC Editor Model (Version 1) | removed: - | added: internet governance | unchanged: RFC series
 RFC5622  2009  Profile for Datagram Congestion Control Protocol (DCCP) Congestion ID  | removed: TCP | added: - | unchanged: TFRC, DCCP
 RFC5624  2009  Quality of Service Parameters for Usage with Diameter | removed: - | added: Diffserv | unchanged: Diameter, QoS
@@ -3223,7 +3216,6 @@ RFC5709  2009  OSPFv2 HMAC-SHA Cryptographic Authentication | removed: authentic
 RFC5710  2010  PathErr Message Triggered MPLS and GMPLS LSP Reroutes | removed: RSVP | added: - | unchanged: RSVP-TE, GMPLS
 RFC5711  2010  Node Behavior upon Originating and Receiving Resource Reservation Prot | removed: MPLS, RSVP | added: - | unchanged: RSVP-TE
 RFC5712  2010  MPLS Traffic Engineering Soft Preemption | removed: MPLS, traffic engineering | added: RSVP-TE | unchanged: -
-RFC5713  2010  Security Threats and Security Requirements for the Access Node Control | removed: security | added: - | unchanged: ANCP
 RFC5714  2010  IP Fast Reroute Framework | removed: MPLS | added: - | unchanged: IP fast reroute
 RFC5715  2010  A Framework for Loop-Free Convergence | removed: MPLS | added: routing architecture | unchanged: IP fast reroute
 RFC5716  2010  Requirements for Federated File Systems | removed: NFS | added: storage | unchanged: -
@@ -3231,6 +3223,7 @@ RFC5717  2009  Partial Lock Remote Procedure Call (RPC) for NETCONF | removed: O
 RFC5718  2010  An In-Band Data Communication Network For the MPLS Transport Profile | removed: time synchronization | added: - | unchanged: MPLS-TP
 RFC5720  2010  Routing and Addressing in Networks with Global Enterprise Recursion (R | removed: addressing, routing | added: routing architecture, IPv6 transition, tunneling, IP mobility, multihoming | unchanged: -
 RFC5721  2010  POP3 Support for UTF-8 | removed: UTF-8, character sets | added: - | unchanged: POP3, EAI
+RFC5722  2009  Handling of Overlapping IPv6 Fragments | removed: - | added: security | unchanged: IPv6
 RFC5724  2010  URI Scheme for Global System for Mobile Communications (GSM) Short Mes | removed: GSM | added: - | unchanged: SMS, URI
 RFC5725  2010  Post-Repair Loss RLE Report Block Type for RTP Control Protocol (RTCP) | removed: FEC | added: - | unchanged: RTCP
 RFC5726  2010  Mobile IPv6 Location Privacy Solutions | removed: IPv6 | added: - | unchanged: Mobile IPv6, privacy
@@ -3305,6 +3298,7 @@ RFC5844  2010  IPv4 Support for Proxy Mobile IPv6 | removed: Mobile IPv6, NAT tr
 RFC5845  2010  Generic Routing Encapsulation (GRE) Key Option for Proxy Mobile IPv6 | removed: Mobile IPv6, IPv6 | added: - | unchanged: PMIPv6, GRE
 RFC5846  2010  Binding Revocation for IPv6 Mobility | removed: IPv6 | added: PMIPv6 | unchanged: Mobile IPv6
 RFC5847  2010  Heartbeat Mechanism for Proxy Mobile IPv6 | removed: Mobile IPv6, IPv6 | added: - | unchanged: PMIPv6
+RFC5848  2010  Signed Syslog Messages | removed: - | added: security | unchanged: syslog
 RFC5849  2010  The OAuth 1.0 Protocol | removed: - | added: HTTP authentication | unchanged: OAuth
 RFC5851  2010  Framework and Requirements for an Access Node Control Mechanism in Bro | removed: multicast | added: - | unchanged: ANCP
 RFC5852  2010  RSVP-TE Signaling Extension for LSP Handover from the Management Plane | removed: RSVP | added: - | unchanged: GMPLS, RSVP-TE
@@ -3322,6 +3316,7 @@ RFC5871  2010  IANA Allocation Guidelines for the IPv6 Routing Header | removed:
 RFC5872  2010  IANA Rules for the Protocol for Carrying Authentication for Network Ac | removed: IANA | added: - | unchanged: PANA
 RFC5874  2010  An Extensible Markup Language (XML) Document Format for Indicating a C | removed: instant messaging, XML | added: - | unchanged: SIMPLE
 RFC5875  2010  An Extensible Markup Language (XML) Configuration Access Protocol (XCA | removed: XML | added: SIMPLE | unchanged: SIP
+RFC5876  2010  Updates to Asserted Identity in the Session Initiation Protocol (SIP) | removed: - | added: authentication | unchanged: SIP
 RFC5881  2010  Bidirectional Forwarding Detection (BFD) for IPv4 and IPv6 (Single Hop | removed: IPv6, IPv4 | added: - | unchanged: BFD
 RFC5886  2010  A Set of Monitoring Tools for Path Computation Element (PCE)-Based Arc | removed: network management | added: performance measurement | unchanged: PCE
 RFC5887  2010  Renumbering Still Needs Work | removed: - | added: DHCP, SLAAC | unchanged: renumbering
@@ -3348,9 +3343,8 @@ RFC5920  2010  Security Framework for MPLS and GMPLS Networks | removed: - | add
 RFC5921  2010  A Framework for MPLS in Transport Networks | removed: OAM | added: pseudowire | unchanged: MPLS-TP
 RFC5922  2010  Domain Certificates in the Session Initiation Protocol (SIP) | removed: TLS | added: - | unchanged: SIP, X.509
 RFC5923  2010  Connection Reuse in the Session Initiation Protocol (SIP) | removed: TCP, SCTP, TLS | added: - | unchanged: SIP
-RFC5925  2010  The TCP Authentication Option | removed: authentication | added: - | unchanged: TCP
 RFC5926  2010  Cryptographic Algorithms for the TCP Authentication Option (TCP-AO) | removed: authentication, cryptography | added: HMAC, AES, SHA | unchanged: TCP
-RFC5927  2010  ICMP Attacks against TCP | removed: congestion control, security | added: PMTUD | unchanged: TCP, ICMP
+RFC5927  2010  ICMP Attacks against TCP | removed: congestion control | added: PMTUD | unchanged: TCP, ICMP, security
 RFC5928  2010  Traversal Using Relays around NAT (TURN) Resolution Mechanism | removed: - | added: DNS | unchanged: TURN
 RFC5929  2010  Channel Bindings for TLS | removed: GSS-API, Telnet | added: - | unchanged: TLS
 RFC5932  2010  Camellia Cipher Suites for TLS | removed: SHA | added: - | unchanged: Camellia, TLS
@@ -3363,12 +3357,12 @@ RFC5948  2010  Transmission of IPv4 Packets over the IP Convergence Sublayer of 
 RFC5949  2010  Fast Handovers for Proxy Mobile IPv6 | removed: Mobile IPv6, IPv6 | added: - | unchanged: PMIPv6
 RFC5950  2010  Network Management Framework for MPLS-based Transport Networks | removed: - | added: network management | unchanged: MPLS-TP
 RFC5951  2010  Network Management Requirements for MPLS-based Transport Networks | removed: - | added: network management, OAM, performance measurement | unchanged: MPLS-TP
-RFC5953  2010  Transport Layer Security (TLS) Transport Model for the Simple Network  | removed: DTLS | added: SNMP | unchanged: MIB, transport mapping
+RFC5953  2010  Transport Layer Security (TLS) Transport Model for the Simple Network  | removed: DTLS | added: SNMP, security | unchanged: MIB, transport mapping
 RFC5954  2010  Essential Correction for IPv6 ABNF and URI Comparison in RFC 3261 | removed: ABNF | added: - | unchanged: SIP, URI, IPv6
 RFC5956  2010  Forward Error Correction Grouping Semantics in the Session Description | removed: FEC | added: FECFRAME | unchanged: SDP
 RFC5958  2010  Asymmetric Key Packages | removed: RSA | added: CMS, key management | unchanged: -
 RFC5959  2010  Algorithms for Asymmetric Key Package Content Type | removed: cryptography | added: CMS, key management, AES, PBKDF2, RSA, SHA, HMAC | unchanged: -
-RFC5961  2010  Improving TCP's Robustness to Blind In-Window Attacks | removed: BGP, security | added: - | unchanged: TCP
+RFC5961  2010  Improving TCP's Robustness to Blind In-Window Attacks | removed: BGP | added: - | unchanged: TCP, security
 RFC5962  2010  Dynamic Extensions to the Presence Information Data Format Location Ob | removed: - | added: geolocation | unchanged: PIDF
 RFC5963  2010  IPv6 Deployment in Internet Exchange Points (IXPs) | removed: - | added: route server, neighbor discovery, multicast, addressing | unchanged: IPv6
 RFC5964  2010  Specifying Holes in Location-to-Service Translation (LoST) Service Bou | removed: PIDF | added: - | unchanged: LoST, geolocation
@@ -3389,7 +3383,6 @@ RFC5986  2010  Discovering the Local Location Information Server (LIS) | removed
 RFC5987  2010  Character Set and Language Encoding for Hypertext Transfer Protocol (H | removed: - | added: language tags | unchanged: HTTP, character sets
 RFC5988  2010  Web Linking | removed: - | added: Atom | unchanged: web linking
 RFC5990  2010  Use of the RSA-KEM Key Transport Algorithm in the Cryptographic Messag | removed: S/MIME | added: CMS | unchanged: RSA
-RFC5991  2010  Teredo Security Updates | removed: security | added: - | unchanged: Teredo
 RFC5992  2010  Internationalized Domain Names Registration and Administration Guideli | removed: DNS, internet governance | added: - | unchanged: IDN, domain registration
 RFC5993  2010  RTP Payload Format for Global System for Mobile Communications Half Ra | removed: GSM, codecs | added: - | unchanged: RTP payload format
 RFC5994  2010  Application of Ethernet Pseudowires to MPLS Transport Networks | removed: Ethernet | added: MPLS | unchanged: pseudowire, MPLS-TP
@@ -3401,7 +3394,7 @@ RFC6008  2010  Authentication-Results Registration for Differentiating among Cry
 RFC6009  2010  Sieve Email Filtering: Delivery Status Notifications and Deliver-By Ex | removed: SMTP | added: - | unchanged: Sieve
 RFC6010  2010  Cryptographic Message Syntax (CMS) Content Constraints Extension | removed: PKI | added: X.509, authorization | unchanged: CMS
 RFC6011  2010  Session Initiation Protocol (SIP) User Agent Configuration | removed: HTTP | added: DHCP, service discovery | unchanged: SIP, DHCPv6
-RFC6013  2011  TCP Cookie Transactions (TCPCT) | removed: cookies | added: - | unchanged: TCP
+RFC6013  2011  TCP Cookie Transactions (TCPCT) | removed: cookies | added: security | unchanged: TCP
 RFC6014  2010  Cryptographic Algorithm Identifier Allocation for DNSSEC | removed: cryptography | added: IANA | unchanged: DNSSEC
 RFC6015  2010  RTP Payload Format for 1-D Interleaved Parity Forward Error Correction | removed: FECFRAME, DVB | added: FEC | unchanged: RTP payload format
 RFC6018  2010  IPv4 and IPv6 Greynets | removed: IPv6, IPv4 | added: operational security, neighbor discovery, ARP | unchanged: -
@@ -3430,7 +3423,7 @@ RFC6052  2010  IPv6 Addressing of IPv4/IPv6 Translators | removed: NAT, NAT64, I
 RFC6053  2010  Implementation Report for Forwarding and Control Element Separation (F | removed: transport mapping, SCTP | added: - | unchanged: ForCES
 RFC6054  2010  Using Counter Modes with Encapsulating Security Payload (ESP) and Auth | removed: multicast security, authentication | added: AES | unchanged: ESP
 RFC6055  2011  IAB Thoughts on Encodings for Internationalized Domain Names | removed: Unicode | added: - | unchanged: IDN, DNS, UTF-8
-RFC6056  2011  Recommendations for Transport-Protocol Port Randomization | removed: TCP | added: transport, NAT | unchanged: -
+RFC6056  2011  Recommendations for Transport-Protocol Port Randomization | removed: TCP | added: transport, NAT, security | unchanged: -
 RFC6057  2010  Comcast's Protocol-Agnostic Congestion Management System | removed: - | added: QoS | unchanged: congestion control
 RFC6058  2011  Transient Binding for Proxy Mobile IPv6 | removed: Mobile IPv6, IPv6 | added: - | unchanged: PMIPv6
 RFC6059  2010  Simple Procedures for Detecting Network Attachment in IPv6 | removed: IP mobility, SEND, DHCPv6 | added: IPv6, neighbor discovery | unchanged: -
@@ -3438,7 +3431,7 @@ RFC6060  2011  Generalized Multiprotocol Label Switching (GMPLS) Control of Ethe
 RFC6062  2010  Traversal Using Relays around NAT (TURN) Extensions for TCP Allocation | removed: STUN, TCP | added: - | unchanged: TURN
 RFC6063  2010  Dynamic Symmetric Key Provisioning Protocol (DSKPP) | removed: - | added: authentication | unchanged: key management
 RFC6064  2011  SDP and RTSP Extensions Defined for 3GPP Packet-Switched Streaming Ser | removed: multicast, IANA | added: - | unchanged: SDP, RTSP, cellular
-RFC6065  2010  Using Authentication, Authorization, and Accounting Services to Dynami | removed: RADIUS | added: - | unchanged: MIB
+RFC6065  2010  Using Authentication, Authorization, and Accounting Services to Dynami | removed: RADIUS | added: authorization | unchanged: MIB
 RFC6067  2010  BCP 47 Extension U | removed: Unicode, IETF process | added: - | unchanged: language tags
 RFC6068  2010  The 'mailto' URI Scheme | removed: IRI | added: URI | unchanged: email
 RFC6069  2010  Making TCP More Robust to Long Connectivity Disruptions (TCP-LCD) | removed: congestion control, ICMP | added: - | unchanged: TCP
@@ -3508,14 +3501,13 @@ RFC6162  2011  Elliptic Curve Algorithms for Cryptographic Message Syntax (CMS) 
 RFC6164  2011  Using 127-Bit IPv6 Prefixes on Inter-Router Links | removed: addressing | added: - | unchanged: IPv6
 RFC6167  2011  URI Scheme for Java(tm) Message Service 1.0 | removed: IRI | added: URI | unchanged: -
 RFC6168  2011  Requirements for Management of Name Servers for the DNS | removed: - | added: network management | unchanged: DNS
-RFC6169  2011  Security Concerns with IP Tunneling | removed: IPv6, security | added: NAT | unchanged: tunneling
+RFC6169  2011  Security Concerns with IP Tunneling | removed: IPv6 | added: NAT | unchanged: tunneling, security
 RFC6172  2011  Deprecation of the Internet Fibre Channel Protocol (iFCP) Address Tran | removed: iSCSI | added: - | unchanged: iFCP
 RFC6173  2011  Definitions of Managed Objects for the Internet Fibre Channel Protocol | removed: iSCSI | added: - | unchanged: iFCP, MIB
 RFC6177  2011  IPv6 Address Assignment to End Sites | removed: IETF process, internet architecture | added: - | unchanged: addressing, IPv6
 RFC6178  2011  Label Edge Router Forwarding of IPv4 Option Packets | removed: IPv4 | added: - | unchanged: MPLS
 RFC6179  2011  The Internet Routing Overlay Network (IRON) | removed: ISATAP, MANET, addressing, tunneling | added: routing architecture, overlay networks, IP mobility, multihoming | unchanged: -
 RFC6180  2011  Guidelines for Using IPv6 Transition Mechanisms during IPv6 Deployment | removed: - | added: DS-Lite, 6rd, NAT64 | unchanged: IPv6 transition
-RFC6181  2011  Threat Analysis for TCP Extensions for Multipath Operation with Multip | removed: security | added: - | unchanged: MPTCP
 RFC6182  2011  Architectural Guidelines for Multipath TCP Development | removed: internet architecture | added: - | unchanged: MPTCP
 RFC6183  2011  IP Flow Information Export (IPFIX) Mediation: Framework | removed: - | added: PSAMP | unchanged: IPFIX
 RFC6185  2011  RTP Payload Format for H.264 Reduced-Complexity Decoding Operation (RC | removed: SDP | added: - | unchanged: H.264, RTP payload format
@@ -3559,7 +3551,7 @@ RFC6252  2011  A Framework of Media-Independent Pre-Authentication (MPA) for Int
 RFC6253  2011  Host Identity Protocol Certificates | removed: - | added: X.509, SPKI | unchanged: HIP
 RFC6254  2011  Request to Move RFC 2754 to Historic Status | removed: addressing, IETF process, IANA | added: RPSL | unchanged: -
 RFC6256  2011  Using Self-Delimiting Numeric Values in Protocols | removed: - | added: data formats | unchanged: DTN
-RFC6257  2011  Bundle Security Protocol Specification | removed: security | added: DTN | unchanged: -
+RFC6257  2011  Bundle Security Protocol Specification | removed: - | added: DTN | unchanged: security
 RFC6260  2011  Compressed Bundle Header Encoding (CBHE) | removed: header compression | added: URI | unchanged: DTN
 RFC6261  2011  Encrypted Signaling Transport Modes for the Host Identity Protocol | removed: SIGTRAN, cryptography | added: transport mapping | unchanged: HIP
 RFC6262  2011  RTP Payload Format for IP-MR Speech Codec | removed: codecs | added: - | unchanged: RTP payload format
@@ -3623,7 +3615,7 @@ RFC6348  2011  Requirements for Point-to-Multipoint Extensions to the Label Dist
 RFC6350  2011  vCard Format Specification | removed: CardDAV | added: vCard | unchanged: -
 RFC6351  2011  xCard: vCard XML Representation | removed: CardDAV, XML | added: vCard | unchanged: -
 RFC6352  2011  CardDAV: vCard Extensions to Web Distributed Authoring and Versioning  | removed: - | added: vCard | unchanged: CardDAV, WebDAV
-RFC6353  2011  Transport Layer Security (TLS) Transport Model for the Simple Network  | removed: DTLS | added: SNMP | unchanged: MIB, transport mapping
+RFC6353  2011  Transport Layer Security (TLS) Transport Model for the Simple Network  | removed: DTLS | added: SNMP, security | unchanged: MIB, transport mapping
 RFC6354  2011  Forward-Shifted RTP Redundancy Payload Support | removed: RTP | added: RTP payload format, FEC | unchanged: -
 RFC6356  2011  Coupled Congestion Control for Multipath Transport Protocols | removed: congestion control | added: - | unchanged: MPTCP
 RFC6357  2011  Design Considerations for Session Initiation Protocol (SIP) Overload C | removed: internet architecture | added: congestion control | unchanged: SIP
@@ -3655,7 +3647,7 @@ RFC6397  2011  Multi-Threaded Routing Toolkit (MRT) Border Gateway Protocol (BGP
 RFC6398  2011  IP Router Alert Considerations and Usage | removed: - | added: operational security | unchanged: router alert
 RFC6402  2011  Certificate Management over CMS (CMC) Updates | removed: CMS | added: PKI, ASN.1 | unchanged: X.509
 RFC6403  2011  Suite B Profile of Certificate Management over CMS | removed: - | added: PKI, ECDSA, HMAC, SHA | unchanged: X.509, CMS
-RFC6404  2011  Session PEERing for Multimedia INTerconnect (SPEERMINT) Security Threa | removed: RTCP, security | added: SIP | unchanged: SPEERMINT
+RFC6404  2011  Session PEERing for Multimedia INTerconnect (SPEERMINT) Security Threa | removed: RTCP | added: SIP | unchanged: SPEERMINT, security
 RFC6408  2011  Diameter Straightforward-Naming Authority Pointer (S-NAPTR) Usage | removed: naming | added: service discovery | unchanged: Diameter
 RFC6409  2011  Message Submission for Mail | removed: ASCII, UTF-8, Unicode | added: - | unchanged: SMTP
 RFC6411  2011  Applicability of Keying Methods for RSVP Security | removed: security | added: IPsec, RSVP-TE, key management | unchanged: RSVP, GDOI
@@ -3739,7 +3731,6 @@ RFC6520  2012  Transport Layer Security (TLS) and Datagram Transport Layer Secur
 RFC6521  2012  Home Agent-Assisted Route Optimization between Mobile IPv4 Networks | removed: IPv4 | added: NEMO | unchanged: Mobile IPv4
 RFC6522  2012  The Multipart/Report Media Type for the Reporting of Mail System Admin | removed: - | added: MIME, email | unchanged: media types
 RFC6525  2012  Stream Control Transmission Protocol (SCTP) Stream Reconfiguration | removed: - | added: sockets API | unchanged: SCTP
-RFC6528  2012  Defending against Sequence Number Attacks | removed: security | added: - | unchanged: TCP
 RFC6529  2012  Host/Host Protocol for the ARPA Network | removed: ARPANET | added: NCP | unchanged: -
 RFC6530  2012  Overview and Framework for Internationalized Email | removed: - | added: message format | unchanged: EAI, SMTP
 RFC6532  2012  Internationalized Email Headers | removed: - | added: media types, MIME | unchanged: EAI, message format
@@ -3775,6 +3766,7 @@ RFC6576  2012  IP Performance Metrics (IPPM) Standard Advancement Testing | remo
 RFC6577  2012  Authentication-Results Registration Update for Sender Policy Framework | removed: - | added: email authentication | unchanged: SPF
 RFC6580  2012  IANA Registries for the Remote Direct Data Placement (RDDP) Protocols | removed: iSCSI | added: - | unchanged: RDMA, IANA
 RFC6581  2012  Enhanced Remote Direct Memory Access (RDMA) Connection Establishment | removed: iSCSI | added: - | unchanged: RDMA
+RFC6583  2012  Operational Neighbor Discovery Problems | removed: - | added: security | unchanged: neighbor discovery
 RFC6584  2012  Simple Authentication Schemes for the Asynchronous Layered Coding (ALC | removed: TESLA, FLUTE, authentication | added: multicast security, ECDSA, RSA, HMAC | unchanged: ALC, NORM
 RFC6585  2012  Additional HTTP Status Codes | removed: - | added: captive portal | unchanged: HTTP
 RFC6586  2012  Experiences from an IPv6-Only Network | removed: - | added: IPv6 transition, DNS64 | unchanged: NAT64
@@ -3797,11 +3789,11 @@ RFC6613  2012  RADIUS over TCP | removed: TCP | added: - | unchanged: RADIUS, tr
 RFC6614  2012  Transport Layer Security (TLS) Encryption for RADIUS | removed: - | added: transport mapping | unchanged: RADIUS, TLS
 RFC6616  2012  A Simple Authentication and Security Layer (SASL) and Generic Security | removed: - | added: federated authentication | unchanged: SASL, GSS-API
 RFC6617  2012  Secure Pre-Shared Key (PSK) Authentication for the Internet Key Exchan | removed: authentication | added: Dragonfly | unchanged: IKE
-RFC6618  2012  Mobile IPv6 Security Framework Using Transport Layer Security for Comm | removed: IPv6, TLS | added: - | unchanged: Mobile IPv6
+RFC6618  2012  Mobile IPv6 Security Framework Using Transport Layer Security for Comm | removed: IPv6, TLS | added: security | unchanged: Mobile IPv6
 RFC6619  2012  Scalable Operation of Address Translators with Per-Interface Bindings | removed: IPv6, IPv4 | added: CGN | unchanged: NAT
 RFC6620  2012  FCFS SAVI: First-Come, First-Served Source Address Validation Improvem | removed: IPv6 | added: neighbor discovery | unchanged: SAVI
 RFC6621  2012  Simplified Multicast Forwarding | removed: - | added: NHDP | unchanged: MANET, multicast
-RFC6622  2012  Integrity Check Value and Timestamp TLV Definitions for Mobile Ad Hoc  | removed: NHDP | added: MANET | unchanged: -
+RFC6622  2012  Integrity Check Value and Timestamp TLV Definitions for Mobile Ad Hoc  | removed: NHDP | added: MANET, security | unchanged: -
 RFC6623  2012  IANA Registry for MEDIACTRL Interactive Voice Response Control Package | removed: conferencing | added: real-time communications | unchanged: IANA
 RFC6624  2012  Layer 2 Virtual Private Networks Using BGP for Auto-Discovery and Sign | removed: pseudowire | added: - | unchanged: L2VPN, BGP
 RFC6625  2012  Wildcards in Multicast VPN Auto-Discovery Routes | removed: L3VPN | added: - | unchanged: MVPN
@@ -3848,7 +3840,6 @@ RFC6695  2012  Methods to Convey Forward Error Correction (FEC) Framework Config
 RFC6698  2012  The DNS-Based Authentication of Named Entities (DANE) Transport Layer  | removed: DNSSEC, TLS, PKI, authentication | added: - | unchanged: DANE
 RFC6702  2012  Promoting Compliance with Intellectual Property Rights (IPR) Disclosur | removed: - | added: IETF process | unchanged: IPR
 RFC6703  2012  Reporting IP Network Performance Metrics: Different Points of View | removed: TCP | added: - | unchanged: performance measurement
-RFC6704  2012  Forcerenew Nonce Authentication | removed: authentication | added: - | unchanged: DHCP
 RFC6705  2012  Localized Routing for Proxy Mobile IPv6 | removed: Mobile IPv6, IPv6, routing | added: - | unchanged: PMIPv6
 RFC6706  2012  Asymmetric Extended Route Optimization (AERO) | removed: IPv6 | added: routing architecture, neighbor discovery | unchanged: -
 RFC6710  2012  Simple Mail Transfer Protocol Extension for Message Transfer Prioritie | removed: internet architecture | added: - | unchanged: SMTP
@@ -3858,7 +3849,6 @@ RFC6713  2012  The 'application/zlib' and 'application/gzip' Media Types | remov
 RFC6714  2012  Connection Establishment for Media Anchoring (CEMA) for the Message Se | removed: SIMPLE, firewall | added: - | unchanged: MSRP
 RFC6715  2012  vCard Format Extensions: Representing vCard Extensions Defined by the  | removed: CardDAV | added: vCard | unchanged: -
 RFC6716  2012  Definition of the Opus Audio Codec | removed: compression | added: - | unchanged: Opus
-RFC6720  2012  The Generalized TTL Security Mechanism (GTSM) for the Label Distributi | removed: security | added: - | unchanged: LDP
 RFC6722  2012  Publishing the "Tao of the IETF" as a Web Page | removed: web | added: RFC series | unchanged: IETF process
 RFC6723  2012  Update of the Pseudowire Control-Word Negotiation Mechanism | removed: - | added: LDP | unchanged: pseudowire
 RFC6724  2012  Default Address Selection for Internet Protocol Version 6 (IPv6) | removed: - | added: addressing | unchanged: IPv6
@@ -3991,6 +3981,7 @@ RFC6941  2013  MPLS Transport Profile (MPLS-TP) Security Framework | removed: se
 RFC6942  2013  Diameter Support for the EAP Re-authentication Protocol (ERP) | removed: - | added: EAP | unchanged: Diameter, HOKEY
 RFC6943  2013  Issues in Identifier Comparison for Security Purposes | removed: IRI | added: URI, internationalization | unchanged: security, hostnames
 RFC6945  2013  Definitions of Managed Objects for the Resource Public Key Infrastruct | removed: PKI | added: - | unchanged: MIB, RPKI
+RFC6946  2013  Processing of IPv6 "Atomic" Fragments | removed: - | added: security | unchanged: IPv6
 RFC6947  2013  The Session Description Protocol (SDP) Alternate Connectivity (ALTC) A | removed: - | added: IPv6 transition | unchanged: SDP
 RFC6948  2013  Some Measurements on World IPv6 Day from an End-User Perspective | removed: - | added: performance measurement | unchanged: IPv6
 RFC6949  2013  RFC Series Format Requirements and Future Development | removed: - | added: character sets | unchanged: RFC series
@@ -4009,7 +4000,7 @@ RFC6971  2013  Depth-First Forwarding (DFF) in Unreliable Networks | removed: - 
 RFC6972  2013  Problem Statement and Requirements of the Peer-to-Peer Streaming Proto | removed: P2P | added: - | unchanged: PPSP
 RFC6975  2013  Signaling Cryptographic Algorithm Understanding in DNS Security Extens | removed: cryptography | added: - | unchanged: EDNS, DNSSEC
 RFC6976  2013  Framework for Loop-Free Convergence Using the Ordered Forwarding Infor | removed: routing | added: IP fast reroute, routing architecture | unchanged: -
-RFC6978  2013  A TCP Authentication Option Extension for NAT Traversal | removed: NAT traversal, authentication | added: NAT | unchanged: TCP
+RFC6978  2013  A TCP Authentication Option Extension for NAT Traversal | removed: NAT traversal | added: NAT | unchanged: TCP, authentication
 RFC6979  2013  Deterministic Usage of the Digital Signature Algorithm (DSA) and Ellip | removed: - | added: randomness | unchanged: ECDSA
 RFC6980  2013  Security Implications of IPv6 Fragmentation with IPv6 Neighbor Discove | removed: security, network management | added: SEND | unchanged: neighbor discovery
 RFC6981  2013  A Framework for IP and MPLS Fast Reroute Using Not-Via Addresses | removed: MPLS | added: - | unchanged: IP fast reroute
@@ -4120,7 +4111,6 @@ RFC7161  2014  Proxy Mobile IPv6 (PMIPv6) Multicast Handover Optimization by the
 RFC7163  2014  URN for Country-Specific Emergency Services | removed: SIP | added: IANA | unchanged: emergency services, URN
 RFC7164  2014  RTP and Leap Seconds | removed: NTP | added: RTCP, time synchronization | unchanged: RTP
 RFC7165  2014  Use Cases and Requirements for JSON Object Signing and Encryption (JOS | removed: XMPP, S/MIME, JWT, MIME, ALTO, JSON | added: OAuth | unchanged: JOSE
-RFC7166  2014  Supporting Authentication Trailer for OSPFv3 | removed: authentication | added: - | unchanged: OSPFv3
 RFC7167  2014  A Framework for Point-to-Multipoint MPLS in Transport Networks | removed: - | added: pseudowire | unchanged: MPLS-TP
 RFC7172  2014  Transparent Interconnection of Lots of Links (TRILL): Fine-Grained Lab | removed: Ethernet | added: - | unchanged: TRILL
 RFC7174  2014  Transparent Interconnection of Lots of Links (TRILL) Operations, Admin | removed: BFD | added: OAM | unchanged: TRILL
@@ -4128,7 +4118,7 @@ RFC7176  2014  Transparent Interconnection of Lots of Links (TRILL) Use of IS-IS
 RFC7177  2014  Transparent Interconnection of Lots of Links (TRILL): Adjacency | removed: BFD, P2P | added: - | unchanged: TRILL
 RFC7180  2014  Transparent Interconnection of Lots of Links (TRILL): Clarifications,  | removed: IS-IS, multicast | added: - | unchanged: TRILL
 RFC7181  2014  The Optimized Link State Routing Protocol Version 2 | removed: NHDP | added: OLSR | unchanged: -
-RFC7182  2014  Integrity Check Value and Timestamp TLV Definitions for Mobile Ad Hoc  | removed: NHDP | added: MANET | unchanged: -
+RFC7182  2014  Integrity Check Value and Timestamp TLV Definitions for Mobile Ad Hoc  | removed: NHDP | added: MANET, security | unchanged: -
 RFC7183  2014  Integrity Protection for the Neighborhood Discovery Protocol (NHDP) an | removed: - | added: OLSR, HMAC, SHA | unchanged: NHDP
 RFC7184  2014  Definition of Managed Objects for the Optimized Link State Routing Pro | removed: MANET | added: OLSR | unchanged: MIB
 RFC7185  2014  Link Metrics for the Mobile Ad Hoc Network (MANET) Routing Protocol OL | removed: NHDP | added: MANET | unchanged: OLSR
@@ -4140,7 +4130,7 @@ RFC7192  2014  Algorithms for Cryptographic Message Syntax (CMS) Key Package Rec
 RFC7194  2014  Default Port for Internet Relay Chat (IRC) via TLS/SSL | removed: TLS | added: - | unchanged: IRC
 RFC7197  2014  Duplication Delay Attribute in the Session Description Protocol | removed: IETF process | added: - | unchanged: SDP
 RFC7198  2014  Duplicating RTP Streams | removed: - | added: RTCP | unchanged: RTP
-RFC7199  2014  Location Configuration Extensions for Policy Management | removed: privacy | added: HELD | unchanged: geolocation
+RFC7199  2014  Location Configuration Extensions for Policy Management | removed: privacy | added: HELD, security | unchanged: geolocation
 RFC7201  2014  Options for Securing RTP Sessions | removed: key management | added: RTP | unchanged: SRTP
 RFC7202  2014  Securing the RTP Framework: Why RTP Does Not Mandate a Single Media Se | removed: - | added: RTP | unchanged: SRTP
 RFC7204  2014  Requirements for Labeled NFS | removed: - | added: authorization, security labels | unchanged: NFS
@@ -4164,7 +4154,7 @@ RFC7231  2014  Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content | r
 RFC7232  2014  Hypertext Transfer Protocol (HTTP/1.1): Conditional Requests | removed: - | added: HTTP caching | unchanged: HTTP
 RFC7233  2014  Hypertext Transfer Protocol (HTTP/1.1): Range Requests | removed: - | added: media types | unchanged: HTTP
 RFC7234  2014  Hypertext Transfer Protocol (HTTP/1.1): Caching | removed: HTTP | added: HTTP caching | unchanged: -
-RFC7235  2014  Hypertext Transfer Protocol (HTTP/1.1): Authentication | removed: HTTP, authentication | added: HTTP authentication | unchanged: -
+RFC7235  2014  Hypertext Transfer Protocol (HTTP/1.1): Authentication | removed: HTTP | added: HTTP authentication | unchanged: authentication
 RFC7236  2014  Initial Hypertext Transfer Protocol (HTTP) Authentication Scheme Regis | removed: HTTP, authentication | added: HTTP authentication | unchanged: -
 RFC7237  2014  Initial Hypertext Transfer Protocol (HTTP) Method Registrations | removed: - | added: WebDAV | unchanged: HTTP
 RFC7239  2014  Forwarded HTTP Extension | removed: - | added: privacy | unchanged: HTTP
@@ -4260,13 +4250,12 @@ RFC7372  2014  Email Authentication Status Codes | removed: email, authenticatio
 RFC7373  2014  Textual Representation of IP Flow Information Export (IPFIX) Abstract  | removed: Unicode | added: - | unchanged: IPFIX
 RFC7374  2014  Service Discovery Usage for REsource LOcation And Discovery (RELOAD) | removed: P2P | added: - | unchanged: P2PSIP, service discovery
 RFC7375  2014  Secure Telephone Identity Threat Model | removed: WebRTC | added: - | unchanged: STIR
-RFC7376  2014  Problems with Session Traversal Utilities for NAT (STUN) Long-Term Aut | removed: authentication | added: - | unchanged: TURN, STUN
-RFC7378  2014  Trustworthy Location | removed: - | added: geolocation | unchanged: emergency services
+RFC7378  2014  Trustworthy Location | removed: - | added: geolocation, security | unchanged: emergency services
 RFC7380  2014  RTP Control Protocol (RTCP) Extended Report (XR) Block for MPEG2 Trans | removed: performance measurement | added: - | unchanged: RTCP
 RFC7381  2014  Enterprise IPv6 Deployment Guidelines | removed: - | added: IPv6, addressing | unchanged: IPv6 transition
 RFC7382  2015  Template for a Certification Practice Statement (CPS) for the Resource | removed: PKI | added: - | unchanged: RPKI
 RFC7383  2014  Internet Key Exchange Protocol Version 2 (IKEv2) Message Fragmentation | removed: NAT, firewall | added: - | unchanged: IKE
-RFC7384  2014  Security Requirements of Time Protocols in Packet Switched Networks | removed: security | added: time synchronization | unchanged: NTP, PTP
+RFC7384  2014  Security Requirements of Time Protocols in Packet Switched Networks | removed: - | added: time synchronization | unchanged: NTP, PTP, security
 RFC7385  2014  IANA Registry for P-Multicast Service Interface (PMSI) Tunnel Type Cod | removed: L3VPN, multicast, tunneling | added: MVPN | unchanged: IANA
 RFC7386  2014  JSON Merge Patch | removed: HTTP | added: media types | unchanged: JSON
 RFC7387  2014  A Framework for Ethernet Tree (E-Tree) Service over a Multiprotocol La | removed: MPLS, Ethernet | added: - | unchanged: L2VPN
@@ -4276,7 +4265,6 @@ RFC7391  2014  Forwarding and Control Element Separation (ForCES) Protocol Exten
 RFC7393  2014  Using the Port Control Protocol (PCP) to Update Dynamic DNS | removed: DNS | added: DNS update | unchanged: PCP, DS-Lite, CGN
 RFC7394  2014  Definition of Time to Live TLV for LSP-Ping Mechanisms | removed: - | added: pseudowire, OAM | unchanged: MPLS
 RFC7396  2014  JSON Merge Patch | removed: HTTP | added: media types | unchanged: JSON
-RFC7397  2014  Report from the Smart Object Security Workshop | removed: security | added: - | unchanged: IoT, workshop reports
 RFC7398  2015  A Reference Path and Measurement Points for Large-Scale Measurement of | removed: performance measurement | added: LMAP | unchanged: -
 RFC7400  2014  6LoWPAN-GHC: Generic Header Compression for IPv6 over Low-Power Wirele | removed: IPv6, Ethernet | added: neighbor discovery | unchanged: 6LoWPAN, header compression
 RFC7401  2015  Host Identity Protocol Version 2 (HIPv2) | removed: cryptography | added: - | unchanged: HIP
@@ -4295,7 +4283,6 @@ RFC7425  2014  Adobe's RTMFP Profile for Flash Communication | removed: P2P, cry
 RFC7427  2015  Signature Authentication in the Internet Key Exchange Version 2 (IKEv2 | removed: X.509, authentication, RSA | added: - | unchanged: IKE, ECDSA
 RFC7428  2015  Transmission of IPv6 Packets over ITU-T G.9959 Networks | removed: IPv6 | added: - | unchanged: 6LoWPAN
 RFC7429  2015  Distributed Mobility Management: Current Practices and Gap Analysis | removed: - | added: Mobile IPv6, PMIPv6, NEMO | unchanged: IP mobility
-RFC7430  2015  Analysis of Residual Threats and Possible Fixes for Multipath TCP (MPT | removed: security | added: - | unchanged: MPTCP
 RFC7431  2015  Multicast-Only Fast Reroute | removed: - | added: PIM, LDP | unchanged: multicast, IP fast reroute
 RFC7432  2015  BGP MPLS-Based Ethernet VPN | removed: L2VPN, MPLS, Ethernet | added: - | unchanged: EVPN, BGP
 RFC7434  2015  Interworking ISDN Call Control User Information with SIP | removed: ISDN | added: PSTN interop | unchanged: SIP
@@ -4328,6 +4315,7 @@ RFC7481  2015  Security Services for the Registration Data Access Protocol (RDAP
 RFC7482  2015  Registration Data Access Protocol (RDAP) Query Format | removed: WHOIS | added: - | unchanged: RDAP
 RFC7483  2015  JSON Responses for the Registration Data Access Protocol (RDAP) | removed: WHOIS, JSON | added: - | unchanged: RDAP
 RFC7484  2015  Finding the Authoritative Registration Data (RDAP) Service | removed: WHOIS, IDN, IPv6, IPv4, JSON | added: - | unchanged: RDAP
+RFC7486  2015  HTTP Origin-Bound Authentication (HOBA) | removed: - | added: authentication | unchanged: HOBA
 RFC7487  2015  Configuration of Proactive Operations, Administration, and Maintenance | removed: RSVP | added: BFD, performance measurement | unchanged: MPLS-TP, GMPLS, RSVP-TE, OAM
 RFC7489  2015  Domain-based Message Authentication, Reporting, and Conformance (DMARC | removed: SPF, DKIM | added: ARF | unchanged: DMARC
 RFC7491  2015  A PCE-Based Architecture for Application-Based Network Operations | removed: - | added: traffic engineering, ALTO, I2RS | unchanged: PCE
@@ -4411,7 +4399,9 @@ RFC7609  2015  IBM's Shared Memory Communications over RDMA (SMC-R) Protocol | r
 RFC7611  2015  BGP ACCEPT_OWN Community Attribute | removed: BGP | added: BGP communities, route reflection | unchanged: L3VPN
 RFC7612  2015  Lightweight Directory Access Protocol (LDAP): Schema for Printer Servi | removed: - | added: IPP | unchanged: LDAP
 RFC7613  2015  Preparation, Enforcement, and Comparison of Internationalized Strings  | removed: Unicode | added: SASL | unchanged: PRECIS
-RFC7615  2015  HTTP Authentication-Info and Proxy-Authentication-Info Response Header | removed: HTTP, authentication | added: HTTP authentication | unchanged: -
+RFC7615  2015  HTTP Authentication-Info and Proxy-Authentication-Info Response Header | removed: HTTP | added: HTTP authentication | unchanged: authentication
+RFC7616  2015  HTTP Digest Access Authentication | removed: - | added: authentication | unchanged: HTTP authentication
+RFC7617  2015  The 'Basic' HTTP Authentication Scheme | removed: - | added: authentication | unchanged: HTTP authentication
 RFC7618  2015  Dynamic Allocation of Shared IPv4 Addresses | removed: IPv4 | added: addressing | unchanged: DHCP
 RFC7619  2015  The NULL Authentication Method in the Internet Key Exchange Protocol V | removed: authentication, network management | added: IPsec | unchanged: IKE
 RFC7620  2015  Scenarios with Host Identification Complications | removed: IPv4 | added: NAT, CGN | unchanged: -
@@ -4436,7 +4426,6 @@ RFC7645  2015  The Keying and Authentication for Routing Protocol (KARP) IS-IS S
 RFC7648  2015  Port Control Protocol (PCP) Proxy Function | removed: NAT64, DS-Lite, CGN, firewall | added: - | unchanged: PCP
 RFC7649  2015  The Jabber Scribe Role at IETF Meetings | removed: XMPP | added: - | unchanged: IETF process
 RFC7650  2015  A Constrained Application Protocol (CoAP) Usage for REsource LOcation  | removed: - | added: P2PSIP | unchanged: CoAP
-RFC7652  2015  Port Control Protocol (PCP) Authentication Mechanism | removed: authentication | added: - | unchanged: PCP
 RFC7653  2015  DHCPv6 Active Leasequery | removed: IPv6 | added: - | unchanged: DHCPv6
 RFC7655  2015  RTP Payload Format for G.711.0 | removed: RTP payload format, compression | added: - | unchanged: G.711
 RFC7656  2015  A Taxonomy of Semantics and Mechanisms for Real-Time Transport Protoco | removed: terminology | added: - | unchanged: RTP
@@ -4490,11 +4479,11 @@ RFC7732  2016  Forwarder Policy for Multicast with Admin-Local Scope in the Mult
 RFC7733  2016  Applicability Statement: The Use of the Routing Protocol for Low-Power | removed: MANET | added: multicast | unchanged: RPL
 RFC7734  2016  Support for Shortest Path Bridging MAC Mode over Ethernet VPN (EVPN) | removed: Ethernet | added: - | unchanged: EVPN
 RFC7737  2016  Label Switched Path (LSP) Ping and Traceroute Reply Mode Simplificatio | removed: traceroute | added: - | unchanged: MPLS, OAM
-RFC7739  2016  Security Implications of Predictable Fragment Identification Values | removed: DDoS | added: - | unchanged: IPv6
+RFC7739  2016  Security Implications of Predictable Fragment Identification Values | removed: DDoS | added: security | unchanged: IPv6
 RFC7740  2016  Simulating Partial Mesh of Multipoint-to-Multipoint (MP2MP) Provider T | removed: tunneling | added: - | unchanged: MVPN
 RFC7742  2016  WebRTC Video Processing and Codec Requirements | removed: codecs | added: VP8, H.264 | unchanged: WebRTC
 RFC7743  2016  Relayed Echo Reply Mechanism for Label Switched Path (LSP) Ping | removed: - | added: OAM | unchanged: MPLS
-RFC7744  2016  Use Cases for Authentication and Authorization in Constrained Environm | removed: authentication | added: IoT | unchanged: ACE
+RFC7744  2016  Use Cases for Authentication and Authorization in Constrained Environm | removed: authentication | added: IoT, security | unchanged: ACE
 RFC7745  2016  XML Schemas for Reverse DNS Management | removed: DNS | added: domain registration | unchanged: XML
 RFC7746  2016  Label Switched Path (LSP) Self-Ping | removed: - | added: RSVP-TE | unchanged: MPLS
 RFC7748  2016  Elliptic Curves for Security | removed: elliptic curve | added: Curve25519 | unchanged: -
@@ -4539,7 +4528,7 @@ RFC7797  2016  JSON Web Signature (JWS) Unencoded Payload Option | removed: JSON
 RFC7798  2016  RTP Payload Format for High Efficiency Video Coding (HEVC) | removed: RTP payload format | added: - | unchanged: HEVC
 RFC7800  2016  Proof-of-Possession Key Semantics for JSON Web Tokens (JWTs) | removed: JSON | added: - | unchanged: JWT
 RFC7803  2016  Changing the Registration Policy for the NETCONF Capability URNs Regis | removed: URN | added: IANA | unchanged: NETCONF
-RFC7804  2016  Salted Challenge Response HTTP Authentication Mechanism | removed: GSS-API, SASL | added: - | unchanged: HTTP authentication
+RFC7804  2016  Salted Challenge Response HTTP Authentication Mechanism | removed: GSS-API, SASL | added: authentication | unchanged: HTTP authentication
 RFC7806  2016  On Queuing, Marking, and Dropping | removed: - | added: QoS | unchanged: AQM
 RFC7807  2016  Problem Details for HTTP APIs | removed: HTTP, XML, JSON | added: HTTP APIs | unchanged: -
 RFC7808  2016  Time Zone Data Distribution Service | removed: - | added: iCalendar | unchanged: time zones
@@ -4577,7 +4566,7 @@ RFC7851  2016  Peer-to-Peer (P2P) Overlay Diagnostics | removed: P2P | added: OA
 RFC7852  2016  Additional Data Related to an Emergency Call | removed: - | added: SIP, vCard, geolocation | unchanged: emergency services
 RFC7855  2016  Source Packet Routing in Networking (SPRING) Problem Statement and Req | removed: - | added: traffic engineering, IP fast reroute | unchanged: segment routing
 RFC7857  2016  Updates to Network Address Translation (NAT) Behavioral Requirements | removed: NAT64, DS-Lite, CGN, NAT traversal, IPv4 | added: NAT | unchanged: -
-RFC7858  2016  Specification for DNS over Transport Layer Security (TLS) | removed: DNS privacy, TLS | added: DoT | unchanged: -
+RFC7858  2016  Specification for DNS over Transport Layer Security (TLS) | removed: DNS privacy, TLS | added: DoT, privacy | unchanged: -
 RFC7859  2016  Identity-Based Signatures for Mobile Ad Hoc Network (MANET) Routing Pr | removed: - | added: routing security | unchanged: MANET, elliptic curve
 RFC7860  2016  HMAC-SHA-2 Authentication Protocols in User-Based Security Model (USM) | removed: authentication | added: MIB | unchanged: SNMP, HMAC, SHA
 RFC7861  2016  Remote Procedure Call (RPC) Security Version 3 | removed: privacy, cryptography | added: - | unchanged: GSS-API, ONC RPC, NFS
@@ -4587,7 +4576,7 @@ RFC7866  2016  Session Recording Protocol | removed: - | added: RTP, SDP | uncha
 RFC7870  2016  Dual-Stack Lite (DS-Lite) Management Information Base (MIB) for Addres | removed: softwire | added: - | unchanged: DS-Lite, MIB
 RFC7871  2016  Client Subnet in DNS Queries | removed: addressing, privacy, geolocation | added: - | unchanged: EDNS
 RFC7872  2016  Observations on the Dropping of Packets with IPv6 Extension Headers in | removed: - | added: performance measurement | unchanged: IPv6
-RFC7873  2016  Domain Name System (DNS) Cookies | removed: cookies, DDoS | added: EDNS | unchanged: DNS
+RFC7873  2016  Domain Name System (DNS) Cookies | removed: cookies, DDoS | added: EDNS, security | unchanged: DNS
 RFC7874  2016  WebRTC Audio Codec and Processing Requirements | removed: codecs | added: Opus, G.711 | unchanged: WebRTC
 RFC7876  2016  UDP Return Path for Packet Loss and Delay Measurement for MPLS Network | removed: UDP | added: - | unchanged: performance measurement, MPLS
 RFC7879  2016  DTLS-SRTP Handling in SIP Back-to-Back User Agents | removed: DTLS | added: - | unchanged: SIP, SRTP
@@ -4696,8 +4685,10 @@ RFC8046  2017  Host Mobility with the Host Identity Protocol | removed: - | adde
 RFC8047  2017  Host Multihoming with the Host Identity Protocol | removed: - | added: multihoming | unchanged: HIP
 RFC8048  2016  Interworking between the Session Initiation Protocol (SIP) and the Ext | removed: SIP | added: SIMPLE, PIDF | unchanged: XMPP
 RFC8052  2017  Group Domain of Interpretation (GDOI) Protocol Support for IEC 62351 S | removed: security | added: - | unchanged: GDOI
+RFC8053  2017  HTTP Authentication Extensions for Interactive Clients | removed: - | added: authentication | unchanged: HTTP authentication
 RFC8054  2017  Network News Transfer Protocol (NNTP) Extension for Compression | removed: - | added: TLS | unchanged: NNTP, DEFLATE
 RFC8058  2017  Signaling One-Click Functionality for List Email Headers | removed: message format | added: - | unchanged: mailing lists
+RFC8061  2017  Locator/ID Separation Protocol (LISP) Data-Plane Confidentiality | removed: - | added: security | unchanged: LISP
 RFC8063  2017  Key Relay Mapping for the Extensible Provisioning Protocol | removed: RDAP | added: DNSSEC | unchanged: EPP
 RFC8064  2017  Recommendation on Stable IPv6 Interface Identifiers | removed: IPv6 | added: SLAAC, privacy, addressing | unchanged: -
 RFC8066  2017  IPv6 over Low-Power Wireless Personal Area Network (6LoWPAN) ESC Dispa | removed: IPv6 | added: - | unchanged: 6LoWPAN
@@ -4707,7 +4698,7 @@ RFC8072  2017  YANG Patch Media Type | removed: NETCONF, media types | added: RE
 RFC8073  2017  Coordinating Attack Response at Internet Scale (CARIS) Workshop Report | removed: security | added: incident response | unchanged: workshop reports
 RFC8074  2017  Source Address Validation Improvement (SAVI) for Mixed Address Assignm | removed: DHCP | added: - | unchanged: SAVI
 RFC8075  2017  Guidelines for Mapping Implementations: HTTP to the Constrained Applic | removed: - | added: URI, media types | unchanged: CoAP, HTTP
-RFC8076  2017  A Usage for Shared Resources in RELOAD (ShaRe) | removed: conferencing, P2P | added: - | unchanged: P2PSIP
+RFC8076  2017  A Usage for Shared Resources in RELOAD (ShaRe) | removed: conferencing, P2P | added: authorization | unchanged: P2PSIP
 RFC8082  2017  Using Codec Control Messages in the RTP Audio-Visual Profile with Feed | removed: RTP, codecs | added: RTCP | unchanged: -
 RFC8083  2017  Multimedia Congestion Control: Circuit Breakers for Unicast RTP Sessio | removed: RTP, congestion control | added: RTP congestion control, RTCP | unchanged: -
 RFC8084  2017  Network Transport Circuit Breakers | removed: UDP, tunneling | added: - | unchanged: congestion control
@@ -4733,7 +4724,7 @@ RFC8110  2017  Opportunistic Wireless Encryption | removed: cryptography | added
 RFC8113  2017  Locator/ID Separation Protocol (LISP): Shared Extension Message & IANA | removed: IANA | added: - | unchanged: LISP
 RFC8114  2017  Delivery of IPv4 Multicast Services to IPv4 Clients over an IPv6 Multi | removed: softwire, NAT64, MAP, PIM, SSM, CGN, IPv4 | added: multicast, IPv6 transition, PIM-SM | unchanged: DS-Lite, IGMP, MLD
 RFC8115  2017  DHCPv6 Option for IPv4-Embedded Multicast and Unicast IPv6 Prefixes | removed: softwire, NAT64, MAP, PIM, SSM, CGN, IPv4 | added: IPv6 transition, multicast | unchanged: DHCPv6
-RFC8116  2017  Security Threats to the Optimized Link State Routing Protocol Version  | removed: MANET, security | added: OLSR | unchanged: -
+RFC8116  2017  Security Threats to the Optimized Link State Routing Protocol Version  | removed: MANET | added: OLSR | unchanged: security
 RFC8117  2017  Current Hostname Practice Considered Harmful | removed: internet architecture | added: privacy, mDNS, DNS-SD, DHCP | unchanged: hostnames
 RFC8119  2017  SIP "cause" URI Parameter for Service Number Translation | removed: URI | added: - | unchanged: SIP
 RFC8120  2017  Mutual Authentication Protocol for HTTP | removed: - | added: PAKE | unchanged: HTTP authentication
@@ -4816,7 +4807,6 @@ RFC8232  2017  Optimizations of Label Switched Path State Synchronization Proced
 RFC8233  2017  Extensions to the Path Computation Element Communication Protocol (PCE | removed: MPLS | added: traffic engineering | unchanged: PCE
 RFC8235  2017  Schnorr Non-interactive Zero-Knowledge Proof | removed: Ident | added: cryptography | unchanged: -
 RFC8238  2017  Data Center Benchmarking Terminology | removed: terminology | added: - | unchanged: benchmarking
-RFC8241  2017  Interface to the Routing System (I2RS) Security-Related Requirements | removed: security | added: - | unchanged: I2RS
 RFC8242  2017  Interface to the Routing System (I2RS) Ephemeral State Requirements | removed: - | added: YANG, NETCONF, RESTCONF | unchanged: I2RS
 RFC8246  2017  HTTP Immutable Responses | removed: HTTP | added: HTTP caching | unchanged: -
 RFC8247  2017  Algorithm Implementation Requirements and Usage Guidance for the Inter | removed: - | added: cryptography | unchanged: IKE
@@ -4847,7 +4837,7 @@ RFC8286  2017  RTP/RTCP Extension for RTP Splicing Notification | removed: - | a
 RFC8287  2017  Label Switched Path (LSP) Ping/Traceroute for Segment Routing (SR) IGP | removed: segment routing, traceroute | added: SR-MPLS | unchanged: OAM, MPLS
 RFC8290  2018  The Flow Queue CoDel Packet Scheduler and Active Queue Management Algo | removed: - | added: AQM | unchanged: CoDel
 RFC8291  2017  Message Encryption for Web Push | removed: HTTP, cryptography | added: elliptic curve | unchanged: web push
-RFC8292  2017  Voluntary Application Server Identification (VAPID) for Web Push | removed: - | added: HTTP authentication | unchanged: web push
+RFC8292  2017  Voluntary Application Server Identification (VAPID) for Web Push | removed: - | added: HTTP authentication, authentication | unchanged: web push
 RFC8293  2018  A Framework for Multicast in Network Virtualization over Layer 3 | removed: VXLAN, Geneve, NVGRE | added: overlay networks | unchanged: multicast
 RFC8294  2017  Common YANG Data Types for the Routing Area | removed: routing | added: MPLS, L3VPN | unchanged: YANG
 RFC8295  2018  EST (Enrollment over Secure Transport) Extensions | removed: - | added: firmware update, key management | unchanged: EST
@@ -4866,6 +4856,7 @@ RFC8311  2018  Relaxing Restrictions on Explicit Congestion Notification (ECN) E
 RFC8312  2018  CUBIC for Fast Long-Distance Networks | removed: - | added: TCP | unchanged: CUBIC
 RFC8313  2018  Use of Multicast across Inter-domain Peering Points | removed: PIM, anycast, GRE, BGP | added: multicast | unchanged: AMT, SSM
 RFC8314  2018  Cleartext Considered Obsolete: Use of Transport Layer Security (TLS) f | removed: DANE, instant messaging | added: email | unchanged: TLS, IMAP, POP3, SMTP
+RFC8315  2018  Cancel-Locks in Netnews Articles | removed: - | added: authentication | unchanged: Netnews
 RFC8316  2018  Autonomic Networking Use Case for Distributed Detection of Service Lev | removed: P2P | added: performance measurement | unchanged: autonomic networking
 RFC8317  2018  Ethernet-Tree (E-Tree) Support in Ethernet VPN (EVPN) and Provider Bac | removed: Ethernet | added: BGP | unchanged: EVPN
 RFC8319  2018  Support for Adjustable Maximum Router Lifetimes per Link | removed: IPv6 | added: neighbor discovery | unchanged: -
@@ -4964,7 +4955,7 @@ RFC8460  2018  SMTP TLS Reporting | removed: - | added: media types | unchanged:
 RFC8461  2018  SMTP MTA Strict Transport Security (MTA-STS) | removed: HSTS | added: - | unchanged: SMTP, TLS
 RFC8462  2018  Report from the IAB Workshop on Managing Radio Networks in an Encrypte | removed: cryptography | added: cellular, privacy | unchanged: workshop reports
 RFC8465  2018  Using the Mobile Equipment Identity (MEID) URN as an Instance ID | removed: URN | added: SIP, cdma2000 | unchanged: -
-RFC8467  2018  Padding Policies for Extension Mechanisms for DNS (EDNS(0)) | removed: internet architecture | added: - | unchanged: EDNS, DNS privacy
+RFC8467  2018  Padding Policies for Extension Mechanisms for DNS (EDNS(0)) | removed: internet architecture | added: privacy | unchanged: EDNS, DNS privacy
 RFC8468  2018  IPv4, IPv6, and IPv4-IPv6 Coexistence: Updates for the IP Performance  | removed: IPv4 | added: IPv6 | unchanged: performance measurement, IPv6 transition
 RFC8469  2018  Recommendation to Use the Ethernet Control Word | removed: Ethernet | added: - | unchanged: pseudowire, ECMP
 RFC8471  2018  The Token Binding Protocol Version 1.0 | removed: cookies, TLS | added: - | unchanged: token binding
@@ -5018,7 +5009,7 @@ RFC8542  2019  A YANG Data Model for Fabric Topology in Data-Center Networks | r
 RFC8543  2019  Extensible Provisioning Protocol (EPP) Organization Mapping | removed: RDAP | added: - | unchanged: EPP
 RFC8544  2019  Organization Extension for the Extensible Provisioning Protocol (EPP) | removed: RDAP | added: - | unchanged: EPP
 RFC8546  2019  The Wire Image of a Network Protocol | removed: cryptography | added: internet architecture, privacy | unchanged: -
-RFC8547  2019  TCP-ENO: Encryption Negotiation Option | removed: tcpcrypt | added: TCP | unchanged: -
+RFC8547  2019  TCP-ENO: Encryption Negotiation Option | removed: tcpcrypt | added: TCP, security | unchanged: -
 RFC8550  2019  Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 4.0 Cert | removed: PKI, MIME | added: X.509 | unchanged: S/MIME
 RFC8551  2019  Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 4.0 Mess | removed: PKI, MIME | added: CMS | unchanged: S/MIME
 RFC8552  2019  Scoped Interpretation of DNS Resource Records through "Underscored" Na | removed: - | added: IANA | unchanged: DNS
@@ -5147,7 +5138,7 @@ RFC8743  2020  Multiple Access Management Services Multi-Access Management Servi
 RFC8744  2020  Issues and Requirements for Server Name Identification (SNI) Encryptio | removed: - | added: privacy | unchanged: TLS
 RFC8745  2020  Path Computation Element Communication Protocol (PCEP) Extensions for  | removed: MPLS | added: - | unchanged: PCE
 RFC8746  2020  Concise Binary Object Representation (CBOR) Tags for Typed Arrays | removed: JSON | added: - | unchanged: CBOR
-RFC8747  2020  Proof-of-Possession Key Semantics for CBOR Web Tokens (CWTs) | removed: CBOR | added: - | unchanged: ACE
+RFC8747  2020  Proof-of-Possession Key Semantics for CBOR Web Tokens (CWTs) | removed: CBOR | added: security | unchanged: ACE
 RFC8748  2020  Registry Fee Extension for the Extensible Provisioning Protocol (EPP) | removed: RDAP | added: - | unchanged: EPP
 RFC8750  2020  Implicit Initialization Vector (IV) for Counter-Based Ciphers in Encap | removed: ChaCha20 | added: - | unchanged: ESP, IKE
 RFC8752  2020  Report from the IAB Workshop on Exploring Synergy between Content Aggr | removed: - | added: web | unchanged: workshop reports
@@ -5190,7 +5181,7 @@ RFC8802  2020  The Quality for Service (Q4S) Protocol | removed: - | added: perf
 RFC8803  2020  0-RTT TCP Convert Protocol | removed: - | added: TCP | unchanged: MPTCP
 RFC8804  2020  Content Delivery Network Interconnection (CDNI) Request Routing Extens | removed: routing | added: - | unchanged: CDN
 RFC8805  2020  A Format for Self-Published IP Geolocation Feeds | removed: - | added: CSV | unchanged: geolocation
-RFC8807  2020  Login Security Extension for the Extensible Provisioning Protocol (EPP | removed: RDAP, security | added: - | unchanged: EPP
+RFC8807  2020  Login Security Extension for the Extensible Provisioning Protocol (EPP | removed: RDAP | added: - | unchanged: EPP, security
 RFC8809  2020  Registries for Web Authentication (WebAuthn) | removed: web | added: IANA | unchanged: WebAuthn
 RFC8810  2020  Revision to Capability Codes Registration Procedures | removed: - | added: IANA | unchanged: BGP
 RFC8812  2020  CBOR Object Signing and Encryption (COSE) and JSON Object Signing and  | removed: WebAuthn, JSON, CBOR, web | added: ECDSA, RSA | unchanged: COSE, JOSE
@@ -5259,7 +5250,6 @@ RFC8910  2020  Captive-Portal Identification in DHCP and Router Advertisements (
 RFC8911  2021  Registry for Performance Metrics | removed: - | added: IANA | unchanged: performance measurement
 RFC8912  2021  Initial Performance Metrics Registry Entries | removed: - | added: IANA | unchanged: performance measurement
 RFC8914  2020  Extended DNS Errors | removed: DNS | added: EDNS, DNSSEC | unchanged: -
-RFC8915  2020  Network Time Security for the Network Time Protocol | removed: security | added: - | unchanged: NTP
 RFC8916  2020  A YANG Data Model for the Multicast Source Discovery Protocol (MSDP) | removed: PIM | added: - | unchanged: MSDP, YANG
 RFC8917  2020  The LoST-Validation Straightforward-Naming Authority PoinTeR (S-NAPTR) | removed: geolocation, naming | added: service discovery | unchanged: LoST
 RFC8919  2020  IS-IS Application-Specific Link Attributes | removed: - | added: traffic engineering | unchanged: IS-IS
@@ -5269,7 +5259,7 @@ RFC8928  2020  Address-Protected Neighbor Discovery for Low-Power and Lossy Netw
 RFC8929  2020  IPv6 Backbone Router | removed: IPv6 | added: neighbor discovery | unchanged: 6LoWPAN
 RFC8930  2020  On Forwarding 6LoWPAN Fragments over a Multi-Hop IPv6 Network | removed: IPv6 | added: - | unchanged: 6LoWPAN
 RFC8931  2020  IPv6 over Low-Power Wireless Personal Area Network (6LoWPAN) Selective | removed: IPv6 | added: congestion control | unchanged: 6LoWPAN
-RFC8932  2020  Recommendations for DNS Privacy Service Operators | removed: privacy | added: DoT, DoH | unchanged: DNS privacy
+RFC8932  2020  Recommendations for DNS Privacy Service Operators | removed: - | added: DoT, DoH | unchanged: DNS privacy, privacy
 RFC8933  2020  Update to the Cryptographic Message Syntax (CMS) for Algorithm Identif | removed: PKI | added: - | unchanged: CMS
 RFC8934  2020  PCE Communication Protocol (PCEP) Extensions for Label Switched Path ( | removed: MPLS | added: - | unchanged: PCE
 RFC8935  2020  Push-Based Security Event Token (SET) Delivery Using HTTP | removed: JWT, HTTP, JSON | added: - | unchanged: secevent
@@ -5277,7 +5267,6 @@ RFC8936  2020  Poll-Based Security Event Token (SET) Delivery Using HTTP | remov
 RFC8937  2020  Randomness Improvements for Security Protocols | removed: TLS | added: - | unchanged: randomness
 RFC8940  2020  Extensible Authentication Protocol (EAP) Session-Id Derivation for EAP | removed: HOKEY, TLS, key management | added: EAP | unchanged: -
 RFC8943  2020  Concise Binary Object Representation (CBOR) Tags for Date | removed: - | added: date-time formats | unchanged: CBOR
-RFC8945  2020  Secret Key Transaction Authentication for DNS (TSIG) | removed: authentication | added: - | unchanged: DNS
 RFC8946  2021  Personal Assertion Token (PASSporT) Extension for Diverted Calls | removed: - | added: SIP | unchanged: STIR
 RFC8947  2020  Link-Layer Address Assignment Mechanism for DHCPv6 | removed: link layer | added: - | unchanged: DHCPv6
 RFC8948  2020  Structured Local Address Plan (SLAP) Quadrant Selection Option for DHC | removed: Ethernet | added: - | unchanged: DHCPv6
@@ -5289,6 +5278,7 @@ RFC8953  2020  Coordinating Attack Response at Internet Scale 2 (CARIS2) Worksho
 RFC8954  2020  Online Certificate Status Protocol (OCSP) Nonce Extension | removed: CMS, randomness | added: - | unchanged: OCSP
 RFC8956  2020  Dissemination of Flow Specification Rules for IPv6 | removed: IPv6 | added: - | unchanged: BGP flowspec
 RFC8957  2021  Synonymous Flow Label Framework | removed: - | added: ECMP | unchanged: MPLS
+RFC8959  2021  The "secret-token" URI Scheme | removed: - | added: security | unchanged: URI
 RFC8961  2020  Requirements for Time-Based Loss Detection | removed: TCP | added: congestion control | unchanged: -
 RFC8963  2021  Evaluation of a Sample of RFCs Produced in 2018 | removed: - | added: RFC series | unchanged: IETF process
 RFC8967  2021  MAC Authentication for the Babel Routing Protocol | removed: authentication | added: routing security, HMAC, BLAKE2 | unchanged: Babel
@@ -5372,7 +5362,7 @@ RFC9067  2021  A YANG Data Model for Routing Policy | removed: routing | added: 
 RFC9068  2021  JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens | removed: JSON | added: OAuth | unchanged: JWT
 RFC9071  2021  RTP-Mixer Formatting of Multiparty Real-Time Text | removed: SIP | added: SDP, conferencing | unchanged: RTP
 RFC9075  2021  Report from the IAB COVID-19 Network Impacts Workshop 2020 | removed: - | added: performance measurement | unchanged: workshop reports
-RFC9076  2021  DNS Privacy Considerations | removed: privacy | added: DNS | unchanged: DNS privacy
+RFC9076  2021  DNS Privacy Considerations | removed: - | added: DNS | unchanged: DNS privacy, privacy
 RFC9078  2021  Reaction: Indicating Summary Reaction to a Message | removed: - | added: email | unchanged: MIME
 RFC9079  2021  Source-Specific Routing in the Babel Routing Protocol | removed: multihoming, IETF process | added: - | unchanged: Babel
 RFC9081  2021  Interoperation between Multicast Virtual Private Network (MVPN) and Mu | removed: directory services | added: BGP communities | unchanged: MVPN, MSDP
@@ -5395,6 +5385,7 @@ RFC9102  2021  TLS DNSSEC Chain Extension | removed: - | added: DANE | unchanged
 RFC9103  2021  DNS Zone Transfer over TLS | removed: transport mapping, TLS | added: DNS, DoT | unchanged: DNS privacy
 RFC9104  2021  Distribution of Traffic Engineering Extended Administrative Groups Usi | removed: traffic engineering | added: - | unchanged: BGP
 RFC9108  2021  YANG Types for DNS Classes and Resource Record Types | removed: IANA | added: - | unchanged: YANG, DNS
+RFC9109  2021  Network Time Protocol Version 4: Port Randomization | removed: - | added: security | unchanged: NTP
 RFC9110  2022  HTTP Semantics | removed: - | added: HTTP authentication, content negotiation, URI | unchanged: HTTP
 RFC9111  2022  HTTP Caching | removed: HTTP | added: HTTP caching | unchanged: -
 RFC9114  2022  HTTP/3 | removed: QUIC | added: - | unchanged: HTTP/3
@@ -5416,16 +5407,15 @@ RFC9140  2021  Nimble Out-of-Band Authentication for EAP (EAP-NOOB) | removed: -
 RFC9142  2022  Key Exchange (KEX) Method Updates and Recommendations for Secure Shell | removed: Curve25519, AES, DES, RSA, SHA | added: key management | unchanged: SSH
 RFC9143  2022  Negotiating Media Multiplexing Using the Session Description Protocol  | removed: WebRTC | added: RTCP | unchanged: SDP, RTP
 RFC9144  2021  Comparison of Network Management Datastore Architecture (NMDA) Datasto | removed: - | added: NETCONF | unchanged: YANG
-RFC9145  2021  Integrity Protection for the Network Service Header (NSH) and Encrypti | removed: Diffserv, traffic engineering, cryptography | added: - | unchanged: SFC
+RFC9145  2021  Integrity Protection for the Network Service Header (NSH) and Encrypti | removed: Diffserv, traffic engineering, cryptography | added: security | unchanged: SFC
 RFC9146  2022  Connection Identifier for DTLS 1.2 | removed: NAT | added: - | unchanged: DTLS
 RFC9148  2022  EST-coaps: Enrollment over Secure Transport with the Secure Constraine | removed: ACE | added: - | unchanged: EST, CoAP
 RFC9150  2022  TLS 1.3 Authentication and Integrity-Only Cipher Suites | removed: authentication, HMAC | added: DTLS, IoT | unchanged: TLS
 RFC9151  2022  Commercial National Security Algorithm (CNSA) Suite Profile for TLS an | removed: - | added: TLS, cryptography | unchanged: DTLS
 RFC9152  2022  Secure Object Delivery Protocol (SODP) Server Interfaces: NSA's Profil | removed: CMS | added: key management | unchanged: EST, X.509
 RFC9153  2022  Drone Remote Identification Protocol (DRIP) Requirements and Terminolo | removed: Ident, terminology | added: privacy | unchanged: DRIP
-RFC9154  2021  Extensible Provisioning Protocol (EPP) Secure Authorization Informatio | removed: RDAP, authorization | added: - | unchanged: EPP
+RFC9154  2021  Extensible Provisioning Protocol (EPP) Secure Authorization Informatio | removed: RDAP, authorization | added: security | unchanged: EPP
 RFC9155  2021  Deprecating MD5 and SHA-1 Signature Hashes in TLS 1.2 and DTLS 1.2 | removed: DTLS | added: TLS | unchanged: MD5, SHA
-RFC9156  2021  DNS Query Name Minimisation to Improve Privacy | removed: privacy | added: - | unchanged: DNS
 RFC9158  2021  Update to the Object Identifier Registry for the PKIX Working Group | removed: CMS, X.509 | added: PKI, IANA | unchanged: -
 RFC9159  2021  IPv6 Mesh over BLUETOOTH(R) Low Energy Using the Internet Protocol Sup | removed: - | added: neighbor discovery | unchanged: 6LoWPAN, IPv6
 RFC9160  2021  Export of MPLS Segment Routing Label Type Information in IP Flow Infor | removed: PCE, BGP, OSPF, IS-IS, MPLS | added: - | unchanged: IPFIX, segment routing
@@ -5438,10 +5428,9 @@ RFC9166  2022  A YANG Data Model for Internet Group Management Protocol (IGMP) a
 RFC9167  2021  Registry Maintenance Notification for the Extensible Provisioning Prot | removed: RDAP | added: - | unchanged: EPP
 RFC9169  2021  New ASN.1 Modules for the Evidence Record Syntax (ERS) | removed: - | added: LTANS | unchanged: ASN.1
 RFC9171  2022  Bundle Protocol Version 7 | removed: - | added: URI | unchanged: DTN
-RFC9172  2022  Bundle Protocol Security (BPSec) | removed: security | added: - | unchanged: DTN
 RFC9173  2022  Default Security Contexts for Bundle Protocol Security (BPSec) | removed: security | added: HMAC, AES, SHA | unchanged: DTN
 RFC9174  2022  Delay-Tolerant Networking TCP Convergence-Layer Protocol Version 4 | removed: TCP | added: TLS, X.509 | unchanged: DTN
-RFC9175  2022  Constrained Application Protocol (CoAP): Echo, Request-Tag, and Token  | removed: DTLS, OSCORE, DDoS | added: CoAP | unchanged: -
+RFC9175  2022  Constrained Application Protocol (CoAP): Echo, Request-Tag, and Token  | removed: DTLS, OSCORE, DDoS | added: CoAP, security | unchanged: -
 RFC9176  2022  Constrained RESTful Environments (CoRE) Resource Directory | removed: CoAP, directory services | added: neighbor discovery | unchanged: web linking, service discovery
 RFC9177  2022  Constrained Application Protocol (CoAP) Block-Wise Transfer Options Su | removed: DOTS | added: congestion control | unchanged: CoAP
 RFC9178  2022  Building Power-Efficient Constrained Application Protocol (CoAP) Devic | removed: - | added: IoT | unchanged: CoAP, cellular
@@ -5457,7 +5446,7 @@ RFC9198  2022  Advanced Unidirectional Route Assessment (AURA) | removed: - | ad
 RFC9199  2022  Considerations for Large Authoritative DNS Server Operators | removed: BGP | added: DDoS | unchanged: DNS, anycast
 RFC9200  2022  Authentication and Authorization for Constrained Environments Using th | removed: ACE, OAuth, CoAP | added: - | unchanged: -
 RFC9201  2022  Additional OAuth Parameters for Authentication and Authorization for C | removed: CoAP | added: - | unchanged: ACE, OAuth
-RFC9202  2022  Datagram Transport Layer Security (DTLS) Profile for Authentication an | removed: DTLS, OAuth | added: - | unchanged: ACE
+RFC9202  2022  Datagram Transport Layer Security (DTLS) Profile for Authentication an | removed: DTLS, OAuth | added: security | unchanged: ACE
 RFC9203  2022  The Object Security for Constrained RESTful Environments (OSCORE) Prof | removed: OAuth | added: - | unchanged: ACE, OSCORE
 RFC9204  2022  QPACK: Field Compression for HTTP/3 | removed: QUIC, compression | added: - | unchanged: HTTP/3
 RFC9205  2022  Building Protocols with HTTP | removed: HTTP | added: HTTP APIs, HTTP caching, web linking | unchanged: -
@@ -5480,7 +5469,6 @@ RFC9230  2022  Oblivious DNS over HTTPS | removed: DoH, HTTP | added: - | unchan
 RFC9231  2022  Additional XML Security Uniform Resource Identifiers (URIs) | removed: URI, XML, cryptography | added: XMSS, ChaCha20, EdDSA | unchanged: XML signatures
 RFC9233  2022  Internationalized Domain Names for Applications 2008 (IDNA2008) and Un | removed: DNS | added: - | unchanged: IDN, Unicode
 RFC9234  2022  Route Leak Prevention and Detection Using Roles in UPDATE and OPEN Mes | removed: - | added: routing security | unchanged: BGP
-RFC9235  2022  TCP Authentication Option (TCP-AO) Test Vectors | removed: authentication | added: - | unchanged: TCP
 RFC9236  2022  Architectural Considerations of Information-Centric Networking (ICN) U | removed: naming, internet architecture | added: - | unchanged: ICN
 RFC9237  2022  An Authorization Information Format (AIF) for Authentication and Autho | removed: OAuth | added: authorization, media types | unchanged: ACE
 RFC9238  2022  Loading Manufacturer Usage Description (MUD) URLs from QR Codes | removed: - | added: IoT | unchanged: MUD
@@ -5521,7 +5509,6 @@ RFC9294  2022  Application-Specific Link Attributes Advertisement Using the Bord
 RFC9295  2022  Clarifications for Ed25519, Ed448, X25519, and X448 Algorithm Identifi | removed: CMS | added: - | unchanged: X.509, Curve25519, EdDSA
 RFC9297  2022  HTTP Datagrams and the Capsule Protocol | removed: MASQUE, QUIC | added: HTTP, HTTP/3 | unchanged: -
 RFC9298  2022  Proxying UDP in HTTP | removed: UDP, QUIC | added: - | unchanged: MASQUE
-RFC9303  2022  Locator/ID Separation Protocol Security (LISP-SEC) | removed: security | added: - | unchanged: LISP
 RFC9304  2022  Locator/ID Separation Protocol (LISP): Shared Extension Message and IA | removed: IANA | added: - | unchanged: LISP
 RFC9305  2022  Locator/ID Separation Protocol (LISP) Generic Protocol Extension | removed: internet architecture | added: - | unchanged: LISP
 RFC9310  2023  X.509 Certificate Extension for 5G Network Function Types | removed: CMS, cellular | added: - | unchanged: X.509
@@ -5558,7 +5545,7 @@ RFC9347  2023  Aggregation and Fragmentation Mode for Encapsulating Security Pay
 RFC9350  2023  IGP Flexible Algorithm | removed: - | added: segment routing | unchanged: IS-IS, OSPF
 RFC9351  2023  Border Gateway Protocol - Link State (BGP-LS) Extensions for Flexible  | removed: OSPFv3, IS-IS, segment routing | added: - | unchanged: BGP
 RFC9352  2023  IS-IS Extensions to Support Segment Routing over the IPv6 Data Plane | removed: segment routing, IPv6 | added: SRv6 | unchanged: IS-IS
-RFC9353  2023  IGP Extension for Path Computation Element Communication Protocol (PCE | removed: security | added: OSPF, IS-IS | unchanged: PCE
+RFC9353  2023  IGP Extension for Path Computation Element Communication Protocol (PCE | removed: - | added: OSPF, IS-IS | unchanged: PCE, security
 RFC9354  2023  Transmission of IPv6 Packets over Power Line Communication (PLC) Netwo | removed: IPv6 | added: - | unchanged: 6LoWPAN
 RFC9355  2023  OSPF Bidirectional Forwarding Detection (BFD) Strict-Mode | removed: - | added: OSPFv3 | unchanged: OSPF, BFD
 RFC9356  2023  Advertising Layer 2 Bundle Member Link Attributes in OSPF | removed: - | added: link aggregation, BGP | unchanged: OSPF
@@ -5608,8 +5595,8 @@ RFC9425  2023  JSON Meta Application Protocol (JMAP) for Quotas | removed: JSON 
 RFC9427  2023  TLS-Based Extensible Authentication Protocol (EAP) Types for Use with  | removed: TLS | added: - | unchanged: EAP
 RFC9428  2023  Transmission of IPv6 Packets over Near Field Communication | removed: IPv6 | added: - | unchanged: 6LoWPAN
 RFC9429  2024  JavaScript Session Establishment Protocol (JSEP) | removed: RTP | added: ICE | unchanged: WebRTC, SDP
-RFC9430  2023  Extension of the Datagram Transport Layer Security (DTLS) Profile for  | removed: DTLS, OAuth | added: - | unchanged: ACE
-RFC9431  2023  Message Queuing Telemetry Transport (MQTT) and Transport Layer Securit | removed: TLS, authentication, telemetry | added: - | unchanged: ACE
+RFC9430  2023  Extension of the Datagram Transport Layer Security (DTLS) Profile for  | removed: DTLS, OAuth | added: security | unchanged: ACE
+RFC9431  2023  Message Queuing Telemetry Transport (MQTT) and Transport Layer Securit | removed: TLS, authentication, telemetry | added: security | unchanged: ACE
 RFC9433  2023  Segment Routing over IPv6 for the Mobile User Plane | removed: IP mobility, IPv6 | added: - | unchanged: SRv6, cellular
 RFC9434  2023  Drone Remote Identification Protocol (DRIP) Architecture | removed: Ident | added: HIP, DNS, EdDSA | unchanged: DRIP
 RFC9439  2023  Application-Layer Traffic Optimization (ALTO) Performance Cost Metrics | removed: JSON | added: performance measurement | unchanged: ALTO
@@ -5624,7 +5611,7 @@ RFC9453  2023  Applicability and Use Cases for IPv6 over Networks of Resource-co
 RFC9455  2023  Avoiding Route Origin Authorizations (ROAs) Containing Multiple IP Pre | removed: authorization | added: - | unchanged: RPKI
 RFC9456  2023  Updates to the TLS Transport Model for SNMP | removed: DTLS, transport mapping | added: SNMP, TLS | unchanged: MIB
 RFC9457  2023  Problem Details for HTTP APIs | removed: XML, JSON | added: - | unchanged: HTTP APIs
-RFC9458  2024  Oblivious HTTP | removed: tunneling | added: - | unchanged: oblivious HTTP
+RFC9458  2024  Oblivious HTTP | removed: tunneling | added: privacy | unchanged: oblivious HTTP
 RFC9459  2023  CBOR Object Signing and Encryption (COSE): AES-CTR and AES-CBC | removed: CBOR | added: - | unchanged: COSE, AES
 RFC9460  2023  Service Binding and Parameter Specification via the DNS (SVCB and HTTP | removed: HTTP/3, HSTS | added: HTTP | unchanged: DNS
 RFC9461  2023  Service Binding Mapping for DNS Servers | removed: DoH, DoQ | added: DNS, DNS privacy, service discovery | unchanged: -
@@ -5671,6 +5658,7 @@ RFC9518  2023  Centralization, Decentralization, and Internet Standards | remove
 RFC9520  2023  Negative Caching of DNS Resolution Failures | removed: - | added: DNSSEC | unchanged: DNS
 RFC9521  2024  Bidirectional Forwarding Detection (BFD) for  Generic Network Virtuali | removed: Geneve | added: - | unchanged: BFD
 RFC9522  2024  Overview and Principles of Internet Traffic Engineering | removed: - | added: congestion control | unchanged: traffic engineering
+RFC9523  2024  A Secure Selection and Filtering Mechanism for the Network Time Protoc | removed: - | added: security | unchanged: NTP
 RFC9524  2024  Segment Routing Replication for Multipoint Service Delivery | removed: - | added: SRv6, SR-MPLS | unchanged: segment routing
 RFC9525  2023  Service Identity in TLS | removed: - | added: X.509 | unchanged: TLS
 RFC9526  2024  Simple Provisioning of Public Names for Residential Networks | removed: - | added: DNSSEC, DNS update, renumbering | unchanged: DNS, home networking
@@ -5683,7 +5671,7 @@ RFC9534  2024  Simple Two-Way Active Measurement Protocol Extensions for Perform
 RFC9536  2024  Registration Data Access Protocol (RDAP) Reverse Search | removed: EPP | added: - | unchanged: RDAP
 RFC9537  2024  Redacted Fields in the Registration Data Access Protocol (RDAP) Respon | removed: EPP, JSONPath | added: - | unchanged: RDAP
 RFC9538  2024  Content Delivery Network Interconnection (CDNI) Delegation Using the A | removed: ACME, HTTP | added: - | unchanged: CDN
-RFC9539  2024  Unilateral Opportunistic Deployment of Encrypted Recursive-to-Authorit | removed: QUIC, TLS | added: DNS privacy | unchanged: DoT, DoQ
+RFC9539  2024  Unilateral Opportunistic Deployment of Encrypted Recursive-to-Authorit | removed: QUIC, TLS | added: DNS privacy, privacy | unchanged: DoT, DoQ
 RFC9541  2024  Flush Mechanism for Customer MAC Addresses Based on Service Instance I | removed: Ethernet | added: - | unchanged: EVPN
 RFC9542  2024  IANA Considerations and IETF Protocol and Documentation Usage for IEEE | removed: CBOR, IETF process | added: - | unchanged: Ethernet, IANA
 RFC9543  2024  A Framework for Network Slices in Networks Built from IETF Technologie | removed: IETF process | added: VPN, network management | unchanged: traffic engineering
@@ -5709,7 +5697,7 @@ RFC9570  2024  Deprecating the Use of Router Alert in LSP Ping | removed: OAM | 
 RFC9572  2024  Updates to EVPN Broadcast, Unknown Unicast, or Multicast (BUM) Procedu | removed: multicast, tunneling | added: - | unchanged: EVPN
 RFC9573  2024  MVPN/EVPN Tunnel Aggregation with Common Labels | removed: tunneling | added: BIER, MPLS | unchanged: MVPN, EVPN
 RFC9574  2024  Optimized Ingress Replication Solution for Ethernet VPNs (EVPNs) | removed: Ethernet | added: - | unchanged: EVPN
-RFC9575  2024  DRIP Entity Tag (DET) Authentication Formats and Protocols for Broadca | removed: RID, authentication | added: FEC | unchanged: DRIP
+RFC9575  2024  DRIP Entity Tag (DET) Authentication Formats and Protocols for Broadca | removed: RID | added: FEC | unchanged: DRIP, authentication
 RFC9577  2024  The Privacy Pass HTTP Authentication Scheme | removed: HTTP, authentication | added: HTTP authentication | unchanged: privacy pass
 RFC9579  2024  Use of Password-Based Message Authentication Code 1 (PBMAC1) in PKCS # | removed: PKI, CMS | added: password hashing | unchanged: PBKDF2
 RFC9580  2024  OpenPGP | removed: key management | added: elliptic curve | unchanged: OpenPGP
@@ -5815,7 +5803,7 @@ RFC9724  2025  State of Affairs for Randomized and Changing Media Access Control
 RFC9725  2025  WebRTC-HTTP Ingestion Protocol (WHIP) | removed: HTTP | added: ICE | unchanged: WHIP
 RFC9726  2025  Operational Considerations for Use of DNS in Internet of Things (IoT)  | removed: DNSSEC, network management | added: DNS, DNS privacy | unchanged: MUD
 RFC9728  2025  OAuth 2.0 Protected Resource Metadata | removed: JWT, JSON | added: OAuth, HTTP authentication | unchanged: -
-RFC9729  2025  The Concealed HTTP Authentication Scheme | removed: MASQUE, authentication | added: HTTP authentication | unchanged: -
+RFC9729  2025  The Concealed HTTP Authentication Scheme | removed: MASQUE | added: HTTP authentication | unchanged: authentication
 RFC9730  2025  Interworking of GMPLS Control and Centralized Controller Systems | removed: traffic engineering, internet architecture | added: PCE, SDN | unchanged: GMPLS
 RFC9732  2025  A Framework for NRP-Based Enhanced Virtual Private Networks | removed: - | added: segment routing | unchanged: VPN, traffic engineering
 RFC9733  2025  BRSKI with Alternative Enrollment (BRSKI-AE) | removed: - | added: EST | unchanged: BRSKI, CMP
@@ -5836,7 +5824,7 @@ RFC9762  2025  Using Router Advertisements to Signal the Availability of DHCPv6 
 RFC9763  2025  Related Certificates for Use in Multiple Authentications within a Prot | removed: CMS, authentication | added: PKI | unchanged: X.509, post-quantum
 RFC9764  2025  Bidirectional Forwarding Detection (BFD) Encapsulated in Large Packets | removed: - | added: YANG | unchanged: BFD
 RFC9765  2025  RADIUS/1.1: Leveraging Application-Layer Protocol Negotiation (ALPN) t | removed: TLS, MD5 | added: - | unchanged: RADIUS
-RFC9770  2025  Notification of Revoked Access Tokens in the Authentication and Author | removed: authentication, CoAP | added: - | unchanged: ACE
+RFC9770  2025  Notification of Revoked Access Tokens in the Authentication and Author | removed: authentication, CoAP | added: authorization | unchanged: ACE
 RFC9774  2025  Deprecation of AS_SET and AS_CONFED_SET in BGP | removed: - | added: RPKI | unchanged: BGP
 RFC9775  2025  IRTF Code of Conduct | removed: IETF process | added: internet governance, accessibility | unchanged: -
 RFC9776  2025  Internet Group Management Protocol, Version 3 | removed: PIM | added: IGMP | unchanged: -
@@ -5947,7 +5935,7 @@ RFC9925  2026  Unsigned X.509 Certificates | removed: CMS | added: - | unchanged
 RFC9926  2026  Prefix Registration for IPv6 Neighbor Discovery | removed: - | added: RPL | unchanged: 6LoWPAN, neighbor discovery
 RFC9927  2026  Fixing the C-Flag in the Extended Address Registration Option (EARO) | removed: - | added: neighbor discovery | unchanged: 6LoWPAN
 RFC9929  2026  IGP Unreachable Prefix Announcement | removed: - | added: OSPF | unchanged: IS-IS, OSPFv3
-RFC9931  2026  Security Considerations for Optimistic Protocol Transitions in HTTP/1. | removed: security | added: MASQUE | unchanged: HTTP
+RFC9931  2026  Security Considerations for Optimistic Protocol Transitions in HTTP/1. | removed: - | added: MASQUE | unchanged: HTTP, security
 RFC9932  2026  Mutually Authenticating TLS in the Context of Federations | removed: authentication | added: federated authentication, PKI | unchanged: TLS
 RFC9933  2026  Carrying SR-Algorithm in Path Computation Element Communication Protoc | removed: OSPF, IS-IS | added: segment routing, SR-MPLS, SRv6 | unchanged: PCE
 RFC9934  2026  Privacy-Enhanced Mail (PEM) File Format for Encrypted ClientHello (ECH | removed: PEM | added: - | unchanged: TLS
@@ -5990,7 +5978,7 @@ RFC9981  2026  Resource Public Key Infrastructure (RPKI) Manifest Number Handlin
 RFC9982  2026  JSContact Version 2.0: A JSON Representation of Contact Data | removed: JSON | added: vCard | unchanged: JSContact
 RFC9983  2026  OSPFv2 Anycast Property Advertisement | removed: - | added: OSPF | unchanged: YANG, anycast
 RFC9984  2026  YANG Groupings for UDP Clients and UDP Servers | removed: NETCONF | added: - | unchanged: YANG, UDP
-RFC9985  2026  Optimizing Bidirectional Forwarding Detection (BFD) Authentication | removed: authentication | added: YANG | unchanged: BFD
+RFC9985  2026  Optimizing Bidirectional Forwarding Detection (BFD) Authentication | removed: - | added: YANG | unchanged: BFD, authentication
 RFC9986  2026  Meticulous Keyed ISAAC for Bidirectional Forwarding Detection (BFD) Op | removed: randomness | added: - | unchanged: BFD, authentication
 RFC9991  2026  Domain-Based Message Authentication, Reporting, and Conformance (DMARC | removed: SPF, DKIM | added: ARF | unchanged: DMARC
 RFC9993  2026  RTP Payload Format for Haptics | removed: - | added: SDP, media types | unchanged: RTP payload format
