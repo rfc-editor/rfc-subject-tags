@@ -459,7 +459,7 @@ def build(tax, rfcs, store):
             else: tags.append(t); reasons[t] = dict(role='hand', **hand)
         tech, topic = tax.two_axis(tags)
         if HUMOR in tags and len(tags) > 1: review.append(f'{HUMOR} beside other tags (R16)')
-        if rec and not tags: review.append('no tags (R7)')
+        if rec and not tags: review.append('no tags')
         if tags and not topic: review.append('no topic (R8)')
         if rec and not ov: review += [unassigned_note(v) for v in same.get(rid, []) if moved(tax, v, tags)]
         e = {'title': r.get('title'), 'year': r.get('year'), 'summary': rec['summary'] if rec else None, 'tags': tags, 'reasons': reasons,

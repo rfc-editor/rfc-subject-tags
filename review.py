@@ -214,7 +214,7 @@ def by_rule(rule, e, tax):
     gone = [x['id'] for x in remove]; after = [t for t in before if t not in gone]
     notes = [f"{t} is a hand assignment (assignments.yaml); apply cannot remove it"
              for t in gone if e['reasons'].get(t, {}).get('role') == 'hand' or 'hand' in e['reasons'].get(t, {})]
-    if before and not after: notes.append('no tags would remain (R7)')
+    if before and not after: notes.append('no tags would remain')
     elif after and not tax.two_axis(after)[1]: notes.append('no topic would remain (R8)')
     why = f"Rule {text}: " + (f"removes {', '.join(gone)}." if gone else 'removes nothing; the RFC carries no tag the rule removes.')
     return {'verdict': 'change' if gone else 'keep', 'why': why, 'before': before, 'after': after,
@@ -376,10 +376,10 @@ def check_relations(out, e, tax, text):
         if t in earlier: notes.append(f'{t} was removed by an earlier review; not added again'); continue
         if not tagger.quote_found(j['quote'], body): notes.append(f'flag: {t}: {tagger.QUOTE_NOTE}')
         add.append({'id': t, 'role': j['role'] or 'secondary', 'quote': j['quote'], 'section': j['section'], 'why': j['why']})
-    if before and len(remove) == len(before) and not add:            # R7: never leave an RFC with no tags
+    if before and len(remove) == len(before) and not add:            # a review does not empty an RFC; a person decides
         rank = lambda x: (reasons.get(x['id'], {}).get('role') != 'primary', DROP.index(x['relation']))
         kept = min(remove, key=rank); remove.remove(kept)
-        notes.append(f"flag: every tag judged {'/'.join(DROP)}; {kept['id']} kept so that a tag remains (R7)")
+        notes.append(f"flag: every tag judged {'/'.join(DROP)}; {kept['id']} kept so that a tag remains")
     for x in remove:
         if reasons.get(x['id'], {}).get('role') == 'primary': notes.append(f"flag: removes {x['id']}, the tagger's primary tag")
     gone = {x['id'] for x in remove}
@@ -570,7 +570,7 @@ def write_relations_report(d, r, res):
     for k, v in rs.items():
         for n in v['notes']:
             if n.startswith('flag: '):
-                kind = ('primary tag removed' if 'primary tag' in n else 'R7: a tag kept so that one remains' if '(R7)' in n
+                kind = ('primary tag removed' if 'primary tag' in n else 'a tag kept so that one remains' if 'so that a tag remains' in n
                         else 'tag added on a possible quote error' if tagger.QUOTE_NOTE in n else 'tags not judged' if 'not judged' in n else 'other')
                 if k not in flags[kind]: flags[kind].append(k)
     lose = sum(1 for v in ch.values() if v['remove']); gain = sum(1 for v in ch.values() if v['add'])
