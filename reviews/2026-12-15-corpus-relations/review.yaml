@@ -1,0 +1,62 @@
+# A recorded relations review: see code.md, Reviews. Run with: python3 review.py run 2026-12-15-corpus-relations
+id: 2026-12-15-corpus-relations
+title: Every tag judged about, uses or mentions, across the corpus
+opened: '2026-12-15'
+by: Jay Daley
+method: relations
+feedback: |
+  Feedback received by Jay Daley (15 Dec 2026) listing eight RFCs that each lack a tag for a
+  technology their title names: RFC 10087 should have QUIC; RFC 10028 IPv6; RFC 10003 CMS;
+  RFC 9995 CBOR; RFC 9934 PEM; RFC 9921 CBOR; RFC 9804 SPKI; RFC 9755 UTF-8. In each case the
+  tagger had considered the tag and rejected it as substrate.
+
+  A review of the RFCs whose titles name those technologies (not applied; superseded by this one)
+  first proposed 234 additions. Jay Daley on that run: too broad. RFC 10087 (EPP over QUIC) should
+  not have QUIC, because QUIC is simply used and nothing is added to it; the ALPN registration is an
+  expected part of using it and changes nothing in QUIC. RFC 9804 (SPKI S-expressions) should have
+  SPKI, because it extends SPKI. Rather than asking whether something new is added, ask the reverse:
+  a technology that is simply being used as intended probably does not need a tag.
+
+  Two samples of 200 RFCs each, judged by that test (15 Dec 2026), found: about 4% of RFCs have a
+  rejected tag the document is in fact about; about 16.5% carry a tag for a technology the document
+  only uses or only mentions in passing, and about a quarter of those are passing mentions, which
+  are wrong under any test. Jay Daley asked for one review of the whole corpus covering all three,
+  recording for every tag not assigned whether the document uses it, so that a later pass can
+  create a separate class of "uses" tags from that record.
+instructions: |
+  The test between about and uses: is the document simply using X as X was designed to be used? If
+  so, X is uses, however prominent X is in the title or the text. Using X as intended includes:
+    - carrying a protocol over X, or mapping an application onto X as a transport or substrate;
+    - encoding data in X, or defining data structures, messages or parameters expressed in X;
+    - running a protocol over X, or defining a protocol's variant that uses X in the ordinary way
+      (an IPv6 variant using IPv6's addresses, multicast and usual headers);
+    - the registrations such use ordinarily requires (an ALPN identifier, a port, a media type, a
+      code point in a registry the using protocol owns);
+    - building on X as a component: a COSE document uses CBOR, an IPv6-specific protocol (DHCPv6,
+      Mobile IPv6, MLD and the like) uses IPv6, unless it is also about X itself by the test below.
+
+  The document is about X when it is about X itself rather than a user of it:
+    - it changes, extends or updates X: new behaviour, fields, options, header formats, address
+      architecture, allocations in X's own registries or address space, an update to X's
+      specifications;
+    - it profiles or constrains X, or specifies X's own formats or components;
+    - it is about deploying, operating, transitioning to, measuring, analysing or securing X itself;
+    - it defines X, or is X's specification, applicability statement, requirements or framework.
+  For a topic (a subject area rather than a technology): about when the subject is what the
+  document is about, not merely a property it has or an area it touches. A topic is rarely uses;
+  a topic the document only touches is mentions.
+
+  Examples from the feedback: RFC 10087 (EPP over QUIC) uses QUIC: QUIC is uses, EPP is about.
+  RFC 9804 (SPKI S-expressions) specifies and extends SPKI's own format: SPKI is about.
+
+  Judge against the tag's meaning in the taxonomy, not just the word:
+    - PEM is Privacy Enhanced Mail, the historic secure email system. A document that only uses the
+      PEM textual encoding of keys or certificates (RFC 7468's "-----BEGIN") is not about it, and
+      does not use it either: PEM is wrong-meaning there.
+    - SPKI is the historic Simple Public Key Infrastructure. A document that specifies part of it
+      (its certificate or S-expression formats) is about SPKI.
+
+  Humor (April 1) documents are not in scope. Change no tag except by the relations.
+scope:
+  all: true          # every RFC the model has tagged
+  exclude_tags: [humor]
